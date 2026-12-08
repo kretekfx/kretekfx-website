@@ -107,3 +107,89 @@ function notify_telegram_new_order(
         return false;
     }
 }
+
+/** Kirim FOTO bukti pembayaran ke owner lewat Telegram (sendPhoto).
+ * Dipakai dari upload-proof.php setelah pembeli mengunggah screenshot
+ * bukti transfer. Foto dikirim sebagai file (multipart), bukan link —
+ * owner langsung melihat buktinya di chat. Gagal kirim hanya dicatat
+ * (error_log) dan tidak pernah menggagalkan respons upload.
+ * Bila cURL tidak ada, multipart dibangun manual via file_get_contents. */
+function notify_telegram_proof(
+    string $code,
+    string $name,
+    int $total,
+    string $currency,
+    string $filePath,
+    array $config,
+    ?string $apiBase = null
+): bool {
+    $token = trim((string) ($config['telegram_bot_token'] ?? ''));
+    $chatId = trim((string) ($config['telegram_chat_id'] ?? ''));
+    if ($token === '' || $chatId === '' || !is_file($filePath)) {
+        return false; // Telegram belum dikonfigurasi -> lewati diam-diam.
+    }
+
+    $base = rtrim($apiBase ?? 'https://api.telegram.org', '/');
+    $url = $base . '/bot' . $token . '/sendPhoto';
+    $caption = "📸 Bukti pembayaran masuk: $code\n"
+        . "Pembeli: $name\n"
+        . 'Total: ' . number_format($total, 0, ',', '.') . " $currency\n"
+        . "Cek bukti di atas, lalu tandai Lunas di halaman admin: https://kretekfx.com/admin-orders.html";
+
+    try {
+        if (function_exists('curl_init')) {
+            $ch = curl_init($url);
+            curl_setopt_array($ch, [
+                CURLOPT_POST => true,
+                CURLOPT_POSTFIELDS => [
+                    'chat_id' => $chatId,
+                    'caption' => $caption,
+                    'photo' => new CURLFile($filePath, mime_content_type($filePath) ?: 'image/jpeg', basename($filePath)),
+                ],
+                CURLOPT_RETURNTRANSFER => true,
+                CURLOPT_TIMEOUT => 5,
+                CURLOPT_CONNECTTIMEOUT => 3,
+            ]);
+            $res = curl_exec($ch);
+            $http = (int) curl_getinfo($ch, CURLINFO_HTTP_CODE);
+            $err = curl_error($ch);
+            curl_close($ch);
+            if ($res === false || $http < 200 || $http >= 300) {
+                error_log('KretekFX Telegram proof failed for ' . $code . ': HTTP ' . $http . ' ' . $err);
+                return false;
+            }
+            return true;
+        }
+        // Tanpa cURL: bangun multipart/form-data manual.
+        $boundary = '----kfx' . bin2hex(random_bytes(8));
+        $body = '';
+        foreach (['chat_id' => $chatId, 'caption' => $caption] as $k => $v) {
+            $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"$k\"\r\n\r\n$v\r\n";
+        }
+        $mime = mime_content_type($filePath) ?: 'image/jpeg';
+        $body .= "--$boundary\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"" . basename($filePath) . "\"\r\nContent-Type: $mime\r\n\r\n";
+        $body .= (string) file_get_contents($filePath) . "\r\n--$boundary--\r\n";
+        $ctx = stream_context_create([
+            'http' => [
+                'method' => 'POST',
+                'header' => "Content-Type: multipart/form-data; boundary=$boundary\r\nContent-Length: " . strlen($body),
+                'content' => $body,
+                'timeout' => 5,
+                'ignore_errors' => true,
+            ],
+        ]);
+        $res = @file_get_contents($url, false, $ctx);
+        $http = 0;
+        if (isset($http_response_header[0]) && preg_match('/\s(\d{3})\s/', $http_response_header[0], $m)) {
+            $http = (int) $m[1];
+        }
+        if ($res === false || $http < 200 || $http >= 300) {
+            error_log('KretekFX Telegram proof failed for ' . $code . ': HTTP ' . $http);
+            return false;
+        }
+        return true;
+    } catch (Throwable $e) {
+        error_log('KretekFX Telegram proof failed for ' . $code . ': ' . $e->getMessage());
+        return false;
+    }
+}
