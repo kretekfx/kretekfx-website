@@ -13,6 +13,7 @@ di server).
 | `api/register.php`, `api/login.php`, `api/send-otp.php`, `api/verify-otp.php`, `api/logout.php`, `api/me.php`, `api/my-orders.php`, `api/create-order.php` | Endpoint API (JSON) |
 | `api/bootstrap.php`, `api/otp.php`, `api/smtp.php` | Session, koneksi DB, logika OTP, fallback SMTP, kirim email umum |
 | `api/admin-orders.php`, `api/admin-mark-paid.php`, `api/admin-licenses.php`, `api/admin-auth.php`, `api/license-lib.php` | Admin pesanan: daftar pesanan, tandai Lunas + kirim lisensi otomatis, kelola lisensi produk (token admin) |
+| `api/telegram.php`, `api/payments.php` | Notifikasi Telegram instan ke owner + data rekening toko sisi server (cerminan PAYMENTS di `index.html`) |
 | `api/config.php.example` | Template konfigurasi — **salin jadi `api/config.php`, jangan commit** |
 | `db/schema.sql` | Tabel `customers`, `otps`, `orders`, `product_licenses` |
 | `db/migrate_licenses.sql` | Migrasi untuk database yang sudah ada (tabel lisensi + kolom `delivered_at`) |
@@ -161,6 +162,50 @@ dan tambahkan/isi kunci ini (nilainya TIDAK ADA di repo — hanya di server):
   menerima email peringatan** supaya tidak terlewat. Setelah lisensi
   diisi (bagian 3), klik **Kirim Ulang Email Lisensi** pada pesanan itu.
 
+## Langkah 7 — Notifikasi Telegram instan + email konfirmasi pembeli
+
+Supaya pesanan baru langsung ketahuan (tidak menunggu owner buka email),
+dan pembeli langsung merasa dilayani, dua hal ini jalan otomatis setiap
+ada pesanan masuk:
+
+### 7a. Email konfirmasi pembeli — otomatis, tanpa setup
+
+Begitu pesanan tersimpan, pembeli langsung menerima email
+**"Pesanan kamu diterima — Kretek FX TK-xxxxxx"** berisi: kode pesanan,
+item + total, rekening tujuan sesuai metode bayar yang dipilih, 3 langkah
+transfer (total tepat, tulis kode pesanan di berita transfer, batas
+1x24 jam), dan nomor chat admin WhatsApp 0812-2063-0086.
+Tidak ada yang perlu diisi — email ini memakai jalur mail()/SMTP yang
+sama dengan OTP. Bila email gagal terkirim, pesanan tetap tersimpan.
+
+### 7b. Notifikasi Telegram ke HP owner — butuh 5 menit setup sekali
+
+1. **Buat bot:** buka Telegram, cari **@BotFather**, kirim `/newbot`,
+   ikuti pertanyaannya (nama bot bebas, mis. "Kretek FX Notif", lalu
+   username bot yang berakhiran `bot`, mis. `kretekfx_notif_bot`).
+   BotFather membalas dengan **token** bot (deretan huruf+angka, diawali
+   angka + titik dua). Simpan token itu — itu kunci `telegram_bot_token`.
+2. **Dapatkan chat id owner:** buka bot yang baru dibuat di Telegram,
+   kirim pesan apa saja ke bot itu (mis. "halo"). Lalu buka di browser:
+   `https://api.telegram.org/bot<TOKEN>/getUpdates`
+   (ganti `<TOKEN>` dengan token tadi). Di hasil JSON itu cari
+   `"chat":{"id":123456789,...}` — angka itu adalah `telegram_chat_id`.
+   Bila hasilnya kosong, kirim pesan lagi ke bot lalu buka ulang link itu.
+3. **Isi di server:** di File Manager, buka
+   `domains/kretekfx.com/public_html/api/config.php`, tambahkan/isi:
+   - `'telegram_bot_token' => '...'` — token dari BotFather
+   - `'telegram_chat_id' => '...'` — angka chat id owner
+   - **Jangan pernah** menaruh token bot asli di repo/GitHub, dan jangan
+     kirim lewat chat biasa kecuali lewat jalur aman. Kosongkan keduanya
+     untuk mematikan notifikasi Telegram (pesanan + email tetap jalan).
+4. **Uji:** buat satu pesanan tes di toko — HP owner harus langsung
+   menerima pesan Telegram "🛒 Pesanan baru Kretek FX: TK-......"
+   berisi pembeli, item, total, dan metode bayar.
+
+> **Catatan:** kunci `'telegram_api_base'` di `config.php.example`
+> HANYA untuk tes lokal (mengganti base URL API Telegram) — jangan diisi
+> di server.
+
 ## Kalau ada yang gagal
 
 | Gejala | Kemungkinan penyebab |
@@ -175,6 +220,8 @@ dan tambahkan/isi kunci ini (nilainya TIDAK ADA di repo — hanya di server):
 | Halaman admin: "Token admin salah" | Token yang ditempel tidak sama dengan di `config.php` — salin ulang tanpa spasi |
 | Owner tidak menerima email pesanan baru | Cek `notify_email`/`notify_on_order` di `config.php`, lalu cek Spam; pengiriman memakai jalur mail()/SMTP yang sama dengan OTP |
 | Email lisensi tidak sampai ke pembeli | Cek Spam pembeli; bila gagal kirim, status tetap Lunas — klik **Kirim Ulang Email Lisensi** |
+| Pesanan masuk tapi Telegram tidak bunyi | Cek `telegram_bot_token`/`telegram_chat_id` di `config.php`; pastikan owner sudah mengirim minimal 1 pesan ke bot (kalau belum, bot tidak bisa kirim duluan); buka `https://api.telegram.org/bot<TOKEN>/getUpdates` untuk memastikan chat id benar; pesanan tetap tersimpan walau Telegram gagal |
+| Pembeli tidak menerima email konfirmasi pesanan | Cek Spam pembeli; pengiriman memakai jalur mail()/SMTP yang sama dengan OTP; pesanan tetap tersimpan walau email gagal |
 
 ## Catatan keamanan
 
