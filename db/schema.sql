@@ -39,6 +39,7 @@ CREATE TABLE IF NOT EXISTS orders (
     currency VARCHAR(3) NOT NULL DEFAULT 'IDR',
     payment VARCHAR(60) NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'Menunggu Pembayaran',
+    delivered_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_orders_customer (customer_id),
     INDEX idx_orders_email (email),
@@ -46,4 +47,15 @@ CREATE TABLE IF NOT EXISTS orders (
     CONSTRAINT fk_orders_customer
         FOREIGN KEY (customer_id) REFERENCES customers (id)
         ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+-- Lisensi produk (diisi owner/asisten lewat halaman admin). Satu baris
+-- per produk; license_text berisi kode lisensi / link download / panduan
+-- instalasi produk itu. TIDAK PERNAH diisi lisensi palsu/contoh.
+CREATE TABLE IF NOT EXISTS product_licenses (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    product_key VARCHAR(60) NOT NULL UNIQUE,
+    license_text TEXT NOT NULL,
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+    INDEX idx_licenses_key (product_key)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
