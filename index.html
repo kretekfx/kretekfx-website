@@ -754,7 +754,7 @@
       </div>
     </header>
 
-    <!-- ===== Menu hamburger (drawer) — semua shortcut & kategori ada di sini ===== -->
+    <!-- ===== Menu hamburger (drawer) — shortcut ada di sini; seksi Kategori disembunyikan sementara (SHOW_NAV_CATEGORIES) ===== -->
     <div class="nav-wrap" id="navWrap" aria-hidden="true">
       <div class="nav-backdrop" id="navBackdrop"></div>
       <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Menu Kretek FX">
@@ -1730,6 +1730,12 @@
        Untuk menampilkan lagi produk sampingan, ubah jadi true. Data 4 produk
        sampingan tetap tersimpan utuh di PRODUCTS di bawah ini. */
     var SHOW_SIDE_PRODUCTS = false;
+
+    /* Tampilkan seksi Kategori di menu hamburger (drawer)? false = seksi Kategori
+       disembunyikan dulu dari drawer. Untuk menampilkan lagi, ubah jadi true.
+       Data CATEGORIES + logika filter kategori tetap utuh dan tetap dipakai
+       di tempat lain (shortcut, breadcrumb, pencarian). */
+    var SHOW_NAV_CATEGORIES = false;
 
     var PRODUCTS = [
             {id:1, isMain:true, name:"PhantomTrading — Arbitrage Trading Software (Forex & Crypto)", cat:"Trading", icon:"phantom", tint:"#1a1f2e", ink:"#d4af37",
@@ -6864,11 +6870,14 @@
       html += SHORTCUTS.map(function(s,i){
         return '<button type="button" class="nav-item" data-msc="'+i+'"><span class="nav-ic">'+icon(s.icon)+'</span><span class="nav-label">'+(s.k?t(s.k):s.label)+'</span><span class="nav-arrow" aria-hidden="true">›</span></button>';
       }).join("");
-      html += '</div><div class="nav-group"><div class="nav-group-title">'+t("catH")+'</div>';
+      html += '</div>';
+      if(SHOW_NAV_CATEGORIES){ /* seksi Kategori di drawer disembunyikan sementara */
+      html += '<div class="nav-group"><div class="nav-group-title">'+t("catH")+'</div>';
       html += CATEGORIES.map(function(c){
         return '<button type="button" class="nav-item" data-mcat="'+c.name+'"><span class="nav-ic" style="background:'+c.tint+';color:'+c.ink+'">'+icon(c.icon)+'</span><span class="nav-label">'+catName(c.name)+'</span><span class="nav-count">'+(counts[c.name]||0)+' '+t("prodW")+'</span></button>';
       }).join("");
       html += '</div>';
+      }
       body.innerHTML = html;
       body.querySelectorAll("[data-msc]").forEach(function(el){
         el.addEventListener("click", function(){
@@ -6877,6 +6886,7 @@
           if(s) s.act();
         });
       });
+      if(SHOW_NAV_CATEGORIES){ /* binding tombol kategori (hanya bila seksinya tampil) */
       body.querySelectorAll("[data-mcat]").forEach(function(el){
         el.addEventListener("click", function(){
           closeNavDrawer();
@@ -6885,6 +6895,7 @@
           scrollRec();
         });
       });
+      }
     }
     function setCategory(cat){
       state.cat = cat;
