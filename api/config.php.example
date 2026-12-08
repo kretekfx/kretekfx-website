@@ -45,4 +45,11 @@ return [
     // yang hanya diketahui owner & asisten. Jangan pakai nilai contoh ini
     // di server, dan jangan pernah menaruh token asli di repo/GitHub.
     'admin_token' => 'GANTI_DENGAN_TOKEN_ACAK_PANJANG',
+
+    // --- Notifikasi Telegram instan ke owner (lihat SETUP_AUTH.md Langkah 7) ---
+    // Kosongkan keduanya untuk mematikan notifikasi Telegram.
+    'telegram_bot_token' => '',   // token bot dari @BotFather
+    'telegram_chat_id' => '',     // id chat owner (angka, mis. 123456789)
+    // JANGAN diisi di server: hanya untuk tes lokal (ganti base URL API).
+    'telegram_api_base' => '',
 ];
