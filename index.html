@@ -507,9 +507,11 @@
       .account-menu button{display:flex;width:100%;text-align:left;padding:10px 12px;border-radius:7px;color:var(--text);font-weight:600;font-size:13.5px;min-height:0}
       .account-menu button:hover{background:var(--surface-2);color:var(--gold-2)}
       .account-menu .am-email{display:block;padding:8px 12px 4px;color:var(--text-2);font-size:12.5px;word-break:break-word}
-      .auth-tabs{display:flex;gap:8px;margin-bottom:16px}
-      .auth-tabs button{flex:1;min-height:2.7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text-2);font-weight:700}
-      .auth-tabs button.on{background:var(--gold);color:var(--ink-on-gold);border-color:var(--gold)}
+      .auth-switch{text-align:center;margin:14px 0 0}
+      .auth-switch + .auth-switch{margin-top:8px}
+      .otp-step{text-align:center;color:var(--gold-2);font-weight:800;font-size:12.5px;letter-spacing:.05em;margin:0 0 12px}
+      .otp-note{text-align:center;font-size:14px}
+      .otp-note b{color:var(--text)}
       .auth-pane{display:none}
       .auth-pane.on{display:block}
       .auth-err{color:var(--danger);font-size:13px;min-height:1.2em;margin:6px 0}
@@ -518,14 +520,14 @@
       .auth-link{background:none;border:0;padding:0;min-height:0;color:var(--gold-2);font-weight:700;cursor:pointer;font-size:13.5px}
       .auth-link:hover{text-decoration:underline}
       .otp-boxes{display:flex;gap:8px;justify-content:center;margin:14px 0}
-      .otp-boxes input{width:46px;height:52px;text-align:center;font-size:22px;font-weight:800;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);padding:0}
+      .otp-boxes input{width:52px;height:58px;text-align:center;font-size:24px;font-weight:800;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);padding:0}
       .otp-boxes input:focus{border-color:var(--gold);outline:2px solid rgba(212,175,55,.4)}
       .otp-timer{color:var(--text-2);font-size:13px;text-align:center;margin:8px 0 0}
       .order-item{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface-2)}
       .order-item .oi-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
       .order-item .oi-status{color:var(--gold-2)}
       .order-item .oi-meta{color:var(--text-2);font-size:13px;margin-top:4px;line-height:1.5}
-      @media (max-width:640px){ .otp-boxes input{width:40px;height:48px;font-size:20px} }
+      @media (max-width:640px){ .otp-boxes input{width:44px;height:52px;font-size:22px} }
 
       /* ---------- Popup Tentang & Layanan Pelanggan (pakai gaya popup Cara Aktivasi) ---------- */
       .foot-heading-btn{color:inherit;font:inherit;font-weight:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;padding:0;min-height:0;cursor:pointer}
@@ -1604,17 +1606,12 @@
       <div class="activation-box" role="dialog" aria-modal="true" aria-labelledby="authTitle">
         <div class="activation-head">
           <div>
-            <h2 id="authTitle" data-i18n="authTitleMain">Daftar / Masuk</h2>
-            <p data-i18n="authSub">Akun pelanggan Kretek FX — pesanan &amp; lisensimu tersimpan di akun ini.</p>
+            <h2 id="authTitle">Masuk ke Akun</h2>
+            <p id="authSub">Selamat datang kembali — masuk untuk melihat pesanan &amp; lisensimu.</p>
           </div>
           <button type="button" class="activation-close" id="authClose" aria-label="Tutup">&times;</button>
         </div>
         <div class="activation-body">
-          <div class="auth-tabs" role="tablist">
-            <button type="button" id="tabRegisterBtn" role="tab" data-i18n="tabReg">Daftar</button>
-            <button type="button" id="tabLoginBtn" role="tab" data-i18n="tabLogin">Masuk</button>
-          </div>
-
           <!-- Daftar -->
           <div class="auth-pane" id="paneRegister">
             <p class="auth-note" data-i18n="regNote">Daftar dengan email aktif — kode verifikasi (OTP) dikirim ke email kamu.</p>
@@ -1626,6 +1623,7 @@
               <div class="auth-err" id="regErr"></div>
               <button class="btn btn-solid" type="submit" style="width:100%" id="regSubmit" data-i18n="regSubmit">Daftar &amp; Kirim Kode</button>
             </form>
+            <p class="auth-switch"><button type="button" class="auth-link" id="toLoginLink" data-i18n="authToLogin">Sudah punya akun? Masuk di sini</button></p>
           </div>
 
           <!-- Masuk -->
@@ -1636,19 +1634,22 @@
               <div class="auth-err" id="loginErr"></div>
               <button class="btn btn-solid" type="submit" style="width:100%" id="loginSubmit" data-i18n="loginSubmit">Masuk</button>
             </form>
-            <p style="text-align:center;margin:14px 0 0"><button type="button" class="auth-link" id="otpLoginLink" data-i18n="otpLoginLink">Masuk dengan kode OTP email</button></p>
-            <div id="otpLoginBox" hidden style="margin-top:14px">
-              <p class="auth-note" data-i18n="otpLoginNote">Kami kirim kode 6 digit ke email kamu — tanpa password.</p>
-              <div class="field"><label for="otpLoginEmail" data-i18n="emailL">Email *</label><input id="otpLoginEmail" type="email" inputmode="email" autocomplete="email" placeholder="cth. nama@email.com" data-i18n-ph="exEmailPh" /></div>
-              <div class="auth-err" id="otpLoginErr"></div>
-              <button class="btn btn-outline" type="button" style="width:100%" id="otpLoginSendBtn" data-i18n="otpSendBtn">Kirim Kode OTP</button>
-            </div>
+            <p class="auth-switch"><button type="button" class="auth-link" id="toRegisterLink" data-i18n="authToRegister">Belum punya akun? Daftar di sini</button></p>
+            <p class="auth-switch"><button type="button" class="auth-link" id="otpLoginLink" data-i18n="authOtpLoginLink">Lupa password? Masuk dengan kode OTP email</button></p>
           </div>
 
           <!-- Verifikasi OTP -->
           <div class="auth-pane" id="paneOtp">
-            <p class="auth-note" id="otpNote" data-i18n="otpNote">Masukkan 6 digit kode yang dikirim ke email kamu. Kode berlaku 10 menit.</p>
-            <div class="otp-boxes" id="otpBoxes">
+            <p class="otp-step" data-i18n="otpStep">Langkah 2 dari 2 — Verifikasi email</p>
+            <div id="otpSendBlock">
+              <p class="auth-note" data-i18n="otpSendNote">Masukkan email akun kamu — kami kirim kode 6 digit ke email itu, tanpa password.</p>
+              <div class="field"><label for="otpLoginEmail" data-i18n="emailL">Email *</label><input id="otpLoginEmail" type="email" inputmode="email" autocomplete="email" placeholder="cth. nama@email.com" data-i18n-ph="exEmailPh" /></div>
+              <div class="auth-err" id="otpLoginErr"></div>
+              <button class="btn btn-outline" type="button" style="width:100%" id="otpLoginSendBtn" data-i18n="otpSendBtn">Kirim Kode OTP</button>
+            </div>
+            <div id="otpCodeBlock" hidden>
+              <p class="auth-note otp-note" id="otpNote">Masukkan 6 digit kode yang dikirim ke email kamu. Kode berlaku 10 menit.</p>
+              <div class="otp-boxes" id="otpBoxes">
               <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 1" />
               <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 2" />
               <input type="text" inputmode="numeric" maxlength="1" aria-label="Digit 3" />
@@ -1659,7 +1660,9 @@
             <div class="auth-err" id="otpErr" style="text-align:center"></div>
             <button class="btn btn-solid" type="button" style="width:100%" id="otpVerifyBtn" data-i18n="otpVerifyBtn">Verifikasi &amp; Masuk</button>
             <p class="otp-timer" id="otpTimer"></p>
-            <p style="text-align:center;margin:10px 0 0"><button type="button" class="auth-link" id="otpResendBtn" disabled data-i18n="otpResend">Kirim ulang kode</button></p>
+              <p style="text-align:center;margin:10px 0 0"><button type="button" class="auth-link" id="otpResendBtn" disabled data-i18n="otpResend">Kirim ulang kode</button></p>
+            </div>
+            <p class="auth-switch"><button type="button" class="auth-link" id="otpBackLink" data-i18n="otpBack">← Kembali</button></p>
           </div>
         </div>
       </div>
@@ -1822,6 +1825,18 @@
         authOtpReq:"Masukkan 6 digit kode OTP.",
         authSending:"Mengirim…",
         authSub:"Akun pelanggan Kretek FX — pesanan & lisensimu tersimpan di akun ini.",
+        authTitleReg:"Daftar Akun Baru",
+        authSubReg:"Buat akun Kretek FX — pesanan & lisensimu tersimpan di akun ini.",
+        authTitleLogin:"Masuk ke Akun",
+        authSubLogin:"Selamat datang kembali — masuk untuk melihat pesanan & lisensimu.",
+        authTitleOtp:"Cek Email Kamu",
+        authSubOtp:"Satu langkah lagi — verifikasi email kamu.",
+        authToLogin:"Sudah punya akun? Masuk di sini",
+        authToRegister:"Belum punya akun? Daftar di sini",
+        authOtpLoginLink:"Lupa password? Masuk dengan kode OTP email",
+        otpStep:"Langkah 2 dari 2 — Verifikasi email",
+        otpBack:"← Kembali",
+        otpSendNote:"Masukkan email akun kamu — kami kirim kode 6 digit ke email itu, tanpa password.",
         authTitleMain:"Daftar / Masuk",
         authTitleVerify:"Verifikasi Email",
         authVerifying:"Memverifikasi…",
@@ -2050,6 +2065,18 @@
         authOtpReq:"Enter the 6-digit OTP code.",
         authSending:"Sending…",
         authSub:"Kretek FX customer account — your orders & licenses are saved in this account.",
+        authTitleReg:"Create a New Account",
+        authSubReg:"Create your Kretek FX account — your orders & licenses are saved in this account.",
+        authTitleLogin:"Log In to Your Account",
+        authSubLogin:"Welcome back — log in to view your orders & licenses.",
+        authTitleOtp:"Check Your Email",
+        authSubOtp:"One more step — verify your email.",
+        authToLogin:"Already have an account? Log in here",
+        authToRegister:"Don't have an account? Sign up here",
+        authOtpLoginLink:"Forgot your password? Log in with an email OTP code",
+        otpStep:"Step 2 of 2 — Email verification",
+        otpBack:"← Back",
+        otpSendNote:"Enter your account email — we'll send a 6-digit code to it, no password needed.",
         authTitleMain:"Sign Up / Log In",
         authTitleVerify:"Email Verification",
         authVerifying:"Verifying…",
@@ -2279,6 +2306,18 @@
         authOtpReq:"Masukkan kod OTP 6 digit.",
         authSending:"Menghantar…",
         authSub:"Akaun pelanggan Kretek FX — pesanan & lesen anda tersimpan dalam akaun ini.",
+        authTitleReg:"Daftar Akaun Baharu",
+        authSubReg:"Buat akaun Kretek FX — pesanan & lesen anda tersimpan dalam akaun ini.",
+        authTitleLogin:"Log Masuk ke Akaun",
+        authSubLogin:"Selamat kembali — log masuk untuk melihat pesanan & lesen anda.",
+        authTitleOtp:"Semak E-mel Anda",
+        authSubOtp:"Satu langkah lagi — sahkan e-mel anda.",
+        authToLogin:"Sudah ada akaun? Log masuk di sini",
+        authToRegister:"Belum ada akaun? Daftar di sini",
+        authOtpLoginLink:"Lupa kata laluan? Log masuk dengan kod OTP e-mel",
+        otpStep:"Langkah 2 daripada 2 — Pengesahan e-mel",
+        otpBack:"← Kembali",
+        otpSendNote:"Masukkan e-mel akaun anda — kami akan hantar kod 6 digit ke e-mel itu, tanpa kata laluan.",
         authTitleMain:"Daftar / Log Masuk",
         authTitleVerify:"Pengesahan E-mel",
         authVerifying:"Mengesahkan…",
@@ -2507,6 +2546,18 @@
         authOtpReq:"请输入 6 位 OTP 验证码。",
         authSending:"发送中…",
         authSub:"Kretek FX 客户账户——您的订单和许可证保存在此账户中。",
+        authTitleReg:"创建新账户",
+        authSubReg:"创建 Kretek FX 账户——您的订单和许可证将保存在此账户中。",
+        authTitleLogin:"登录您的账户",
+        authSubLogin:"欢迎回来——登录以查看您的订单和许可证。",
+        authTitleOtp:"请查收您的邮箱",
+        authSubOtp:"还差一步——验证您的邮箱。",
+        authToLogin:"已有账户？在此登录",
+        authToRegister:"还没有账户？在此注册",
+        authOtpLoginLink:"忘记密码？使用邮箱 OTP 验证码登录",
+        otpStep:"第 2 步，共 2 步——邮箱验证",
+        otpBack:"← 返回",
+        otpSendNote:"输入您的账户邮箱——我们将向该邮箱发送 6 位验证码，无需密码。",
         authTitleMain:"注册 / 登录",
         authTitleVerify:"验证邮箱",
         authVerifying:"验证中…",
@@ -2735,6 +2786,18 @@
         authOtpReq:"6桁のOTPコードを入力してください。",
         authSending:"送信中…",
         authSub:"Kretek FXの顧客アカウント——注文とライセンスはこのアカウントに保存されます。",
+        authTitleReg:"新規アカウントを作成",
+        authSubReg:"Kretek FXアカウントを作成——注文とライセンスはこのアカウントに保存されます。",
+        authTitleLogin:"アカウントにログイン",
+        authSubLogin:"おかえりなさい——注文とライセンスを見るにはログインしてください。",
+        authTitleOtp:"メールをご確認ください",
+        authSubOtp:"あと一歩——メールアドレスを確認してください。",
+        authToLogin:"アカウントをお持ちですか？こちらからログイン",
+        authToRegister:"アカウントをお持ちでないですか？こちらから登録",
+        authOtpLoginLink:"パスワードをお忘れですか？メールOTPコードでログイン",
+        otpStep:"ステップ 2/2——メール認証",
+        otpBack:"← 戻る",
+        otpSendNote:"アカウントのメールアドレスを入力してください——6桁のコードをお送りします。パスワードは不要です。",
         authTitleMain:"登録 / ログイン",
         authTitleVerify:"メール認証",
         authVerifying:"確認中…",
@@ -2963,6 +3026,18 @@
         authOtpReq:"6자리 OTP 코드를 입력하세요.",
         authSending:"보내는 중…",
         authSub:"Kretek FX 고객 계정 — 주문과 라이선스가 이 계정에 저장됩니다.",
+        authTitleReg:"새 계정 만들기",
+        authSubReg:"Kretek FX 계정을 만드세요 — 주문과 라이선스가 이 계정에 저장됩니다.",
+        authTitleLogin:"계정에 로그인",
+        authSubLogin:"다시 오신 것을 환영합니다 — 주문과 라이선스를 보려면 로그인하세요.",
+        authTitleOtp:"이메일을 확인하세요",
+        authSubOtp:"마지막 단계 — 이메일을 인증하세요.",
+        authToLogin:"이미 계정이 있나요? 여기서 로그인",
+        authToRegister:"계정이 없나요? 여기서 가입",
+        authOtpLoginLink:"비밀번호를 잊으셨나요? 이메일 OTP 코드로 로그인",
+        otpStep:"2단계 중 2단계 — 이메일 인증",
+        otpBack:"← 뒤로",
+        otpSendNote:"계정 이메일을 입력하세요 — 비밀번호 없이 6자리 코드를 보내드립니다.",
         authTitleMain:"가입 / 로그인",
         authTitleVerify:"이메일 인증",
         authVerifying:"확인 중…",
@@ -3191,6 +3266,18 @@
         authOtpReq:"Introduce el código OTP de 6 dígitos.",
         authSending:"Enviando…",
         authSub:"Cuenta de cliente de Kretek FX: tus pedidos y licencias se guardan en esta cuenta.",
+        authTitleReg:"Crear una cuenta nueva",
+        authSubReg:"Crea tu cuenta de Kretek FX: tus pedidos y licencias se guardan en esta cuenta.",
+        authTitleLogin:"Inicia sesión en tu cuenta",
+        authSubLogin:"Te damos la bienvenida de nuevo: inicia sesión para ver tus pedidos y licencias.",
+        authTitleOtp:"Revisa tu correo",
+        authSubOtp:"Un paso más: verifica tu correo electrónico.",
+        authToLogin:"¿Ya tienes cuenta? Inicia sesión aquí",
+        authToRegister:"¿No tienes cuenta? Regístrate aquí",
+        authOtpLoginLink:"¿Olvidaste tu contraseña? Inicia sesión con un código OTP por correo",
+        otpStep:"Paso 2 de 2: verificación de correo",
+        otpBack:"← Volver",
+        otpSendNote:"Escribe el correo de tu cuenta: te enviaremos un código de 6 dígitos, sin contraseña.",
         authTitleMain:"Registrarse / Iniciar sesión",
         authTitleVerify:"Verificación de correo",
         authVerifying:"Verificando…",
@@ -3419,6 +3506,18 @@
         authOtpReq:"Saisissez le code OTP à 6 chiffres.",
         authSending:"Envoi…",
         authSub:"Compte client Kretek FX — vos commandes et licences sont enregistrées dans ce compte.",
+        authTitleReg:"Créer un nouveau compte",
+        authSubReg:"Créez votre compte Kretek FX — vos commandes et licences sont enregistrées dans ce compte.",
+        authTitleLogin:"Se connecter à votre compte",
+        authSubLogin:"Bon retour — connectez-vous pour voir vos commandes et licences.",
+        authTitleOtp:"Vérifiez votre e-mail",
+        authSubOtp:"Une dernière étape — vérifiez votre e-mail.",
+        authToLogin:"Vous avez déjà un compte ? Connectez-vous ici",
+        authToRegister:"Pas encore de compte ? Inscrivez-vous ici",
+        authOtpLoginLink:"Mot de passe oublié ? Connectez-vous avec un code OTP par e-mail",
+        otpStep:"Étape 2 sur 2 — Vérification de l'e-mail",
+        otpBack:"← Retour",
+        otpSendNote:"Saisissez l'e-mail de votre compte — nous vous enverrons un code à 6 chiffres, sans mot de passe.",
         authTitleMain:"S'inscrire / Se connecter",
         authTitleVerify:"Vérification de l'e-mail",
         authVerifying:"Vérification…",
@@ -3647,6 +3746,18 @@
         authOtpReq:"Bitte den 6-stelligen OTP-Code eingeben.",
         authSending:"Wird gesendet…",
         authSub:"Kretek FX Kundenkonto — Ihre Bestellungen & Lizenzen werden in diesem Konto gespeichert.",
+        authTitleReg:"Neues Konto erstellen",
+        authSubReg:"Erstellen Sie Ihr Kretek FX-Konto — Ihre Bestellungen & Lizenzen werden in diesem Konto gespeichert.",
+        authTitleLogin:"Bei Ihrem Konto anmelden",
+        authSubLogin:"Willkommen zurück — melden Sie sich an, um Ihre Bestellungen & Lizenzen zu sehen.",
+        authTitleOtp:"Prüfen Sie Ihre E-Mails",
+        authSubOtp:"Ein letzter Schritt — bestätigen Sie Ihre E-Mail.",
+        authToLogin:"Schon ein Konto? Hier anmelden",
+        authToRegister:"Noch kein Konto? Hier registrieren",
+        authOtpLoginLink:"Passwort vergessen? Mit einem OTP-Code per E-Mail anmelden",
+        otpStep:"Schritt 2 von 2 — E-Mail-Verifizierung",
+        otpBack:"← Zurück",
+        otpSendNote:"Geben Sie die E-Mail Ihres Kontos ein — wir senden Ihnen einen 6-stelligen Code, ganz ohne Passwort.",
         authTitleMain:"Registrieren / Anmelden",
         authTitleVerify:"E-Mail-Verifizierung",
         authVerifying:"Wird geprüft…",
@@ -3875,6 +3986,18 @@
         authOtpReq:"Digite o código OTP de 6 dígitos.",
         authSending:"Enviando…",
         authSub:"Conta de cliente Kretek FX — seus pedidos e licenças ficam salvos nesta conta.",
+        authTitleReg:"Criar uma conta nova",
+        authSubReg:"Crie sua conta Kretek FX — seus pedidos e licenças ficam salvos nesta conta.",
+        authTitleLogin:"Entrar na sua conta",
+        authSubLogin:"Bem-vindo de volta — entre para ver seus pedidos e licenças.",
+        authTitleOtp:"Confira seu e-mail",
+        authSubOtp:"Só mais um passo — verifique seu e-mail.",
+        authToLogin:"Já tem conta? Entre aqui",
+        authToRegister:"Não tem conta? Cadastre-se aqui",
+        authOtpLoginLink:"Esqueceu a senha? Entre com um código OTP por e-mail",
+        otpStep:"Passo 2 de 2 — Verificação de e-mail",
+        otpBack:"← Voltar",
+        otpSendNote:"Digite o e-mail da sua conta — enviaremos um código de 6 dígitos, sem senha.",
         authTitleMain:"Cadastrar / Entrar",
         authTitleVerify:"Verificação de e-mail",
         authVerifying:"Verificando…",
@@ -4103,6 +4226,18 @@
         authOtpReq:"أدخل رمز OTP المكوّن من 6 أرقام.",
         authSending:"جارٍ الإرسال…",
         authSub:"حساب عميل Kretek FX — طلباتك وتراخيصك محفوظة في هذا الحساب.",
+        authTitleReg:"إنشاء حساب جديد",
+        authSubReg:"أنشئ حساب Kretek FX — طلباتك وتراخيصك محفوظة في هذا الحساب.",
+        authTitleLogin:"تسجيل الدخول إلى حسابك",
+        authSubLogin:"مرحبًا بعودتك — سجّل الدخول لعرض طلباتك وتراخيصك.",
+        authTitleOtp:"تحقق من بريدك الإلكتروني",
+        authSubOtp:"خطوة أخيرة — تحقق من بريدك الإلكتروني.",
+        authToLogin:"لديك حساب بالفعل؟ سجّل الدخول هنا",
+        authToRegister:"ليس لديك حساب؟ سجّل هنا",
+        authOtpLoginLink:"نسيت كلمة المرور؟ سجّل الدخول برمز OTP عبر البريد الإلكتروني",
+        otpStep:"الخطوة 2 من 2 — التحقق من البريد الإلكتروني",
+        otpBack:"← رجوع",
+        otpSendNote:"أدخل البريد الإلكتروني لحسابك — سنرسل رمزًا من 6 أرقام إليه، دون كلمة مرور.",
         authTitleMain:"التسجيل / تسجيل الدخول",
         authTitleVerify:"التحقق من البريد الإلكتروني",
         authVerifying:"جارٍ التحقق…",
@@ -4331,6 +4466,18 @@
         authOtpReq:"6 अंकों का OTP कोड दर्ज करें।",
         authSending:"भेजा जा रहा है…",
         authSub:"Kretek FX ग्राहक खाता — आपके ऑर्डर और लाइसेंस इस खाते में सहेजे जाते हैं।",
+        authTitleReg:"नया खाता बनाएँ",
+        authSubReg:"अपना Kretek FX खाता बनाएँ — आपके ऑर्डर और लाइसेंस इस खाते में सहेजे जाते हैं।",
+        authTitleLogin:"अपने खाते में लॉग इन करें",
+        authSubLogin:"वापसी पर स्वागत है — अपने ऑर्डर और लाइसेंस देखने के लिए लॉग इन करें।",
+        authTitleOtp:"अपना ईमेल देखें",
+        authSubOtp:"एक आखिरी कदम — अपना ईमेल सत्यापित करें।",
+        authToLogin:"पहले से खाता है? यहाँ लॉग इन करें",
+        authToRegister:"खाता नहीं है? यहाँ साइन अप करें",
+        authOtpLoginLink:"पासवर्ड भूल गए? ईमेल OTP कोड से लॉग इन करें",
+        otpStep:"चरण 2 में से 2 — ईमेल सत्यापन",
+        otpBack:"← वापस",
+        otpSendNote:"अपने खाते का ईमेल दर्ज करें — हम उस पर बिना पासवर्ड के 6 अंकों का कोड भेजेंगे।",
         authTitleMain:"साइन अप / लॉग इन",
         authTitleVerify:"ईमेल सत्यापन",
         authVerifying:"सत्यापित किया जा रहा है…",
@@ -4559,6 +4706,18 @@
         authOtpReq:"Введите 6-значный код OTP.",
         authSending:"Отправка…",
         authSub:"Учётная запись клиента Kretek FX — ваши заказы и лицензии сохраняются в этом аккаунте.",
+        authTitleReg:"Создать новый аккаунт",
+        authSubReg:"Создайте аккаунт Kretek FX — ваши заказы и лицензии сохраняются в этом аккаунте.",
+        authTitleLogin:"Войти в аккаунт",
+        authSubLogin:"С возвращением — войдите, чтобы посмотреть свои заказы и лицензии.",
+        authTitleOtp:"Проверьте свою почту",
+        authSubOtp:"Остался один шаг — подтвердите свою почту.",
+        authToLogin:"Уже есть аккаунт? Войдите здесь",
+        authToRegister:"Нет аккаунта? Зарегистрируйтесь здесь",
+        authOtpLoginLink:"Забыли пароль? Войдите по коду OTP из письма",
+        otpStep:"Шаг 2 из 2 — Подтверждение e-mail",
+        otpBack:"← Назад",
+        otpSendNote:"Введите почту вашего аккаунта — мы отправим на неё 6-значный код, без пароля.",
         authTitleMain:"Регистрация / Вход",
         authTitleVerify:"Подтверждение e-mail",
         authVerifying:"Проверка…",
@@ -4787,6 +4946,18 @@
         authOtpReq:"กรอกรหัส OTP 6 หลัก",
         authSending:"กำลังส่ง…",
         authSub:"บัญชีลูกค้า Kretek FX — คำสั่งซื้อและใบอนุญาตของคุณจะถูกบันทึกไว้ในบัญชีนี้",
+        authTitleReg:"สร้างบัญชีใหม่",
+        authSubReg:"สร้างบัญชี Kretek FX ของคุณ — คำสั่งซื้อและใบอนุญาตของคุณจะถูกบันทึกไว้ในบัญชีนี้",
+        authTitleLogin:"เข้าสู่ระบบบัญชีของคุณ",
+        authSubLogin:"ยินดีต้อนรับกลับ — เข้าสู่ระบบเพื่อดูคำสั่งซื้อและใบอนุญาตของคุณ",
+        authTitleOtp:"ตรวจสอบอีเมลของคุณ",
+        authSubOtp:"อีกขั้นตอนเดียว — ยืนยันอีเมลของคุณ",
+        authToLogin:"มีบัญชีอยู่แล้ว? เข้าสู่ระบบที่นี่",
+        authToRegister:"ยังไม่มีบัญชี? สมัครที่นี่",
+        authOtpLoginLink:"ลืมรหัสผ่าน? เข้าสู่ระบบด้วยรหัส OTP ทางอีเมล",
+        otpStep:"ขั้นตอนที่ 2 จาก 2 — ยืนยันอีเมล",
+        otpBack:"← กลับ",
+        otpSendNote:"กรอกอีเมลบัญชีของคุณ — เราจะส่งรหัส 6 หลักไปให้โดยไม่ต้องใช้รหัสผ่าน",
         authTitleMain:"สมัคร / เข้าสู่ระบบ",
         authTitleVerify:"ยืนยันอีเมล",
         authVerifying:"กำลังยืนยัน…",
@@ -5029,6 +5200,18 @@
         authOtpReq:"Nhập mã OTP 6 chữ số.",
         authSending:"Đang gửi…",
         authSub:"Tài khoản khách hàng Kretek FX — đơn hàng & giấy phép của bạn được lưu trong tài khoản này.",
+        authTitleReg:"Tạo tài khoản mới",
+        authSubReg:"Tạo tài khoản Kretek FX của bạn — đơn hàng & giấy phép của bạn được lưu trong tài khoản này.",
+        authTitleLogin:"Đăng nhập vào tài khoản",
+        authSubLogin:"Chào mừng trở lại — đăng nhập để xem đơn hàng & giấy phép của bạn.",
+        authTitleOtp:"Kiểm tra email của bạn",
+        authSubOtp:"Còn một bước nữa — xác minh email của bạn.",
+        authToLogin:"Đã có tài khoản? Đăng nhập tại đây",
+        authToRegister:"Chưa có tài khoản? Đăng ký tại đây",
+        authOtpLoginLink:"Quên mật khẩu? Đăng nhập bằng mã OTP qua email",
+        otpStep:"Bước 2 trên 2 — Xác minh email",
+        otpBack:"← Quay lại",
+        otpSendNote:"Nhập email tài khoản của bạn — chúng tôi sẽ gửi mã 6 chữ số tới đó, không cần mật khẩu.",
         authTitleMain:"Đăng ký / Đăng nhập",
         authTitleVerify:"Xác minh Email",
         authVerifying:"Đang xác minh…",
@@ -5271,6 +5454,18 @@
         authOtpReq:"6 haneli OTP kodunu girin.",
         authSending:"Gönderiliyor…",
         authSub:"Kretek FX müşteri hesabı — siparişleriniz ve lisanslarınız bu hesapta saklanır.",
+        authTitleReg:"Yeni Hesap Oluştur",
+        authSubReg:"Kretek FX hesabınızı oluşturun — siparişleriniz ve lisanslarınız bu hesapta saklanır.",
+        authTitleLogin:"Hesabınıza Giriş Yapın",
+        authSubLogin:"Tekrar hoş geldiniz — siparişlerinizi ve lisanslarınızı görmek için giriş yapın.",
+        authTitleOtp:"E-postanızı Kontrol Edin",
+        authSubOtp:"Son bir adım — e-postanızı doğrulayın.",
+        authToLogin:"Zaten hesabınız var mı? Buradan giriş yapın",
+        authToRegister:"Hesabınız yok mu? Buradan kaydolun",
+        authOtpLoginLink:"Şifrenizi mi unuttunuz? E-posta OTP koduyla giriş yapın",
+        otpStep:"2'de 2. Adım — E-posta Doğrulama",
+        otpBack:"← Geri",
+        otpSendNote:"Hesap e-postanızı girin — şifre gerekmeden 6 haneli bir kod göndereceğiz.",
         authTitleMain:"Kayıt Ol / Giriş Yap",
         authTitleVerify:"E-posta Doğrulama",
         authVerifying:"Doğrulanıyor…",
@@ -5513,6 +5708,18 @@
         authOtpReq:"Voer de 6-cijferige OTP-code in.",
         authSending:"Verzenden…",
         authSub:"Kretek FX-klantaccount — je bestellingen & licenties worden in dit account bewaard.",
+        authTitleReg:"Nieuw account aanmaken",
+        authSubReg:"Maak je Kretek FX-account aan — je bestellingen & licenties worden in dit account bewaard.",
+        authTitleLogin:"Inloggen op je account",
+        authSubLogin:"Welkom terug — log in om je bestellingen & licenties te bekijken.",
+        authTitleOtp:"Controleer je e-mail",
+        authSubOtp:"Nog één stap — verifieer je e-mail.",
+        authToLogin:"Heb je al een account? Log hier in",
+        authToRegister:"Nog geen account? Registreer je hier",
+        authOtpLoginLink:"Wachtwoord vergeten? Log in met een OTP-code per e-mail",
+        otpStep:"Stap 2 van 2 — E-mailverificatie",
+        otpBack:"← Terug",
+        otpSendNote:"Voer de e-mail van je account in — we sturen je een 6-cijferige code, zonder wachtwoord.",
         authTitleMain:"Registreren / Inloggen",
         authTitleVerify:"E-mailverificatie",
         authVerifying:"Verifiëren…",
@@ -5755,6 +5962,18 @@
         authOtpReq:"Inserisci il codice OTP di 6 cifre.",
         authSending:"Invio in corso…",
         authSub:"Account cliente Kretek FX — i tuoi ordini e le tue licenze sono salvati in questo account.",
+        authTitleReg:"Crea un nuovo account",
+        authSubReg:"Crea il tuo account Kretek FX — i tuoi ordini e le tue licenze sono salvati in questo account.",
+        authTitleLogin:"Accedi al tuo account",
+        authSubLogin:"Bentornato — accedi per vedere i tuoi ordini e le tue licenze.",
+        authTitleOtp:"Controlla la tua email",
+        authSubOtp:"Un ultimo passo — verifica la tua email.",
+        authToLogin:"Hai già un account? Accedi qui",
+        authToRegister:"Non hai un account? Registrati qui",
+        authOtpLoginLink:"Password dimenticata? Accedi con un codice OTP via email",
+        otpStep:"Passaggio 2 di 2 — Verifica email",
+        otpBack:"← Indietro",
+        otpSendNote:"Inserisci l'email del tuo account — ti invieremo un codice di 6 cifre, senza password.",
         authTitleMain:"Registrati / Accedi",
         authTitleVerify:"Verifica email",
         authVerifying:"Verifica in corso…",
@@ -5997,6 +6216,18 @@
         authOtpReq:"Ilagay ang 6-digit na OTP code.",
         authSending:"Ipinapadala…",
         authSub:"Account ng customer ng Kretek FX — ang iyong mga order at lisensya ay naka-save sa account na ito.",
+        authTitleReg:"Gumawa ng Bagong Account",
+        authSubReg:"Gumawa ng Kretek FX account — ang iyong mga order at lisensya ay naka-save sa account na ito.",
+        authTitleLogin:"Mag-log In sa Iyong Account",
+        authSubLogin:"Maligayang pagbabalik — mag-log in para makita ang iyong mga order at lisensya.",
+        authTitleOtp:"Suriin ang Iyong Email",
+        authSubOtp:"Isang hakbang na lang — i-verify ang iyong email.",
+        authToLogin:"May account ka na? Mag-log in dito",
+        authToRegister:"Wala ka pang account? Mag-sign up dito",
+        authOtpLoginLink:"Nakalimutan ang password? Mag-log in gamit ang OTP code sa email",
+        otpStep:"Hakbang 2 sa 2 — Pag-verify ng Email",
+        otpBack:"← Bumalik",
+        otpSendNote:"Ilagay ang email ng iyong account — magpapadala kami ng 6-digit code doon, walang password na kailangan.",
         authTitleMain:"Mag-sign Up / Mag-log In",
         authTitleVerify:"Pag-verify ng Email",
         authVerifying:"Bini-verify…",
@@ -6445,6 +6676,7 @@
       if(state.detail && state.view==="detail") openDetail(state.detail.id);
       if(state.view==="checkout") renderCheckout();
       if(typeof renderCustomer==="function") renderCustomer();
+      if(typeof refreshAuthTitles==="function") refreshAuthTitles();
       refreshRateNotes();
     }
 
@@ -7079,7 +7311,8 @@
        Bila API belum dikonfigurasi (config.php belum dibuat), semua panggilan
        gagal dengan pesan yang jelas dan toko tetap jalan sebagai tamu. */
     var customer = null; /* {id,name,email,whatsapp} setelah login */
-    var otpState = {email:"", purpose:"register", resendAt:0, timer:null};
+    var otpState = {email:"", purpose:"register", resendAt:0, timer:null, sent:false, returnTo:"login"};
+    var authScreen = "login"; /* layar modal akun yang sedang tampil: register | login | otp */
     function api(path, opts){
       opts = opts || {};
       opts.credentials = "same-origin";
@@ -7097,13 +7330,31 @@
       document.getElementById("authModal").classList.remove("open");
       document.getElementById("authModal").setAttribute("aria-hidden","true");
     }
+    function refreshAuthTitles(){
+      var map = {register:["authTitleReg","authSubReg"], login:["authTitleLogin","authSubLogin"], otp:["authTitleOtp","authSubOtp"]};
+      var m = map[authScreen] || map.login;
+      document.getElementById("authTitle").textContent = t(m[0]);
+      document.getElementById("authSub").textContent = t(m[1]);
+      if(authScreen==="otp" && otpState.sent && otpState.email){
+        document.getElementById("otpNote").innerHTML = fmt(t("otpNoteTo"), {email:"<b>"+esc(otpState.email)+"</b>"});
+      }
+    }
     function showAuthPane(which){
+      authScreen = which;
       ["Register","Login","Otp"].forEach(function(p){
         document.getElementById("pane"+p).classList.toggle("on", p.toLowerCase()===which);
       });
-      document.getElementById("tabRegisterBtn").classList.toggle("on", which==="register");
-      document.getElementById("tabLoginBtn").classList.toggle("on", which==="login" || which==="otp");
-      document.getElementById("authTitle").textContent = which==="otp" ? t("authTitleVerify") : t("authTitleMain");
+      var isOtp = which==="otp";
+      document.getElementById("otpSendBlock").hidden = !isOtp || otpState.sent;
+      document.getElementById("otpCodeBlock").hidden = !isOtp || !otpState.sent;
+      refreshAuthTitles();
+    }
+    function openOtpLogin(){
+      otpState.sent = false; otpState.purpose = "login"; otpState.returnTo = "login";
+      document.getElementById("otpLoginErr").textContent = "";
+      showAuthPane("otp");
+      var e = document.getElementById("otpLoginEmail");
+      if(e){ if(!e.value) e.value = document.getElementById("loginEmail").value; e.focus(); }
     }
     function renderCustomer(){
       var lbl = document.getElementById("loginLabel");
@@ -7142,7 +7393,7 @@
     }
     function showOtpStep(email, purpose){
       otpState.email = email; otpState.purpose = purpose;
-      document.getElementById("otpNote").textContent = fmt(t("otpNoteTo"), {email: email});
+      otpState.sent = true; otpState.returnTo = purpose==="login" ? "login" : "register";
       document.getElementById("otpErr").textContent = "";
       clearOtpBoxes();
       showAuthPane("otp");
@@ -7384,8 +7635,9 @@
     document.getElementById("ordersClose").addEventListener("click", closeOrdersModal);
     document.getElementById("ordersBackdrop").addEventListener("click", closeOrdersModal);
     document.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ closeAuth(); closeOrdersModal(); } });
-    document.getElementById("tabRegisterBtn").addEventListener("click", function(){ showAuthPane("register"); });
-    document.getElementById("tabLoginBtn").addEventListener("click", function(){ showAuthPane("login"); });
+    document.getElementById("toLoginLink").addEventListener("click", function(){ showAuthPane("login"); });
+    document.getElementById("toRegisterLink").addEventListener("click", function(){ showAuthPane("register"); });
+    document.getElementById("otpBackLink").addEventListener("click", function(){ showAuthPane(otpState.returnTo || "login"); });
     document.getElementById("registerForm").addEventListener("submit", function(ev){
       ev.preventDefault();
       var err = document.getElementById("regErr"); err.textContent = "";
@@ -7415,11 +7667,7 @@
         else err.textContent = (r && r.message) ? authMsg(r.message) : t("eLoginFail");
       });
     });
-    document.getElementById("otpLoginLink").addEventListener("click", function(){
-      var box = document.getElementById("otpLoginBox");
-      box.hidden = !box.hidden;
-      if(!box.hidden){ var e = document.getElementById("otpLoginEmail"); if(!e.value) e.value = document.getElementById("loginEmail").value; e.focus(); }
-    });
+    document.getElementById("otpLoginLink").addEventListener("click", openOtpLogin);
     document.getElementById("otpLoginSendBtn").addEventListener("click", function(){
       var err = document.getElementById("otpLoginErr"); err.textContent = "";
       var email = document.getElementById("otpLoginEmail").value.trim();
