@@ -2,12 +2,14 @@
 /** GET -> daftar pesanan milik akun yang login (cocok customer_id ATAU email). */
 declare(strict_types=1);
 require __DIR__ . '/bootstrap.php';
+require __DIR__ . '/license-lib.php';
 require_method('GET');
 $customer = current_customer();
 if (!$customer) {
     json(['ok' => false, 'error' => 'unauthorized', 'message' => 'Masuk dulu untuk melihat pesananmu.'], 401);
 }
-$st = $pdo->prepare('SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at FROM orders WHERE customer_id = ? OR email = ? ORDER BY created_at DESC, id DESC LIMIT 50');
+$proofCol = orders_has_proof_path($pdo) ? 'proof_path' : 'NULL AS proof_path';
+$st = $pdo->prepare("SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at, $proofCol FROM orders WHERE customer_id = ? OR email = ? ORDER BY created_at DESC, id DESC LIMIT 50");
 $st->execute([(int) $customer['id'], $customer['email']]);
 $orders = $st->fetchAll();
 foreach ($orders as &$o) {
