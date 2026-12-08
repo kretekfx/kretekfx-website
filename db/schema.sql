@@ -10,8 +10,7 @@ CREATE TABLE IF NOT EXISTS customers (
     password_hash VARCHAR(255) NOT NULL,
     email_verified_at DATETIME NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_customers_email (email)
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS otps (
@@ -44,7 +43,6 @@ CREATE TABLE IF NOT EXISTS orders (
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_orders_customer (customer_id),
     INDEX idx_orders_email (email),
-    INDEX idx_orders_code (code),
     CONSTRAINT fk_orders_customer
         FOREIGN KEY (customer_id) REFERENCES customers (id)
         ON DELETE SET NULL
@@ -57,6 +55,5 @@ CREATE TABLE IF NOT EXISTS product_licenses (
     id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
     product_key VARCHAR(60) NOT NULL UNIQUE,
     license_text TEXT NOT NULL,
-    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
-    INDEX idx_licenses_key (product_key)
+    updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
