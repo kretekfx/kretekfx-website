@@ -14,9 +14,12 @@ di server).
 | `api/bootstrap.php`, `api/otp.php`, `api/smtp.php` | Session, koneksi DB, logika OTP, fallback SMTP, kirim email umum |
 | `api/admin-orders.php`, `api/admin-mark-paid.php`, `api/admin-licenses.php`, `api/admin-auth.php`, `api/license-lib.php` | Admin pesanan: daftar pesanan, tandai Lunas + kirim lisensi otomatis, kelola lisensi produk (token admin) |
 | `api/telegram.php`, `api/payments.php` | Notifikasi Telegram instan ke owner + data rekening toko sisi server (cerminan PAYMENTS di `index.html`) |
+| `api/upload-proof.php` | Upload screenshot bukti pembayaran pembeli (gambar JPG/PNG/WebP, maks 5 MB) + kirim foto bukti ke Telegram owner |
 | `api/config.php.example` | Template konfigurasi — **salin jadi `api/config.php`, jangan commit** |
 | `db/schema.sql` | Tabel `customers`, `otps`, `orders`, `product_licenses` |
 | `db/migrate_licenses.sql` | Migrasi untuk database yang sudah ada (tabel lisensi + kolom `delivered_at`) |
+| `db/migrate_proof.sql` | Migrasi referensi untuk kolom `proof_path` (dibuat otomatis oleh upload-proof.php — tidak wajib dijalankan) |
+| `uploads/proofs/` | Folder data runtime berisi screenshot bukti pembayaran (dibuat otomatis server, TIDAK di Git — ada di `.gitignore`) |
 | `admin-orders.html` | Halaman admin pesanan (buka langsung di browser, token di sessionStorage) |
 | `.gitignore` | Mencegah `api/config.php` ter-commit |
 | `index.html` | Modal Daftar / Masuk, OTP 6 kotak, menu akun, Pesanan Saya, prefill checkout |
@@ -206,6 +209,43 @@ sama dengan OTP. Bila email gagal terkirim, pesanan tetap tersimpan.
 > HANYA untuk tes lokal (mengganti base URL API Telegram) — jangan diisi
 > di server.
 
+## Langkah 8 — Bukti pembayaran (screenshot) — otomatis, tanpa setup
+
+Setelah transfer, pembeli bisa mengirim screenshot bukti pembayaran
+langsung dari toko — tidak perlu lewat WhatsApp lagi:
+
+1. **Di halaman sukses** (tepat setelah checkout): ada kotak **"Upload
+   Bukti Pembayaran"** di bawah rekening + tombol WhatsApp — pembeli
+   pilih screenshot, lihat preview, klik **Kirim Bukti Pembayaran**.
+2. **Di Pesanan Saya**: tiap pesanan berstatus Menunggu Pembayaran ada
+   tombol upload yang sama (pilih file → langsung terkirim otomatis).
+3. **Batasan:** gambar JPG/PNG/WebP, maksimal **5 MB**, maksimal 3
+   unggahan per pesanan per jam. Upload ulang diperbolehkan (menimpa
+   bukti sebelumnya).
+4. **Tidak ada yang perlu diisi di server:**
+   - Kolom `proof_path` di tabel `orders` dibuat **otomatis** oleh
+     `api/upload-proof.php` saat bukti pertama diunggah
+     (`db/migrate_proof.sql` hanya referensi bila mau dijalankan manual).
+   - Folder `uploads/proofs/` dibuat otomatis oleh server. File bukti
+     tersimpan di `public_html/uploads/proofs/` dan bisa dibuka langsung
+     dari browser (mis. `https://kretekfx.com/uploads/proofs/TK-123456-....jpg`).
+   - Folder `uploads/` sudah ada di `.gitignore` — bukti pembayaran
+     tidak pernah ikut ter-commit ke GitHub.
+5. **Owner melihat bukti di 2 tempat:**
+   - **Telegram:** begitu bukti diunggah, bot mengirim **foto bukti**
+     langsung ke chat owner (caption berisi kode pesanan, pembeli,
+     total) — memakai token/chat id yang sama dengan notifikasi pesanan
+     (Langkah 7b). Bila Telegram belum dikonfigurasi, foto tidak
+     terkirim tapi bukti tetap tersimpan dan tetap terlihat di halaman
+     admin.
+   - **Halaman admin** (`admin-orders.html`): kartu pesanan yang sudah
+     ada buktinya langsung ketahuan dari badge **"📸 Bukti masuk"** di
+     samping status, dan **thumbnail gambar bukti tampil besar di dalam
+     kartu** (lebar penuh kartu). Klik thumbnail atau tombol **"📸 Buka
+     Bukti (ukuran penuh)"** untuk membuka gambar ukuran penuh di tab
+     baru. Setelah bukti dicek dan cocok dengan mutasi, klik **Tandai
+     Lunas & Kirim Lisensi** seperti biasa.
+
 ## Kalau ada yang gagal
 
 | Gejala | Kemungkinan penyebab |
@@ -222,6 +262,10 @@ sama dengan OTP. Bila email gagal terkirim, pesanan tetap tersimpan.
 | Email lisensi tidak sampai ke pembeli | Cek Spam pembeli; bila gagal kirim, status tetap Lunas — klik **Kirim Ulang Email Lisensi** |
 | Pesanan masuk tapi Telegram tidak bunyi | Cek `telegram_bot_token`/`telegram_chat_id` di `config.php`; pastikan owner sudah mengirim minimal 1 pesan ke bot (kalau belum, bot tidak bisa kirim duluan); buka `https://api.telegram.org/bot<TOKEN>/getUpdates` untuk memastikan chat id benar; pesanan tetap tersimpan walau Telegram gagal |
 | Pembeli tidak menerima email konfirmasi pesanan | Cek Spam pembeli; pengiriman memakai jalur mail()/SMTP yang sama dengan OTP; pesanan tetap tersimpan walau email gagal |
+| Upload bukti gagal "Ukuran file maksimal 5 MB" | Screenshot terlalu besar — kecilkan dulu (screenshot HP biasanya < 5 MB; bila lebih, crop/kompres sebelum upload) |
+| Upload bukti gagal "File harus berupa gambar" | Hanya JPG/PNG/WebP yang diterima — jangan kirim PDF atau file lain |
+| Bukti tidak muncul di halaman admin | Muat ulang halaman admin (tombol Muat Ulang); pastikan file ada di File Manager `public_html/uploads/proofs/`; bila folder tidak ada, upload satu bukti tes dulu — folder dibuat otomatis |
+| Foto bukti tidak sampai ke Telegram | Cek `telegram_bot_token`/`telegram_chat_id` di `config.php` (Langkah 7b); bukti tetap tersimpan dan terlihat di halaman admin walau Telegram gagal |
 
 ## Catatan keamanan
 
