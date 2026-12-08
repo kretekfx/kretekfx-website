@@ -187,14 +187,30 @@ function renderOrders(orders, licensed){
     var actionBtn = paid
       ? '<button class="btn btn-outline" data-resend="' + esc(o.code) + '" type="button">Kirim Ulang Email Lisensi</button>'
       : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>';
+    /* Bukti pembayaran: thumbnail BESAR langsung di dalam kartu (bukan
+       teks/link kecil) — klik thumbnail atau tombol "Buka Bukti" untuk
+       membuka gambar ukuran penuh di tab baru. */
+    var proofBadge = o.proof_path
+      ? ' <span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:13px;padding:4px 12px">📸 Bukti masuk</span>'
+      : '';
+    var proofHtml = "";
+    if(o.proof_path){
+      proofHtml = '<div style="margin:12px 0;padding:12px;border:1px solid #d4af37;border-radius:10px;background:#06070c">' +
+        '<div style="margin-bottom:8px"><span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:13px;padding:4px 12px">📸 Bukti masuk</span></div>' +
+        '<a href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" title="Klik untuk membuka ukuran penuh">' +
+        '<img src="' + esc(o.proof_path) + '" alt="Bukti pembayaran ' + esc(o.code) + '" style="display:block;width:100%;min-width:280px;max-width:520px;border-radius:8px;border:1px solid #3a4157;cursor:zoom-in"></a>' +
+        '<div style="margin-top:10px"><a class="btn" href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" style="text-decoration:none">📸 Buka Bukti (ukuran penuh)</a></div>' +
+        '</div>';
+    }
     return '<div class="order' + (paid ? " paid" : "") + '">' +
-      '<div class="order-top"><code>' + esc(o.code) + '</code><span class="badge ' + (paid ? "paid" : "wait") + '">' + esc(o.status) + '</span></div>' +
+      '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : "wait") + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
       '<dl>' +
       '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
       '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
       '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
       '</dl>' +
       itemsHtml +
+      proofHtml +
       '<div class="actions">' + actionBtn + '</div>' +
       '</div>';
   }).join("");
