@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Pesanan — Kretek FX</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#06070c;color:#e8e6df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 60px}
+  header{background:#10131d;border-bottom:2px solid #d4af37;padding:16px 20px;position:sticky;top:0;z-index:10}
+  header h1{margin:0;font-size:20px;color:#d4af37;letter-spacing:.5px}
+  header p{margin:4px 0 0;color:#9aa0b0;font-size:13px}
+  main{max-width:900px;margin:0 auto;padding:20px 14px}
+  .card{background:#10131d;border:1px solid #262c40;border-radius:12px;padding:16px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:17px;color:#d4af37}
+  label{display:block;font-size:13px;color:#9aa0b0;margin:10px 0 4px}
+  input,select,textarea{width:100%;background:#06070c;border:1px solid #3a4157;color:#fff;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit}
+  textarea{min-height:120px;resize:vertical}
+  .btn{display:inline-block;background:#d4af37;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .btn-outline{background:transparent;color:#d4af37;border:1px solid #d4af37}
+  .btn-danger{background:#7a1f1f;color:#fff}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}
+  .row>*{flex:1;min-width:140px}
+  .msg{padding:12px 14px;border-radius:8px;margin:0 0 16px;font-size:14px;white-space:pre-line}
+  .msg.ok{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
+  .msg.err{background:#3d1414;color:#ffc9c9;border:1px solid #7a2b2b}
+  .msg.warn{background:#3d2f10;color:#ffe1a1;border:1px solid #7a5c1d}
+  .order{border:1px solid #262c40;border-radius:12px;padding:14px;margin-bottom:12px;background:#10131d}
+  .order.paid{border-color:#2a6b3f}
+  .order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .order code{color:#d4af37;font-size:16px;font-weight:700}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .badge.wait{background:#3d2f10;color:#ffe1a1}
+  .badge.paid{background:#12351f;color:#b6f0c8}
+  .order dl{margin:10px 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
+  .order dt{color:#9aa0b0}
+  .order dd{margin:0;word-break:break-word}
+  .lic{font-size:13px;margin:6px 0}
+  .lic.ok{color:#b6f0c8}
+  .lic.miss{color:#ffe1a1}
+  .order .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+  .muted{color:#9aa0b0;font-size:13px}
+  .lic-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .lic-item:last-child{border-bottom:0}
+  .hidden{display:none}
+  footer{text-align:center;color:#5c6376;font-size:12px;padding:20px}
+  footer a{color:#d4af37}
+</style>
+</head>
+<body>
+<header>
+  <h1>Admin Pesanan — Kretek FX</h1>
+  <p>Pesanan masuk, tandai Lunas, dan lisensi terkirim otomatis ke email pembeli. Token admin hanya tersimpan di tab browser ini (sessionStorage), tidak pernah tersimpan di server atau di halaman ini.</p>
+</header>
+<main>
+  <div id="msgBox"></div>
+
+  <section class="card" id="tokenCard">
+    <h2>1. Token Admin</h2>
+    <p class="muted">Token ada di <code>api/config.php</code> di server (kunci <code>admin_token</code>). Tempel di sini — halaman ini tidak menyimpan token di mana pun selain tab browser ini.</p>
+    <label for="tokenInput">Token admin</label>
+    <div class="row">
+      <input type="password" id="tokenInput" placeholder="Tempel token admin di sini" autocomplete="off">
+      <button class="btn" id="saveTokenBtn" type="button">Simpan &amp; Muat Pesanan</button>
+    </div>
+    <p class="muted" id="tokenState">Belum ada token di tab ini.</p>
+  </section>
+
+  <section class="card hidden" id="ordersCard">
+    <h2>2. Pesanan</h2>
+    <div class="row">
+      <div>
+        <label for="statusFilter">Filter status</label>
+        <select id="statusFilter">
+          <option value="Semua">Semua</option>
+          <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
+          <option value="Lunas">Lunas</option>
+        </select>
+      </div>
+      <div>
+        <label>&nbsp;</label>
+        <button class="btn btn-outline" id="refreshBtn" type="button">Muat Ulang</button>
+      </div>
+    </div>
+    <div id="ordersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
+  </section>
+
+  <section class="card hidden" id="licenseCard">
+    <h2>3. Lisensi Produk</h2>
+    <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan ditandai Lunas. <b>Jangan isi lisensi palsu atau contoh.</b></p>
+    <label for="licKey">Produk</label>
+    <select id="licKey"></select>
+    <label for="licText">Isi lisensi (kode lisensi / link download / panduan instalasi)</label>
+    <textarea id="licText" placeholder="Contoh:&#10;Kode lisensi: XXXX-XXXX-XXXX&#10;Download: https://...&#10;Panduan instalasi: ..."></textarea>
+    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
+      <button class="btn" id="saveLicBtn" type="button">Simpan Lisensi</button>
+      <button class="btn btn-outline" id="loadLicBtn" type="button">Lihat Isi Tersimpan</button>
+    </div>
+    <div id="licenseList" style="margin-top:14px"></div>
+  </section>
+
+  <footer><a href="https://kretekfx.com/">← Kembali ke toko</a> · Admin Pesanan Kretek FX</footer>
+</main>
+
+<script>
+"use strict";
+var TOKEN_KEY = "kfx_admin_token";
+var token = sessionStorage.getItem(TOKEN_KEY) || "";
+var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
+var licensedMap = {};
+
+function el(id){ return document.getElementById(id); }
+function showMsg(text, kind){
+  var box = el("msgBox");
+  box.innerHTML = "";
+  var div = document.createElement("div");
+  div.className = "msg " + (kind || "ok");
+  div.textContent = text;
+  box.appendChild(div);
+  window.scrollTo({top: 0, behavior: "smooth"});
+}
+function headers(){
+  return {"Content-Type": "application/json", "X-Admin-Token": token};
+}
+async function api(path, opts){
+  var res = await fetch(path, opts || {});
+  var data;
+  try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP "+res.status+")"}; }
+  if(!res.ok || !data.ok){
+    throw new Error(data.message || ("Gagal memanggil " + path + " (HTTP " + res.status + ")"));
+  }
+  return data;
+}
+function fmtTotal(o){ return o.total.toLocaleString("id-ID") + " " + o.currency; }
+function esc(s){
+  return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+
+async function loadLicenses(){
+  try {
+    var data = await api("api/admin-licenses.php", {headers: headers()});
+    licensedMap = {};
+    data.licenses.forEach(function(l){ licensedMap[l.product_key] = l; });
+    renderLicenseList();
+  } catch(e){ /* lisensi gagal dimuat — pesanan tetap bisa dilihat */ }
+}
+function renderLicenseList(){
+  var list = el("licenseList");
+  var keys = Object.keys(licensedMap).sort();
+  if(!keys.length){ list.innerHTML = '<p class="muted">Belum ada lisensi tersimpan untuk produk apa pun.</p>'; return; }
+  list.innerHTML = keys.map(function(k){
+    var l = licensedMap[k];
+    return '<div class="lic-item"><span><b>' + esc(k) + '</b> <span class="muted">— tersimpan ' + esc(l.updated_at || "") + '</span></span><span style="color:#b6f0c8">✔ ada</span></div>';
+  }).join("");
+}
+function fillLicKeyOptions(extraKeys){
+  var keys = knownKeys.slice();
+  (extraKeys || []).forEach(function(k){ if(keys.indexOf(k) === -1) keys.push(k); });
+  Object.keys(licensedMap).forEach(function(k){ if(keys.indexOf(k) === -1) keys.push(k); });
+  el("licKey").innerHTML = keys.map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join("");
+}
+
+async function loadOrders(){
+  el("ordersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
+  try {
+    var status = el("statusFilter").value;
+    var data = await api("api/admin-orders.php?status=" + encodeURIComponent(status), {headers: headers()});
+    await loadLicenses();
+    fillLicKeyOptions(data.product_keys_in_orders || []);
+    renderOrders(data.orders || [], data.licensed || {});
+  } catch(e){
+    el("ordersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
+  }
+}
+function renderOrders(orders, licensed){
+  var list = el("ordersList");
+  if(!orders.length){ list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>'; return; }
+  list.innerHTML = orders.map(function(o){
+    var paid = o.status === "Lunas";
+    var itemsHtml = (o.items || []).map(function(it){
+      var has = !!licensed[it.product_key];
+      var cls = has ? "lic ok" : "lic miss";
+      var mark = has ? "✔ Lisensi tersedia" : "⚠ Lisensi BELUM tersimpan";
+      return '<div class="' + cls + '">' + esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1) + ' — ' + mark + '</div>';
+    }).join("");
+    var actionBtn = paid
+      ? '<button class="btn btn-outline" data-resend="' + esc(o.code) + '" type="button">Kirim Ulang Email Lisensi</button>'
+      : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>';
+    return '<div class="order' + (paid ? " paid" : "") + '">' +
+      '<div class="order-top"><code>' + esc(o.code) + '</code><span class="badge ' + (paid ? "paid" : "wait") + '">' + esc(o.status) + '</span></div>' +
+      '<dl>' +
+      '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
+      '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
+      '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
+      '</dl>' +
+      itemsHtml +
+      '<div class="actions">' + actionBtn + '</div>' +
+      '</div>';
+  }).join("");
+  list.querySelectorAll("[data-paid]").forEach(function(btn){
+    btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-paid"), false); });
+  });
+  list.querySelectorAll("[data-resend]").forEach(function(btn){
+    btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-resend"), true); });
+  });
+}
+
+async function markPaid(code, resend){
+  var verb = resend ? "kirim ulang email lisensi untuk" : "tandai LUNAS dan kirim lisensi untuk";
+  if(!confirm("Yakin " + verb + " pesanan " + code + "?\n\nPembeli akan menerima email berisi lisensi produknya.")) return;
+  try {
+    var data = await api("api/admin-mark-paid.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({code: code, resend: resend})});
+    var extra = "";
+    if(data.missing_licenses && data.missing_licenses.length){
+      extra = "\n\nPERHATIAN: lisensi belum tersimpan untuk: " + data.missing_licenses.join(", ") +
+        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 3, lalu klik Kirim Ulang.";
+    }
+    if(!data.email_sent && !data.already_paid){
+      showMsg((data.message || "Pesanan ditandai Lunas.") + "\nEmail gagal dikirim — coba Kirim Ulang.", "warn");
+    } else {
+      showMsg((data.message || "Berhasil.") + extra, data.missing_licenses && data.missing_licenses.length ? "warn" : "ok");
+    }
+    loadOrders();
+  } catch(e){
+    showMsg("Gagal: " + e.message, "err");
+  }
+}
+
+async function saveLicense(){
+  var key = el("licKey").value;
+  var text = el("licText").value.trim();
+  if(!text){ showMsg("Isi lisensi tidak boleh kosong.", "err"); return; }
+  try {
+    await api("api/admin-licenses.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({product_key: key, license_text: text})});
+    showMsg("Lisensi untuk " + key + " tersimpan.", "ok");
+    el("licText").value = "";
+    loadLicenses();
+  } catch(e){
+    showMsg("Gagal menyimpan lisensi: " + e.message, "err");
+  }
+}
+async function loadLicenseIntoForm(){
+  var key = el("licKey").value;
+  try {
+    var data = await api("api/admin-licenses.php", {headers: headers()});
+    var found = null;
+    data.licenses.forEach(function(l){ if(l.product_key === key) found = l; });
+    if(found){ el("licText").value = found.license_text; showMsg("Isi lisensi " + key + " dimuat ke form.", "ok"); }
+    else { el("licText").value = ""; showMsg("Belum ada lisensi tersimpan untuk " + key + ".", "warn"); }
+  } catch(e){
+    showMsg("Gagal memuat lisensi: " + e.message, "err");
+  }
+}
+
+el("saveTokenBtn").addEventListener("click", function(){
+  var v = el("tokenInput").value.trim();
+  if(!v){ showMsg("Tempel token admin dulu.", "err"); return; }
+  token = v;
+  sessionStorage.setItem(TOKEN_KEY, token);
+  el("tokenState").textContent = "Token tersimpan di tab ini. Jangan bagikan token ini ke siapa pun.";
+  el("tokenInput").value = "";
+  el("ordersCard").classList.remove("hidden");
+  el("licenseCard").classList.remove("hidden");
+  fillLicKeyOptions([]);
+  loadOrders();
+});
+el("refreshBtn").addEventListener("click", loadOrders);
+el("statusFilter").addEventListener("change", loadOrders);
+el("saveLicBtn").addEventListener("click", saveLicense);
+el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
+el("licKey").addEventListener("change", function(){ el("licText").value = ""; });
+
+if(token){
+  el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
+  el("ordersCard").classList.remove("hidden");
+  el("licenseCard").classList.remove("hidden");
+  fillLicKeyOptions([]);
+  loadOrders();
+}
+</script>
+</body>
+</html>
