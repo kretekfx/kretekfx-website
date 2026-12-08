@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../assets/logo.jpg" />
+    <title>100% Digital — Kretek FX</title>
+    <meta name="description" content="Kretek FX 100% digital — EA & software trading forex dan copy trade, tanpa gudang fisik." />
+    <style>
+      :root{
+        --accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
+        --bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
+        --text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
+        --border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
+        --shadow:0 1px 3px rgba(0,0,0,.55);
+        --header-bg:#0a0b11;
+        --gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+      button,select{min-height:2.25rem}
+      button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+      select{font:inherit;color:var(--text)}
+      a{color:var(--accent);text-decoration:none}
+      .wrap{max-width:860px;margin:0 auto;padding:0 14px}
+
+      header.site{background:var(--header-bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+      .logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+      .logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
+      .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
+      .back-link:hover{background:rgba(212,175,55,.12)}
+      .back-link .arr{display:inline-block}
+      [dir="rtl"] .back-link .arr{transform:scaleX(-1)}
+      #langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
+
+      main{padding:26px 0 40px}
+      h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
+      h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+      .qa-list{display:flex;flex-direction:column;gap:14px}
+      .qa{background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
+      .qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
+      .qa h2 .qa-num{color:var(--gold)}
+      .qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
+      .qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .qa-a b{color:var(--text)}
+      .faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
+      .faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
+
+      .act{scroll-margin-top:84px}
+      .act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
+      .activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .activation-steps li{display:flex;gap:12px;align-items:flex-start}
+      .activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .activation-steps .step-txt{flex:1;min-width:0}
+      .activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+      .activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
+
+      .contact{margin-top:36px;background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px}
+      .contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
+      .contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
+      .contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
+      [dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
+      .contact ul b{color:var(--text)}
+      .contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      footer.site{border-top:1px solid var(--border);padding:18px 0 26px;text-align:center;color:var(--muted);font-size:13px}
+      @media (max-width:640px){
+        h1{font-size:22px}
+        .qa{padding:14px 15px}
+        .qa h2{font-size:15.5px}
+        #langSelect{max-width:140px}
+      }
+      .info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
+      .info-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+      .info-list li{display:flex;gap:10px;align-items:flex-start;color:var(--text-2);font-size:13.5px;line-height:1.55}
+      .info-list .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .info-list a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .info-list b{color:var(--text)}
+      .activation-help{margin-top:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 15px}
+      .activation-help b{display:block;margin-bottom:4px;color:var(--text)}
+      .activation-help p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.55}
+      .activation-help a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .activation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .btn{border-radius:4px;font-weight:700;padding:0 22px;min-height:2.9rem;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+      .btn-solid{background:var(--accent);color:#fff}
+      .btn-outline{border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-soft)}
+      .page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+      section[id]{scroll-margin-top:84px}
+      .sec-lead{margin:0 0 16px;color:var(--text-2);font-size:14.5px;line-height:1.7}
+      .sec-lead a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .sec-lead b{color:var(--text)}
+      h2.sub{margin:28px 0 10px;font-size:18px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="logo" href="../">KRETEK FX<small>Forex &amp; Copy Trade</small></a>
+        <div class="head-right">
+          <a class="back-link" href="../"><span class="arr">&#8592;</span> <span data-i18n="backStoreT">Kembali ke Toko</span></a>
+          <select id="langSelect" aria-label="Bahasa"></select>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 data-i18n="digitalT">100% Digital — Tanpa Gudang Fisik</h1>
+      <p class="sec-lead" data-i18n="digitalP1">Kretek FX hanya menjual <b>produk digital</b>: EA & software trading forex, plus layanan copy trade forex. Karena itu toko ini tidak punya stok barang maupun gudang fisik.</p>
+      <p class="sec-lead" data-i18n="digitalP2">Setiap pembelian berbentuk lisensi yang dikirim <b>instan lewat email & WhatsApp</b> setelah pembayaran terkonfirmasi — tanpa menunggu kurir.</p>
+      <section class="contact">
+        <h2 data-i18n="contactT">Hubungi Kami</h2>
+        <p data-i18n="contactIntro">Masih butuh bantuan? Hubungi admin Kretek FX lewat cara di bawah ini:</p>
+        <ul>
+          <li><b data-i18n="chatAdmin">Chat Admin</b> / WhatsApp &mdash; Admin 1: <a href="https://wa.me/6283811287467">0838-1128-7467</a> &middot; Admin 2: <a href="https://wa.me/6281220630086">0812-2063-0086</a></li>
+          <li><b>Email</b> &mdash; <a href="mailto:kretekfx@gmail.com">kretekfx@gmail.com</a></li>
+          <li><b>Telegram</b> &mdash; <a href="https://t.me/KretekFX">t.me/KretekFX</a> (<span data-i18n="ctNote">Komunitas Copy Trade &mdash; gratis</span>)</li>
+        </ul>
+      </section>
+    </main>
+    <footer class="site">
+      <div class="wrap"><span data-i18n="fNote1">&copy; 2026 Kretek FX. Semua hak dilindungi.</span></div>
+    </footer>
+    <script>
+    var LANGS = [{"code": "id", "name": "Bahasa Indonesia", "dir": "ltr"}, {"code": "en", "name": "English", "dir": "ltr"}, {"code": "ms", "name": "Bahasa Melayu", "dir": "ltr"}, {"code": "zh", "name": "中文 (简体)", "dir": "ltr"}, {"code": "ja", "name": "日本語", "dir": "ltr"}, {"code": "ko", "name": "한국어", "dir": "ltr"}, {"code": "es", "name": "Español", "dir": "ltr"}, {"code": "fr", "name": "Français", "dir": "ltr"}, {"code": "de", "name": "Deutsch", "dir": "ltr"}, {"code": "pt", "name": "Português", "dir": "ltr"}, {"code": "ar", "name": "العربية", "dir": "rtl"}, {"code": "hi", "name": "हिन्दी", "dir": "ltr"}, {"code": "ru", "name": "Русский", "dir": "ltr"}, {"code": "th", "name": "ไทย", "dir": "ltr"}, {"code": "vi", "name": "Tiếng Việt", "dir": "ltr"}, {"code": "tr", "name": "Türkçe", "dir": "ltr"}, {"code": "nl", "name": "Nederlands", "dir": "ltr"}, {"code": "it", "name": "Italiano", "dir": "ltr"}, {"code": "fil", "name": "Filipino", "dir": "ltr"}];
+    var I18N = {"id": {"digitalT": "100% Digital — Tanpa Gudang Fisik","digitalP1": "Kretek FX hanya menjual <b>produk digital</b>: EA & software trading forex, plus layanan copy trade forex. Karena itu toko ini tidak punya stok barang maupun gudang fisik.","digitalP2": "Setiap pembelian berbentuk lisensi yang dikirim <b>instan lewat email & WhatsApp</b> setelah pembayaran terkonfirmasi — tanpa menunggu kurir.","backStoreT": "Kembali ke Toko","contactT": "Hubungi Kami","contactIntro": "Masih butuh bantuan? Hubungi admin Kretek FX lewat cara di bawah ini:","chatAdmin": "Chat Admin","ctNote": "Komunitas Copy Trade — gratis","fNote1": "© 2026 Kretek FX. Semua hak dilindungi."},"en": {"digitalT": "100% Digital — No Physical Warehouse","digitalP1": "Kretek FX sells only <b>digital products</b>: forex trading EAs & software, plus forex copy trading. That is why this store has no physical stock or warehouse.","digitalP2": "Every purchase is a license sent <b>instantly via email & WhatsApp</b> once payment is confirmed — no waiting for a courier.","backStoreT": "Back to Store","contactT": "Contact Us","contactIntro": "Still need help? Contact the Kretek FX admin using one of the ways below:","chatAdmin": "Chat Admin","ctNote": "Copy Trade community — free","fNote1": "© 2026 Kretek FX. All rights reserved."},"ms": {"digitalT": "100% Digital — Tanpa Gudang Fizikal","digitalP1": "Kretek FX hanya menjual <b>produk digital</b>: EA & perisian trading forex, serta perkhidmatan copy trade forex. Oleh itu kedai ini tiada stok barang mahupun gudang fizikal.","digitalP2": "Setiap pembelian berbentuk lesen yang dihantar <b>segera melalui e-mel & WhatsApp</b> selepas pembayaran disahkan — tanpa menunggu kurier.","backStoreT": "Kembali ke Kedai","contactT": "Hubungi Kami","contactIntro": "Masih perlukan bantuan? Hubungi admin Kretek FX melalui cara di bawah:","chatAdmin": "Chat Admin","ctNote": "Komuniti Copy Trade — percuma","fNote1": "© 2026 Kretek FX. Semua hak terpelihara."},"zh": {"digitalT": "100% 数字化——无实体仓库","digitalP1": "Kretek FX 只销售<b>数字产品</b>：外汇交易 EA 与软件，以及外汇跟单交易服务。因此，本店没有实物库存或实体仓库。","digitalP2": "每次购买均为许可证，在付款确认后<b>通过邮箱和 WhatsApp 即时发送</b>——无需等待快递员。","backStoreT": "返回商店","contactT": "联系我们","contactIntro": "还需要帮助？请通过以下方式联系 Kretek FX 管理员：","chatAdmin": "联系管理员","ctNote": "Copy Trade 社群——免费","fNote1": "© 2026 Kretek FX。保留所有权利。"},"ja": {"digitalT": "100%デジタル——物理倉庫なし","digitalP1": "Kretek FXが販売するのは<b>デジタル商品</b>のみです：FXトレーディングのEA＆ソフトウェアとFXコピートレード。そのため当店には在庫も物理倉庫もありません。","digitalP2": "すべての購入はライセンスであり、支払い確認後に<b>メールとWhatsAppで即時送信</b>されます——配達員を待つ必要はありません。","backStoreT": "ストアに戻る","contactT": "お問い合わせ","contactIntro": "まだお困りですか？以下の方法で Kretek FX 管理者にご連絡ください：","chatAdmin": "管理者にチャット","ctNote": "コピートレードコミュニティ——無料","fNote1": "© 2026 Kretek FX。すべての権利は留保されます。"},"ko": {"digitalT": "100% 디지털 — 물리적 창고 없음","digitalP1": "Kretek FX는 <b>디지털 제품</b>만 판매합니다: 외환 트레이딩 EA와 소프트웨어, 그리고 외환 카피 트레이딩. 그래서 이 스토어에는 실물 재고나 창고가 없습니다.","digitalP2": "모든 구매는 라이선스이며, 결제 확인 후 <b>이메일과 WhatsApp으로 즉시 발송</b>됩니다. 택배 기사를 기다릴 필요가 없습니다.","backStoreT": "스토어로 돌아가기","contactT": "문의하기","contactIntro": "아직 도움이 필요하신가요? 아래 방법으로 Kretek FX 관리자에게 문의하세요:","chatAdmin": "관리자에게 채팅","ctNote": "카피 트레이드 커뮤니티 — 무료","fNote1": "© 2026 Kretek FX. 모든 권리 보유."},"es": {"digitalT": "100% digital — sin almacén físico","digitalP1": "Kretek FX solo vende <b>productos digitales</b>: EA y software de trading de forex, además de copy trading de forex. Por eso esta tienda no tiene stock físico ni almacén.","digitalP2": "Cada compra es una licencia enviada <b>al instante por correo y WhatsApp</b> una vez confirmado el pago, sin esperar a ningún mensajero.","backStoreT": "Volver a la tienda","contactT": "Contáctanos","contactIntro": "¿Aún necesitas ayuda? Contacta con el admin de Kretek FX por uno de estos medios:","chatAdmin": "Chat con el admin","ctNote": "Comunidad de Copy Trade — gratis","fNote1": "© 2026 Kretek FX. Todos los derechos reservados."},"fr": {"digitalT": "100 % numérique — aucun entrepôt physique","digitalP1": "Kretek FX ne vend que des <b>produits numériques</b> : des EA et logiciels de trading forex, ainsi que du copy trading forex. C'est pourquoi cette boutique n'a ni stock physique ni entrepôt.","digitalP2": "Chaque achat est une licence envoyée <b>instantanément par e-mail et WhatsApp</b> une fois le paiement confirmé — sans attendre de coursier.","backStoreT": "Retour à la boutique","contactT": "Contactez-nous","contactIntro": "Besoin d'aide supplémentaire ? Contactez l'admin Kretek FX par l'un des moyens ci-dessous :","chatAdmin": "Chat avec l'admin","ctNote": "Communauté Copy Trade — gratuite","fNote1": "© 2026 Kretek FX. Tous droits réservés."},"de": {"digitalT": "100 % digital — kein physisches Lager","digitalP1": "Kretek FX verkauft nur <b>digitale Produkte</b>: Forex-Trading-EAs & -Software sowie Forex-Copy-Trading. Deshalb hat dieser Shop keinen physischen Bestand und kein Lager.","digitalP2": "Jeder Kauf ist eine Lizenz, die nach Zahlungsbestätigung <b>sofort per E-Mail & WhatsApp</b> versendet wird — ohne auf einen Kurier warten zu müssen.","backStoreT": "Zurück zum Shop","contactT": "Kontakt","contactIntro": "Brauchen Sie weitere Hilfe? Kontaktieren Sie den Kretek FX Admin über einen der folgenden Wege:","chatAdmin": "Admin-Chat","ctNote": "Copy-Trade-Community — kostenlos","fNote1": "© 2026 Kretek FX. Alle Rechte vorbehalten."},"pt": {"digitalT": "100% digital — sem armazém físico","digitalP1": "A Kretek FX vende apenas <b>produtos digitais</b>: EAs & software de trading forex, além de copy trading de forex. Por isso esta loja não tem estoque físico nem armazém.","digitalP2": "Cada compra é uma licença enviada <b>instantaneamente por e-mail e WhatsApp</b> após a confirmação do pagamento — sem esperar entregador.","backStoreT": "Voltar à loja","contactT": "Fale Conosco","contactIntro": "Ainda precisa de ajuda? Fale com o admin da Kretek FX por um dos meios abaixo:","chatAdmin": "Chat com o admin","ctNote": "Comunidade de Copy Trade — grátis","fNote1": "© 2026 Kretek FX. Todos os direitos reservados."},"ar": {"digitalT": "رقمي 100% — بدون مستودع فعلي","digitalP1": "تبيع Kretek FX <b>منتجات رقمية</b> فقط: مستشارون خبيرون وبرامج لتداول الفوركس، بالإضافة إلى نسخ تداول الفوركس. لذلك لا يوجد لدى هذا المتجر مخزون مادي أو مستودع.","digitalP2": "كل عملية شراء هي ترخيص يُرسل <b>فورًا عبر البريد الإلكتروني وواتساب</b> بمجرد تأكيد الدفع — دون انتظار مندوب توصيل.","backStoreT": "العودة إلى المتجر","contactT": "اتصل بنا","contactIntro": "هل ما زلت بحاجة إلى مساعدة؟ تواصل مع إدارة Kretek FX بإحدى الطرق التالية:","chatAdmin": "محادثة المشرف","ctNote": "مجتمع نسخ التداول — مجاني","fNote1": "© 2026 Kretek FX. جميع الحقوق محفوظة."},"hi": {"digitalT": "100% डिजिटल — कोई भौतिक गोदाम नहीं","digitalP1": "Kretek FX केवल <b>डिजिटल उत्पाद</b> बेचता है: फ़ॉरेक्स ट्रेडिंग EA और सॉफ़्टवेयर, साथ ही फ़ॉरेक्स कॉपी ट्रेड। इसीलिए इस स्टोर में कोई भौतिक स्टॉक या गोदाम नहीं है।","digitalP2": "प्रत्येक खरीदारी एक लाइसेंस है जो भुगतान की पुष्टि होते ही <b>ईमेल और WhatsApp के माध्यम से तुरंत</b> भेजा जाता है — कूरियर का इंतज़ार नहीं करना पड़ता।","backStoreT": "स्टोर पर वापस जाएं","contactT": "संपर्क करें","contactIntro": "अभी भी मदद चाहिए? नीचे दिए गए तरीकों में से किसी एक से Kretek FX एडमिन से संपर्क करें:","chatAdmin": "एडमिन से चैट","ctNote": "कॉपी ट्रेड समुदाय — मुफ़्त","fNote1": "© 2026 Kretek FX. सर्वाधिकार सुरक्षित।"},"ru": {"digitalT": "100% цифровой — без физического склада","digitalP1": "Kretek FX продаёт только <b>цифровые товары</b>: советников и ПО для торговли на форексе, а также копитрейдинг. Поэтому у этого магазина нет физического склада и запасов.","digitalP2": "Каждая покупка — это лицензия, отправляемая <b>мгновенно по e-mail и в WhatsApp</b> после подтверждения оплаты, без ожидания курьера.","backStoreT": "Вернуться в магазин","contactT": "Свяжитесь с нами","contactIntro": "Нужна дополнительная помощь? Свяжитесь с админом Kretek FX одним из способов ниже:","chatAdmin": "Чат с админом","ctNote": "Сообщество Copy Trade — бесплатно","fNote1": "© 2026 Kretek FX. Все права защищены."},"th": {"digitalT": "ดิจิทัล 100% — ไม่มีคลังสินค้า","digitalP1": "Kretek FX ขายเฉพาะ<b>ผลิตภัณฑ์ดิจิทัล</b> ได้แก่ EA และซอฟต์แวร์เทรดฟอเร็กซ์ รวมถึงบริการ copy trade ฟอเร็กซ์ ดังนั้นร้านนี้จึงไม่มีสต็อกสินค้าหรือคลังสินค้า","digitalP2": "การซื้อทุกครั้งอยู่ในรูปแบบใบอนุญาตที่ส่ง<b>ทันทีทางอีเมลและ WhatsApp</b> หลังจากยืนยันการชำระเงิน โดยไม่ต้องรอพนักงานส่งของ","backStoreT": "กลับไปที่ร้านค้า","contactT": "ติดต่อเรา","contactIntro": "ยังต้องการความช่วยเหลือหรือไม่? ติดต่อแอดมิน Kretek FX ได้ทางช่องทางด้านล่าง:","chatAdmin": "แชทกับแอดมิน","ctNote": "ชุมชน Copy Trade — ฟรี","fNote1": "© 2026 Kretek FX. สงวนลิขสิทธิ์."},"vi": {"digitalT": "100% kỹ thuật số — không có kho vật lý","digitalP1": "Kretek FX chỉ bán <b>sản phẩm kỹ thuật số</b>: EA & phần mềm giao dịch forex, cùng dịch vụ copy trade forex. Vì vậy cửa hàng này không có hàng tồn kho vật lý hay kho bãi.","digitalP2": "Mỗi lần mua hàng là một giấy phép được gửi <b>ngay lập tức qua email & WhatsApp</b> sau khi thanh toán được xác nhận — không cần chờ người giao hàng.","backStoreT": "Quay lại cửa hàng","contactT": "Liên hệ với chúng tôi","contactIntro": "Vẫn cần trợ giúp? Hãy liên hệ với quản trị viên Kretek FX bằng một trong các cách dưới đây:","chatAdmin": "Chat với quản trị viên","ctNote": "Cộng đồng Copy Trade — miễn phí","fNote1": "© 2026 Kretek FX. Bảo lưu mọi quyền."},"tr": {"digitalT": "%100 dijital — fiziksel depo yok","digitalP1": "Kretek FX yalnızca <b>dijital ürünler</b> satar: forex EA ve yazılımı ile forex copy trade hizmeti. Bu nedenle bu mağazanın fiziksel stoğu veya deposu yoktur.","digitalP2": "Her satın alma, ödeme onaylandıktan sonra <b>e-posta ve WhatsApp ile anında</b> gönderilen bir lisanstır — kurye beklemenize gerek yok.","backStoreT": "Mağazaya Dön","contactT": "Bize Ulaşın","contactIntro": "Hâlâ yardıma mı ihtiyacınız var? Aşağıdaki yollardan biriyle Kretek FX yöneticisiyle iletişime geçin:","chatAdmin": "Yönetici ile Sohbet","ctNote": "Copy Trade topluluğu — ücretsiz","fNote1": "© 2026 Kretek FX. Tüm hakları saklıdır."},"nl": {"digitalT": "100% digitaal — geen fysiek magazijn","digitalP1": "Kretek FX verkoopt alleen <b>digitale producten</b>: forex-EA's & -software, plus forex-copytrading. Daarom heeft deze winkel geen fysieke voorraad of magazijn.","digitalP2": "Elke aankoop is een licentie die <b>direct via e-mail & WhatsApp</b> wordt verzonden zodra de betaling is bevestigd — zonder op een koerier te wachten.","backStoreT": "Terug naar de winkel","contactT": "Neem contact op","contactIntro": "Nog hulp nodig? Neem contact op met de Kretek FX-admin via een van onderstaande manieren:","chatAdmin": "Chat met admin","ctNote": "Copy Trade-community — gratis","fNote1": "© 2026 Kretek FX. Alle rechten voorbehouden."},"it": {"digitalT": "100% digitale — nessun magazzino fisico","digitalP1": "Kretek FX vende solo <b>prodotti digitali</b>: EA e software di trading forex, oltre al copy trading forex. Per questo motivo questo negozio non ha scorte fisiche né magazzino.","digitalP2": "Ogni acquisto è una licenza inviata <b>istantaneamente via email e WhatsApp</b> una volta confermato il pagamento — senza aspettare il corriere.","backStoreT": "Torna al negozio","contactT": "Contattaci","contactIntro": "Hai ancora bisogno di aiuto? Contatta l'admin di Kretek FX in uno dei modi seguenti:","chatAdmin": "Chat con l'admin","ctNote": "Community Copy Trade — gratuita","fNote1": "© 2026 Kretek FX. Tutti i diritti riservati."},"fil": {"digitalT": "100% digital — walang pisikal na bodega","digitalP1": "Ang Kretek FX ay nagbebenta lamang ng <b>mga digital na produkto</b>: EA at software sa forex trading, pati na rin ng serbisyo sa copy trade forex. Kaya ang tindahang ito ay walang pisikal na stock o bodega.","digitalP2": "Ang bawat pagbili ay isang lisensyang ipinapadala <b>kaagad sa pamamagitan ng email at WhatsApp</b> kapag nakumpirma na ang bayad — hindi na kailangang maghintay ng courier.","backStoreT": "Bumalik sa Tindahan","contactT": "Makipag-ugnayan sa Amin","contactIntro": "Kailangan mo pa ba ng tulong? Makipag-ugnayan sa admin ng Kretek FX sa pamamagitan ng isa sa mga paraan sa ibaba:","chatAdmin": "Chat sa Admin","ctNote": "Komunidad ng Copy Trade — libre","fNote1": "© 2026 Kretek FX. Nakalaan ang lahat ng karapatan."}};
+    var state = { lang: "id" };
+    try { var savedLang = localStorage.getItem("kfx_lang"); if (savedLang && I18N[savedLang]) state.lang = savedLang; } catch (e) {}
+    function t(k){ var d = I18N[state.lang] || {}; if (d[k] != null) return d[k]; if (I18N.en[k] != null) return I18N.en[k]; return I18N.id[k] != null ? I18N.id[k] : k; }
+    function applyLang(){
+      var L = null; LANGS.forEach(function(x){ if (x.code === state.lang) L = x; });
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = (L && L.dir === "rtl") ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+      document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+      var sel = document.getElementById("langSelect"); if (sel) sel.value = state.lang;
+    }
+    document.getElementById("langSelect").innerHTML = LANGS.map(function(L){
+      return '<option value="' + L.code + '"' + (L.code === state.lang ? " selected" : "") + '>' + L.name + '</option>';
+    }).join("");
+    document.getElementById("langSelect").addEventListener("change", function(ev){
+      state.lang = ev.target.value;
+      try { localStorage.setItem("kfx_lang", state.lang); } catch (e) {}
+      applyLang();
+    });
+    applyLang();
+    /* Dukung buka langsung ke satu bagian lewat hash, mis. hubungi-kami/#whatsapp */
+    if (location.hash) {
+      var target = document.querySelector(location.hash);
+      if (target) setTimeout(function(){ target.scrollIntoView({ behavior: "smooth" }); }, 60);
+    }
+    </script>
+  </body>
+</html>
