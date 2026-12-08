@@ -1,0 +1,37 @@
+<?php
+/**
+ * Kretek FX — contoh konfigurasi backend auth.
+ *
+ * CARA PAKAI: salin file ini menjadi api/config.php (di server Hostinger,
+ * lewat File Manager — JANGAN commit config.php ke Git, file itu sudah
+ * ada di .gitignore), lalu isi nilai aslinya. File ini sendiri aman
+ * di-commit karena hanya berisi placeholder.
+ */
+return [
+    // --- Database MySQL (buat dulu di hPanel > Database > MySQL) ---
+    'db_host' => 'localhost',
+    'db_name' => 'u719271815_kretekfx',   // ganti dengan nama database kamu
+    'db_user' => 'u719271815_kretekfx',   // ganti dengan username database kamu
+    'db_pass' => 'ISI_PASSWORD_DATABASE_DI_SINI',
+    'db_charset' => 'utf8mb4',
+
+    // --- Email pengirim OTP ---
+    // Jalur utama: PHP mail() di server Hostinger (tanpa password).
+    'mail_from' => 'noreply@kretekfx.com',
+    'mail_from_name' => 'Kretek FX',
+    // Bila mail() gagal, isi SMTP di bawah ini (lihat SETUP_AUTH.md).
+    // Kosongkan smtp_host untuk menonaktifkan fallback SMTP.
+    'smtp_host' => '',            // contoh: smtp.hostinger.com
+    'smtp_port' => 587,           // 587 (STARTTLS) atau 465 (SSL)
+    'smtp_secure' => 'tls',       // 'tls' atau 'ssl'
+    'smtp_user' => '',            // contoh: noreply@kretekfx.com
+    'smtp_pass' => '',            // password akun email di atas
+
+    // --- Keamanan ---
+    'site_url' => 'https://kretekfx.com',
+    'otp_length' => 6,
+    'otp_ttl_seconds' => 600,     // kode OTP berlaku 10 menit
+    'otp_max_attempts' => 5,      // salah 5x -> kode hangus, minta kode baru
+    'otp_resend_seconds' => 60,   // jeda minimal kirim ulang per email
+    'otp_max_per_hour' => 5,      // maks 5 kode per email per jam
+];
