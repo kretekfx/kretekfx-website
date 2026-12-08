@@ -1,0 +1,50 @@
+<?php
+/**
+ * GET ?status=Menunggu Pembayaran|Lunas|Semua -> daftar pesanan (terbaru dulu).
+ * Dilindungi token admin (lihat api/admin-auth.php).
+ * Mengembalikan juga daftar product_key yang sudah punya lisensi tersimpan,
+ * supaya halaman admin bisa menandai tiap item pesanan.
+ */
+declare(strict_types=1);
+require __DIR__ . '/bootstrap.php';
+require __DIR__ . '/admin-auth.php';
+require __DIR__ . '/license-lib.php';
+require_method('GET');
+admin_require_token();
+
+$status = trim((string) ($_GET['status'] ?? ''));
+$deliveredCol = orders_has_delivered_at($pdo) ? 'delivered_at' : 'NULL AS delivered_at';
+if ($status === '' || $status === 'Semua') {
+    $st = $pdo->query("SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol FROM orders ORDER BY created_at DESC, id DESC LIMIT 100");
+    $orders = $st->fetchAll();
+} else {
+    $st = $pdo->prepare("SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol FROM orders WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT 100");
+    $st->execute([mb_substr($status, 0, 30)]);
+    $orders = $st->fetchAll();
+}
+
+$keysInOrders = [];
+foreach ($orders as &$o) {
+    $o['items'] = json_decode($o['items'] ?? '[]', true) ?: [];
+    $o['total'] = (int) $o['total'];
+    foreach ($o['items'] as &$it) {
+        $it['product_key'] = product_key_for_item($it);
+        $it['product_label'] = product_label($it['product_key']);
+        $keysInOrders[$it['product_key']] = true;
+    }
+    unset($it);
+}
+unset($o);
+
+$licensed = [];
+if ($keysInOrders) {
+    $placeholders = implode(',', array_fill(0, count($keysInOrders), '?'));
+    $st = $pdo->prepare("SELECT product_key, updated_at FROM product_licenses WHERE product_key IN ($placeholders)");
+    $st->execute(array_keys($keysInOrders));
+    foreach ($st->fetchAll() as $row) {
+        $licensed[$row['product_key']] = $row['updated_at'];
+    }
+}
+
+json(['ok' => true, 'orders' => $orders, 'licensed' => $licensed,
+    'product_keys_in_orders' => array_keys($keysInOrders)]);
