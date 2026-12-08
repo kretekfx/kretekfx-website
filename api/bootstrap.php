@@ -121,18 +121,11 @@ function public_customer(array $c): array
     ];
 }
 
-/** Kirim kode OTP ke email. Jalur utama mail(), fallback SMTP bila dikonfigurasi. */
-function send_otp_mail(string $email, string $code, string $purpose): bool
+/** Kirim email apa pun. Jalur utama mail(), fallback SMTP bila dikonfigurasi.
+ * Dipakai OTP, notifikasi owner, dan pengiriman lisensi. */
+function send_mail(string $email, string $subject, string $text): bool
 {
     global $config;
-    $subject = $purpose === 'login'
-        ? 'Kode login Kretek FX: ' . $code
-        : 'Kode verifikasi Kretek FX: ' . $code;
-    $text = "Halo,\n\nKode OTP Kretek FX kamu: $code\n\n"
-        . "Kode ini berlaku 10 menit dan hanya bisa dipakai sekali. "
-        . "Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin Kretek FX.\n\n"
-        . "Kalau kamu tidak meminta kode ini, abaikan email ini.\n\n"
-        . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
     $headers = 'From: ' . ($config['mail_from_name'] ?? 'Kretek FX') . ' <' . $config['mail_from'] . ">\r\n"
         . "Reply-To: " . $config['mail_from'] . "\r\n"
         . "Content-Type: text/plain; charset=utf-8\r\n";
@@ -147,4 +140,52 @@ function send_otp_mail(string $email, string $code, string $purpose): bool
         return smtp_send($config, $email, $subject, $text);
     }
     return false;
+}
+
+/** Kirim kode OTP ke email. */
+function send_otp_mail(string $email, string $code, string $purpose): bool
+{
+    global $config;
+    $subject = $purpose === 'login'
+        ? 'Kode login Kretek FX: ' . $code
+        : 'Kode verifikasi Kretek FX: ' . $code;
+    $text = "Halo,\n\nKode OTP Kretek FX kamu: $code\n\n"
+        . "Kode ini berlaku 10 menit dan hanya bisa dipakai sekali. "
+        . "Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin Kretek FX.\n\n"
+        . "Kalau kamu tidak meminta kode ini, abaikan email ini.\n\n"
+        . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
+    return send_mail($email, $subject, $text);
+}
+
+/** Kabari owner (email di config notify_email) bila ada pesanan baru.
+ * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
+ * dengan try/catch dan mengabaikan hasil false. */
+function notify_owner_new_order(string $code, string $name, string $email, string $wa, array $items, int $total, string $currency, string $payment): bool
+{
+    global $config;
+    if (($config['notify_on_order'] ?? true) === false) {
+        return false;
+    }
+    $to = trim((string) ($config['notify_email'] ?? ''));
+    if ($to === '' || !valid_email($to)) {
+        return false;
+    }
+    $lines = [];
+    foreach ($items as $it) {
+        $lines[] = '- ' . ($it['name'] ?? 'Produk') . ' ×' . (int) ($it['qty'] ?? 1)
+            . ' — ' . number_format((int) ($it['price'] ?? 0), 0, ',', '.') . ' ' . $currency;
+    }
+    $subject = 'Pesanan baru Kretek FX: ' . $code . ' — ' . number_format($total, 0, ',', '.') . ' ' . $currency;
+    $text = "Ada pesanan baru di Kretek FX.\n\n"
+        . "Kode pesanan: $code\n"
+        . "Pembeli: $name\n"
+        . "Email: $email\n"
+        . "WhatsApp: $wa\n"
+        . "Pembayaran: $payment\n"
+        . "Total: " . number_format($total, 0, ',', '.') . " $currency\n"
+        . "Waktu: " . date('Y-m-d H:i:s') . " (waktu server)\n\n"
+        . "Item:\n" . implode("\n", $lines) . "\n\n"
+        . "Buka halaman admin pesanan untuk menandai Lunas dan mengirim lisensi:\n"
+        . ($config['site_url'] ?? 'https://kretekfx.com') . "/admin-orders.html\n";
+    return send_mail($to, $subject, $text);
 }
