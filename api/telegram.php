@@ -47,7 +47,7 @@ function notify_telegram_new_order(
         . 'Total: ' . number_format($total, 0, ',', '.') . " $currency\n"
         . "Pembayaran: $payment\n"
         . "Waktu: $time\n"
-        . "Cek mutasi, lalu tandai Lunas di admin-orders.html.";
+        . "Tandai Lunas: https://kretekfx.com/admin-orders.html";
 
     $base = rtrim($apiBase ?? 'https://api.telegram.org', '/');
     $url = $base . '/bot' . $token . '/sendMessage';
