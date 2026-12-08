@@ -89,10 +89,16 @@ $bodyLines[] = 'Butuh bantuan aktivasi? Balas email ini atau hubungi admin lewat
 $bodyLines[] = '';
 $bodyLines[] = 'Kretek FX — ' . ($config['site_url'] ?? 'https://kretekfx.com');
 
+$emailBody = implode("\n", $bodyLines);
+$emailHtml = mail_wrap_html(
+    'Produk Kretek FX kamu sudah aktif — pesanan ' . $code,
+    mail_text_to_html($emailBody)
+);
 $emailSent = send_mail(
     $order['email'],
     'Produk Kretek FX kamu sudah aktif — pesanan ' . $code,
-    implode("\n", $bodyLines)
+    $emailBody,
+    $emailHtml
 );
 
 // Bila ada lisensi yang belum tersimpan, kabari owner supaya tidak terlewat.
@@ -107,7 +113,8 @@ if ($missing) {
             . "Pembeli sudah diberitahu di emailnya bahwa lisensi akan dikirim menyusul.\n"
             . "Segera isi lisensinya di halaman admin-orders.html, lalu klik \"Kirim ulang\" pada pesanan $code.\n";
         try {
-            send_mail($to, $subject, $text);
+            send_mail($to, $subject, $text,
+                mail_wrap_html('Perhatian: lisensi belum ada — pesanan ' . $code, mail_text_to_html($text)));
         } catch (Throwable $e) {
             error_log('KretekFX missing-license notify failed for ' . $code . ': ' . $e->getMessage());
         }
