@@ -54,6 +54,11 @@ function notify_telegram_new_order(
     $payload = json_encode([
         'chat_id' => $chatId,
         'text' => $text,
+        'reply_markup' => [
+            'inline_keyboard' => [[
+                ['text' => '🔑 Buka Halaman Admin', 'url' => 'https://kretekfx.com/admin-orders.html'],
+            ]],
+        ],
     ], JSON_UNESCAPED_UNICODE);
 
     try {
