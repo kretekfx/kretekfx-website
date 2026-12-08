@@ -40,6 +40,7 @@ CREATE TABLE IF NOT EXISTS orders (
     payment VARCHAR(60) NOT NULL,
     status VARCHAR(30) NOT NULL DEFAULT 'Menunggu Pembayaran',
     delivered_at DATETIME NULL,
+    proof_path VARCHAR(255) NULL,
     created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
     INDEX idx_orders_customer (customer_id),
     INDEX idx_orders_email (email),
