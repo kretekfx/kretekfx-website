@@ -75,3 +75,34 @@ function orders_has_delivered_at(PDO $pdo): bool
     }
     return $has;
 }
+
+/** Apakah tabel orders sudah punya kolom proof_path (bukti pembayaran)? */
+function orders_has_proof_path(PDO $pdo): bool
+{
+    try {
+        $st = $pdo->query("SHOW COLUMNS FROM orders LIKE 'proof_path'");
+        return $st->fetch() !== false;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/** Tambah kolom proof_path ke tabel orders bila belum ada (idempotent).
+ * Dipanggil upload-proof.php supaya tidak perlu langkah phpMyAdmin di
+ * server. Tanpa AFTER supaya tetap jalan walau kolom delivered_at belum
+ * ada (database lama yang belum menjalankan migrate_licenses.sql). */
+function ensure_orders_proof_column(PDO $pdo): void
+{
+    if (orders_has_proof_path($pdo)) {
+        return;
+    }
+    try {
+        $pdo->exec('ALTER TABLE orders ADD COLUMN proof_path VARCHAR(255) NULL');
+    } catch (Throwable $e) {
+        // Kolom mungkin dibuat bersamaan oleh request lain — lanjut bila
+        // sekarang sudah ada, baru lempar bila benar-benar gagal.
+        if (!orders_has_proof_path($pdo)) {
+            throw $e;
+        }
+    }
+}
