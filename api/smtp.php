@@ -6,13 +6,21 @@
  */
 declare(strict_types=1);
 
-function smtp_send(array $config, string $to, string $subject, string $text): bool
+function smtp_send(array $config, string $to, string $subject, string $body, ?string $headers = null): bool
 {
     $host = $config['smtp_host'];
     $port = (int) ($config['smtp_port'] ?? 587);
     $secure = $config['smtp_secure'] ?? 'tls';
     $from = $config['mail_from'];
     $fromName = $config['mail_from_name'] ?? 'Kretek FX';
+
+    // $body adalah isi pesan lengkap (teks polos, atau multipart bila
+    // pemanggil mengirim $headers multipart). Tanpa $headers, anggap
+    // $body teks polos seperti pemakaian lama.
+    if ($headers === null) {
+        $headers = "Content-Type: text/plain; charset=utf-8\r\n"
+            . "MIME-Version: 1.0\r\n";
+    }
 
     $remote = ($secure === 'ssl' ? 'ssl://' : '') . $host . ':' . $port;
     $fp = @stream_socket_client($remote, $errno, $errstr, 15);
@@ -69,9 +77,11 @@ function smtp_send(array $config, string $to, string $subject, string $text): bo
         $headers = "From: {$fromName} <{$from}>\r\n"
             . "Reply-To: {$from}\r\n"
             . "Subject: {$subject}\r\n"
-            . "Content-Type: text/plain; charset=utf-8\r\n"
-            . "MIME-Version: 1.0\r\n";
-        fwrite($fp, $headers . "\r\n" . $text . "\r\n.\r\n");
+            . $headers;
+        // Dot-stuffing (RFC 5321): baris yang diawali titik harus digandakan,
+        // supaya baris "." tunggal tetap dikenali sebagai akhir DATA.
+        $data = (string) preg_replace('/(^|\r\n)\./', '$1..', $body);
+        fwrite($fp, $headers . "\r\n" . $data . "\r\n.\r\n");
         $res = $read();
         $ok = str_starts_with((string) $res, '250');
         $cmd('QUIT', 221);
