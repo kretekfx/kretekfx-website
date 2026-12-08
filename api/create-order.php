@@ -59,4 +59,19 @@ try {
 } catch (Throwable $e) {
     error_log('KretekFX notify owner failed for ' . $code . ': ' . $e->getMessage());
 }
+// Notifikasi Telegram instan ke owner (bila dikonfigurasi di config.php).
+// Gagal kirim juga tidak boleh menggagalkan pesanan.
+try {
+    $tgBase = trim((string) ($config['telegram_api_base'] ?? ''));
+    notify_telegram_new_order($code, $name, $items, $total, $currency, mb_substr($payment, 0, 60), $config, $tgBase !== '' ? $tgBase : null);
+} catch (Throwable $e) {
+    error_log('KretekFX notify telegram failed for ' . $code . ': ' . $e->getMessage());
+}
+// Email konfirmasi ke pembeli (kode pesanan, rekening, cara bayar).
+// Sama: gagal kirim tidak boleh menggagalkan pesanan.
+try {
+    notify_buyer_order_received($code, $name, $email, $items, $total, $currency, mb_substr($payment, 0, 60));
+} catch (Throwable $e) {
+    error_log('KretekFX notify buyer failed for ' . $code . ': ' . $e->getMessage());
+}
 json(['ok' => true, 'code' => $code, 'customer_id' => $customerId]);
