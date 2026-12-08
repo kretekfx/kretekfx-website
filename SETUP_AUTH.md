@@ -11,9 +11,12 @@ di server).
 | File | Isi |
 | --- | --- |
 | `api/register.php`, `api/login.php`, `api/send-otp.php`, `api/verify-otp.php`, `api/logout.php`, `api/me.php`, `api/my-orders.php`, `api/create-order.php` | Endpoint API (JSON) |
-| `api/bootstrap.php`, `api/otp.php`, `api/smtp.php` | Session, koneksi DB, logika OTP, fallback SMTP |
+| `api/bootstrap.php`, `api/otp.php`, `api/smtp.php` | Session, koneksi DB, logika OTP, fallback SMTP, kirim email umum |
+| `api/admin-orders.php`, `api/admin-mark-paid.php`, `api/admin-licenses.php`, `api/admin-auth.php`, `api/license-lib.php` | Admin pesanan: daftar pesanan, tandai Lunas + kirim lisensi otomatis, kelola lisensi produk (token admin) |
 | `api/config.php.example` | Template konfigurasi — **salin jadi `api/config.php`, jangan commit** |
-| `db/schema.sql` | Tabel `customers`, `otps`, `orders` |
+| `db/schema.sql` | Tabel `customers`, `otps`, `orders`, `product_licenses` |
+| `db/migrate_licenses.sql` | Migrasi untuk database yang sudah ada (tabel lisensi + kolom `delivered_at`) |
+| `admin-orders.html` | Halaman admin pesanan (buka langsung di browser, token di sessionStorage) |
 | `.gitignore` | Mencegah `api/config.php` ter-commit |
 | `index.html` | Modal Daftar / Masuk, OTP 6 kotak, menu akun, Pesanan Saya, prefill checkout |
 
@@ -90,6 +93,74 @@ dicoba, baru isi SMTP:
    (tapi tidak tersimpan ke akun; setelah login dengan email yang sama,
    pesanan tamu itu ikut muncul di Pesanan Saya).
 
+## Langkah 6 — Admin pesanan: notifikasi + tandai Lunas + kirim lisensi otomatis
+
+Setelah Langkah 1–3 selesai, aktifkan fitur admin pesanan. Tanpa langkah
+ini, pesanan tetap tersimpan, tapi owner tidak dikabari dan tidak ada
+pengiriman lisensi otomatis.
+
+### 6a. Jalankan migrasi lisensi (database yang sudah ada)
+
+Database live sudah punya tabel `customers`/`otps`/`orders` dari
+`schema.sql` lama. Tambahkan tabel lisensi + kolom `delivered_at`:
+
+1. Di hPanel > **Database** > buka **phpMyAdmin** untuk database toko.
+2. Klik tab **SQL**, buka file `db/migrate_licenses.sql` dari repo, salin
+   seluruh isinya, tempel, klik **Go**. Aman dijalankan ulang (tabel dan
+   kolom hanya dibuat bila belum ada).
+3. Pastikan tabel `product_licenses` muncul, dan tabel `orders` punya kolom
+   `delivered_at`.
+   (Database baru boleh langsung menjalankan `db/schema.sql` yang sudah
+   mencakup semuanya.)
+
+### 6b. Tambah token admin + email notifikasi di config.php (server)
+
+Di File Manager, buka `domains/kretekfx.com/public_html/api/config.php`
+dan tambahkan/isi kunci ini (nilainya TIDAK ADA di repo — hanya di server):
+
+- `'notify_email' => 'kretekfx@gmail.com'` — email owner yang dikabari
+  setiap ada pesanan baru, dan bila ada pesanan lunas tapi lisensinya
+  belum tersimpan.
+- `'notify_on_order' => true` — set `false` untuk mematikan notifikasi
+  pesanan baru.
+- `'admin_token' => '...' ` — string acak panjang (minimal 32 karakter
+  huruf+angka, contoh cara membuat: gabungkan 3–4 kata acak + angka, atau
+  pakai password generator). Token ini yang dipakai untuk membuka halaman
+  admin. **Jangan pakai nilai contoh dari `config.php.example`, jangan
+  kirim token lewat chat biasa, dan jangan pernah menaruh token asli di
+  repo/GitHub.**
+
+### 6c. Cara pakai (owner / asisten)
+
+1. Buka **https://kretekfx.com/admin-orders.html** di browser.
+2. Tempel token admin, klik **Simpan & Muat Pesanan**. Token hanya
+   tersimpan di tab browser itu (sessionStorage) — tutup tab, token hilang.
+3. **Isi lisensi produk dulu** (bagian 3 di halaman itu): pilih produk
+   (mis. `phantomtrading`), tempel kode lisensi / link download / panduan
+   instalasi produk itu, klik **Simpan Lisensi**. Satu produk, satu isi
+   lisensi. Jangan isi lisensi palsu/contoh — isi yang dikirim ke pembeli.
+4. Setiap ada pesanan baru, owner menerima email ke `kretekfx@gmail.com`
+   (kode pesanan, pembeli, item, total, metode bayar). Cek mutasi rekening
+   seperti biasa.
+5. Bila pembayaran sudah masuk, klik **Tandai Lunas & Kirim Lisensi** pada
+   pesanan itu (konfirmasi dulu). Sistem mengubah status jadi `Lunas` dan
+   **langsung mengirim email ke pembeli** berisi lisensi tiap produk yang
+   dibeli. Pesanan tamu (tanpa akun) juga bisa — email pembeli ada di
+   pesanan.
+6. Klik kedua pada pesanan yang sudah Lunas **tidak mengirim ulang**
+   email (idempotent). Bila email pertama gagal (mis. SMTP mati), pakai
+   tombol **Kirim Ulang Email Lisensi** pada pesanan itu.
+
+### 6d. Bila lisensi produk belum tersimpan
+
+- Di halaman admin, tiap item pesanan bertanda **⚠ Lisensi BELUM
+  tersimpan** bila produk itu belum punya isi lisensi.
+- Bila pesanan ditandai Lunas padahal ada produk yang lisensinya kosong:
+  pembeli tetap menerima email, tapi untuk produk itu tertulis jelas
+  bahwa lisensinya akan dikirim menyusul oleh admin — dan **owner juga
+  menerima email peringatan** supaya tidak terlewat. Setelah lisensi
+  diisi (bagian 3), klik **Kirim Ulang Email Lisensi** pada pesanan itu.
+
 ## Kalau ada yang gagal
 
 | Gejala | Kemungkinan penyebab |
@@ -100,6 +171,10 @@ dicoba, baru isi SMTP:
 | OTP tidak sampai | Cek Spam dulu; kalau tetap tidak ada, isi SMTP (Langkah 4) |
 | "Kode salah" terus | Kode hanya berlaku 10 menit dan maks 5x salah — minta kode baru |
 | Header tetap "Daftar / Masuk" setelah login | Session PHP tidak tersimpan — pastikan tidak ada output sebelum `<?php` di `config.php` |
+| Halaman admin: "Token admin belum diatur" | `admin_token` belum diisi di `config.php` server (Langkah 6b) |
+| Halaman admin: "Token admin salah" | Token yang ditempel tidak sama dengan di `config.php` — salin ulang tanpa spasi |
+| Owner tidak menerima email pesanan baru | Cek `notify_email`/`notify_on_order` di `config.php`, lalu cek Spam; pengiriman memakai jalur mail()/SMTP yang sama dengan OTP |
+| Email lisensi tidak sampai ke pembeli | Cek Spam pembeli; bila gagal kirim, status tetap Lunas — klik **Kirim Ulang Email Lisensi** |
 
 ## Catatan keamanan
 
@@ -107,4 +182,6 @@ dicoba, baru isi SMTP:
   disimpan sebagai hash — tidak ada password/kode plaintext di database.
 - Akun admin demo (`pemilik` / `asisten`, password `demo123`) **tidak
   berubah** dan tetap demo-only, terpisah dari akun pelanggan ini.
-- Token GitHub / password database / password email **tidak ada** di repo.
+- Token GitHub / password database / password email / **token admin**
+  **tidak ada** di repo. Token admin hanya ada di `config.php` server dan
+  di sessionStorage tab browser owner saat memakai halaman admin.
