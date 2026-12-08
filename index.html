@@ -340,6 +340,8 @@
       .foot-grid ul{list-style:none;margin:0;padding:0}
       .foot-grid li{margin:3px 0}
       .foot-grid a,.foot-grid span{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0}
+      .foot-grid .soc-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)}
+      .foot-grid .soc-link:hover{color:var(--gold);text-decoration:underline}
       .pay-chips{display:flex;flex-wrap:wrap;gap:5px}
       .pay-chips span{border:1px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
       .foot-bar{border-top:1px solid var(--border);padding:13px 0 18px;color:var(--muted);font-size:12.5px;
@@ -792,7 +794,7 @@
         </section>
 
         <!-- PRODUK SAMPINGAN — grid 4 produk di bawah produk utama -->
-        <section class="block panel" aria-labelledby="recH">
+        <section class="block panel" id="recSection" aria-labelledby="recH">
           <div class="block-head"><h2 class="sec" id="recH" data-i18n="recH">Produk Sampingan</h2><span style="color:var(--text-2);font-size:13px" data-i18n="recSub">4 software pendamping</span></div>
           <div class="toolbar">
             <span class="lbl" data-i18n="sortLbl">Urutkan:</span>
@@ -1198,11 +1200,9 @@
           <div id="bantuan">
             <h4 data-i18n="fFollow">Ikuti Kami</h4>
             <ul>
-              <li><a href="https://t.me/KretekFX" target="_blank" rel="noopener" style="display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-1 .4-1 1.9.1 2.2l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.7zM8.4 12.6l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3.1-1.4-4.7z"/></svg>Telegram — t.me/KretekFX</a></li>
-              <li><a href="#tentang">Instagram</a></li>
-              <li><a href="#tentang">TikTok</a></li>
-              <li><a href="#tentang">YouTube</a></li>
-              <li><a href="#tentang" data-i18n="waStore">WhatsApp Toko</a></li>
+              <li><a class="soc-link" href="https://t.me/KretekFX" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M21.9 4.6c.2-1-.6-1.7-1.5-1.3L2.7 9.7c-1 .4-1 1.9.1 2.2l4.4 1.4 1.7 5.3c.3.9 1.4 1.1 2 .4l2.4-2.3 4.6 3.4c.8.6 2 .2 2.2-.8l1.8-14.7zM8.4 12.6l9.5-6c.2-.1.4.2.2.3l-8 7.3-.3 3.1-1.4-4.7z"/></svg>Telegram — t.me/KretekFX</a></li>
+              <li><a class="soc-link" href="https://www.instagram.com/kretekfx/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/></svg>Instagram — @kretekfx</a></li>
+              <li><a class="soc-link" href="https://www.facebook.com/profile.php?id=61597323301071&sk=about" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true" style="flex:none"><path d="M13.5 21.5v-7.2h2.4l.4-2.9h-2.8V9.5c0-.8.3-1.4 1.5-1.4h1.4V5.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.2H8v2.9h2.5v7.2h3z"/></svg>Facebook — Kretek FX</a></li>
             </ul>
           </div>
         </div>
@@ -1727,6 +1727,11 @@
       {name:"Developer", icon:"code", tint:"#e6e0f4", ink:"#5b4b9e"},
       {name:"Trading", icon:"bolt", tint:"#1a1f2e", ink:"#d4af37"}
     ];
+
+    /* Tampilkan produk sampingan? false = hanya Produk Utama yang tampil di toko.
+       Untuk menampilkan lagi produk sampingan, ubah jadi true. Data 4 produk
+       sampingan tetap tersimpan utuh di PRODUCTS di bawah ini. */
+    var SHOW_SIDE_PRODUCTS = false;
 
     var PRODUCTS = [
             {id:1, isMain:true, name:"PhantomTrading — Arbitrage Trading Software (Forex & Crypto)", cat:"Trading", icon:"phantom", tint:"#1a1f2e", ink:"#d4af37",
@@ -6833,6 +6838,7 @@
     }
     function filtered(){
       var list = PRODUCTS.filter(function(p){
+        if(!SHOW_SIDE_PRODUCTS && !p.isMain) return false; /* produk sampingan disembunyikan sementara */
         if(state.cat!=="Semua" && p.cat!==state.cat) return false;
         if(state.query){ var q=state.query.toLowerCase(); if((p.name+" "+prodName(p)+" "+p.cat+" "+catName(p.cat)).toLowerCase().indexOf(q)===-1) return false; }
         if(state.priceMin!=null && convert(p.price, baseCur(p)) < state.priceMin) return false;
@@ -6848,13 +6854,15 @@
     function renderGrid(){
       var list = filtered();
       var noFilter = state.cat==="Semua" && !state.query && state.priceMin==null && state.priceMax==null;
-      if(noFilter) list = PRODUCTS.filter(function(p){ return !p.isMain; });
+      if(noFilter && SHOW_SIDE_PRODUCTS) list = PRODUCTS.filter(function(p){ return !p.isMain; });
       var g = document.getElementById("productGrid");
       g.innerHTML = list.length ? list.map(function(p){return cardHTML(p,false);}).join("")
         : '<div class="empty" style="grid-column:1/-1"><b>'+t("notFoundT")+'</b>'+t("notFoundD")+'</div>';
-      var info = t("showing")+" "+list.length+" "+t("sideW");
+      var info = SHOW_SIDE_PRODUCTS ? t("showing")+" "+list.length+" "+t("sideW") : "";
+      if(SHOW_SIDE_PRODUCTS){
       if(state.cat!=="Semua") info += " · "+t("catPrefix")+catName(state.cat);
       if(state.query) info += " · "+t("searchW")+"“"+state.query+"”";
+      }
       document.getElementById("resultInfo").textContent = info;
       bindCards(g);
     }
@@ -8023,6 +8031,7 @@
     document.getElementById("langSelect").innerHTML = LANGS.map(function(L){
       return '<option value="'+L.code+'"'+(L.code===state.lang?" selected":"")+'>'+L.name+'</option>';
     }).join("");
+    if(!SHOW_SIDE_PRODUCTS){ var rs=document.getElementById("recSection"); if(rs) rs.style.display="none"; } /* sembunyikan seksi produk sampingan (judul + grid + toolbar) */
     renderMenu(); renderGrid(); renderFeatured(); renderHero(); renderCart(); updateCartBadge();
     refreshMe(); /* pulihkan session akun pelanggan bila masih login */
     loadRates(); /* ambil kurs live; gagal -> kurs cadangan + catatan kurs indikatif */
