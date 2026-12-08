@@ -29,7 +29,6 @@ return [
 
     // --- Keamanan ---
     'site_url' => 'https://kretekfx.com',
-    'otp_length' => 6,
     'otp_ttl_seconds' => 600,     // kode OTP berlaku 10 menit
     'otp_max_attempts' => 5,      // salah 5x -> kode hangus, minta kode baru
     'otp_resend_seconds' => 60,   // jeda minimal kirim ulang per email
