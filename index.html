@@ -473,19 +473,6 @@
       .order-item .oi-meta{color:var(--text-2);font-size:13px;margin-top:4px;line-height:1.5}
       @media (max-width:640px){ .otp-boxes input{width:44px;height:52px;font-size:22px} }
 
-      /* ---------- Popup Tentang & FAQ (pakai gaya popup Cara Aktivasi) ---------- */
-      .faq-acc{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-      .faq-item{border:1px solid rgba(212,175,55,.35);border-radius:10px;overflow:hidden;background:var(--surface-2)}
-      .faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:12px 14px;min-height:0;background:none;border:0;color:var(--text);font-size:14px;font-weight:700;cursor:pointer}
-      .faq-q:hover{color:var(--gold-2)}
-      .faq-chev{flex:none;width:24px;height:24px;border-radius:50%;border:1px solid var(--gold);color:var(--gold-2);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:16px;line-height:1}
-      .faq-item.open .faq-chev{background:var(--gold);color:var(--ink-on-gold)}
-      .faq-a{display:none;padding:0 14px 14px;color:var(--text-2);font-size:13.5px;line-height:1.65}
-      .faq-item.open .faq-a{display:block}
-      .faq-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
-      .faq-a b{color:var(--text)}
-      .faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
-      .faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
       .info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
       .info-sub{margin:18px 0 10px;font-size:15.5px;color:var(--text)}
       .info-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
@@ -990,7 +977,7 @@
           <div>
             <h4 data-i18n="fHelp">Layanan Pelanggan</h4>
             <ul>
-              <li><button type="button" class="foot-activation-link" id="footerFaqLink" data-i18n="fFaq">Bantuan &amp; FAQ</button></li>
+              <li><a class="foot-activation-link" href="faq/" data-i18n="fFaq">Bantuan &amp; FAQ</a></li>
               <li><button type="button" class="foot-activation-link" id="footerHowToBuyLink" data-i18n="fHowToBuy">Cara Belanja</button></li>
               <li><button type="button" class="foot-activation-link" id="footerActivationLink" data-i18n="fActivate">Cara Aktivasi</button></li>
               <li><button type="button" class="foot-activation-link" id="footerTrackLink" data-i18n="fTrack">Lacak Pesanan</button></li>
@@ -1156,27 +1143,6 @@
             <a class="btn btn-solid" href="https://t.me/KretekFX" target="_blank" rel="noopener" data-i18n="copyTradeFree">Copy Trade GRATIS</a>
             <button type="button" class="btn btn-outline" id="aboutChatBtn" data-i18n="chatAdmin">Chat Admin</button>
             <button type="button" class="btn btn-ghost" id="aboutDoneBtn" data-i18n="closeW">Tutup</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- ===== Popup Bantuan & FAQ ===== -->
-    <div class="activation-modal" id="faqModal" aria-hidden="true">
-      <div class="activation-backdrop" id="faqBackdrop"></div>
-      <div class="activation-box" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
-        <div class="activation-head">
-          <div>
-            <h2 id="faqTitle" data-i18n="faqT">Bantuan &amp; FAQ</h2>
-          </div>
-          <button type="button" class="activation-close" id="faqClose" aria-label="Tutup popup Bantuan &amp; FAQ">&times;</button>
-        </div>
-        <div class="activation-body">
-          <p class="info-intro" data-i18n="faqIntro">Butuh bantuan soal pesanan, pembayaran, pengiriman lisensi, atau aktivasi? Tim admin Kretek FX siap membantu — pilih cara yang paling nyaman buat kamu:</p>
-          <div class="faq-acc" id="faqAccordion"></div>
-          <div class="activation-actions">
-            <button type="button" class="btn btn-solid" id="faqChatBtn" data-i18n="chatAdmin">Chat Admin</button>
-            <button type="button" class="btn btn-ghost" id="faqDoneBtn" data-i18n="closeW">Tutup</button>
           </div>
         </div>
       </div>
@@ -1719,26 +1685,6 @@
         fReturnPolicy:"Kebijakan Retur",
         fShipPolicy:"Kebijakan Pengiriman",
         fTrack:"Lacak Pesanan",
-        faqIntro:"Butuh bantuan soal pesanan, pembayaran, pengiriman lisensi, atau aktivasi? Tim admin Kretek FX siap membantu — pilih cara yang paling nyaman buat kamu:",
-        faqT:"Bantuan & FAQ",
-        faqQ1:"Apa itu Kretek FX?",
-        faqQ2:"Apa itu PhantomTrading?",
-        faqQ3:"Apa itu Copy Trade?",
-        faqQ4:"Bagaimana cara membeli?",
-        faqQ5:"Bagaimana lisensi dikirim?",
-        faqQ6:"Bagaimana cara aktivasi produk?",
-        faqQ7:"Bagaimana cara melacak pesanan?",
-        faqQ8:"Bagaimana kalau ada masalah atau mau refund?",
-        faqQ9:"Bagaimana cara menghubungi admin?",
-        faqA1:"Kretek FX adalah toko penyedia EA dan software trading forex, plus layanan copy trade forex. Kami membantu trader — dari pemula sampai berpengalaman — trading lebih pintar, cepat, dan otomatis tanpa harus memantau chart seharian.",
-        faqA2:"PhantomTrading adalah software terminal arbitrase trading Forex & Kripto. Sekali bayar, lisensi lifetime — software memantau selisih harga antar pasar dan mengeksekusi peluang arbitrase secara otomatis sesuai aturan yang kamu atur sendiri. Termasuk panduan instalasi dan update. Dibutuhkan modal trading sendiri, akun broker, dan VPS/server agar software bisa berjalan stabil. PhantomTrading adalah alat bantu trading — bukan janji profit, dan hasil trading tergantung pasar serta keputusanmu sendiri. Harga $3.000 (lifetime), tersedia paket 1, 3, atau 5 akun.",
-        faqA3:"Copy Trade adalah layanan copy trade forex GRATIS lewat komunitas Telegram kami di <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Pilih produk yang kamu mau, lalu checkout dengan mengisi Nama, Email, dan Nomor WhatsApp. Bayar lewat transfer bank — Mandiri, BNI, atau BCA sesuai yang tampil di checkout — lalu upload bukti pembayaran di halaman sukses atau di menu Pesanan Saya.",
-        faqA5:"Setelah pembayaran dikonfirmasi admin, lisensi dikirim ke email dan WhatsApp kamu — biasanya 1–5 menit setelah pembayaran terkonfirmasi. Pembeli PhantomTrading juga diarahkan ke WhatsApp Admin 2 di 0812-2063-0086 untuk info lebih lanjut.",
-        faqA6:"Ikuti panduan instalasi yang disertakan bersama lisensi, lalu masukkan kode lisensi yang kamu terima untuk mengaktifkan produk. Langkah lengkapnya ada di menu Cara Aktivasi: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Buka Cara Aktivasi</button>",
-        faqA7:"Login lewat tombol Daftar / Masuk, lalu buka menu Pesanan Saya. Di sana kamu bisa melihat status pesananmu: Menunggu Pembayaran atau Lunas.",
-        faqA8:"Semua produk Kretek FX adalah produk 100% digital berupa lisensi. Untuk saat ini toko belum mempublikasikan kebijakan pengembalian tertulis. Kalau ada masalah dengan pesanan atau lisensimu, hubungi admin lewat Chat Admin di kretekfx.com atau WhatsApp Admin 1 di 0838-1128-7467 / Admin 2 di 0812-2063-0086 — admin akan membantu mencarikan solusinya.",
-        faqA9:"Kamu bisa menghubungi kami lewat Chat Admin di website ini, WhatsApp Admin 1 di <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> atau Admin 2 di <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, email <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, atau komunitas Telegram di <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Email toko:",
         footWaLbl:"WhatsApp Admin:",
@@ -1972,26 +1918,6 @@
         fReturnPolicy:"Return Policy",
         fShipPolicy:"Delivery Policy",
         fTrack:"Track Order",
-        faqIntro:"Need help with an order, payment, license delivery, or activation? The Kretek FX admin team is ready to help — choose whichever way suits you best:",
-        faqT:"Help & FAQ",
-        faqQ1:"What is Kretek FX?",
-        faqQ2:"What is PhantomTrading?",
-        faqQ3:"What is Copy Trade?",
-        faqQ4:"How do I buy?",
-        faqQ5:"How is the license delivered?",
-        faqQ6:"How do I activate the product?",
-        faqQ7:"How do I track my order?",
-        faqQ8:"What if there is a problem, or I want a refund?",
-        faqQ9:"How do I contact the admin?",
-        faqA1:"Kretek FX is a store that provides EAs and forex trading software, plus a forex copy trade service. We help traders — from beginners to experienced traders — trade smarter, faster, and automatically, without watching charts all day.",
-        faqA2:"PhantomTrading is an arbitrage trading terminal for Forex & Crypto. One payment, lifetime license — the software monitors price differences across markets and executes arbitrage opportunities automatically, following rules you set yourself. It includes an installation guide and updates. You need your own trading capital, a broker account, and a VPS/server so the software can run stably. PhantomTrading is a trading tool — not a promise of profit, and trading results depend on the market and your own decisions. Price $3,000 (lifetime), with 1, 3, or 5-account packages.",
-        faqA3:"Copy Trade is a FREE forex copy trading service through our Telegram community at <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Choose the product you want, then check out with your Name, Email, and WhatsApp number. Pay by bank transfer — Mandiri, BNI, or BCA as shown at checkout — then upload your payment proof on the success page or in the My Orders menu.",
-        faqA5:"After the admin confirms your payment, the license is sent to your email and WhatsApp — usually 1–5 minutes after payment is confirmed. PhantomTrading buyers are also directed to Admin 2 on WhatsApp at 0812-2063-0086 for further information.",
-        faqA6:"Follow the installation guide included with the license, then enter the license code you received to activate the product. The full steps are in the How to Activate menu: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Open How to Activate</button>",
-        faqA7:"Log in with the Sign Up / Log In button, then open the My Orders menu. There you can see your order status: Awaiting Payment or Paid.",
-        faqA8:"All Kretek FX products are 100% digital products in the form of licenses. For now, the store has not published a written refund policy. If there is a problem with your order or license, contact the admin via Chat Admin at kretekfx.com or WhatsApp Admin 1 at 0838-1128-7467 / Admin 2 at 0812-2063-0086 — the admin will help find a solution.",
-        faqA9:"You can reach us via Chat Admin on this website, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> or Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, email <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, or the Telegram community at <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Store email:",
         footWaLbl:"Admin WhatsApp:",
@@ -2226,26 +2152,6 @@
         fReturnPolicy:"Dasar Pemulangan",
         fShipPolicy:"Dasar Penghantaran",
         fTrack:"Jejak Pesanan",
-        faqIntro:"Perlu bantuan tentang pesanan, pembayaran, penghantaran lesen, atau pengaktifan? Pasukan admin Kretek FX sedia membantu — pilih cara yang paling selesa untuk anda:",
-        faqT:"Bantuan & Soalan Lazim",
-        faqQ1:"Apa itu Kretek FX?",
-        faqQ2:"Apa itu PhantomTrading?",
-        faqQ3:"Apa itu Copy Trade?",
-        faqQ4:"Bagaimana cara membeli?",
-        faqQ5:"Bagaimana lesen dihantar?",
-        faqQ6:"Bagaimana cara mengaktifkan produk?",
-        faqQ7:"Bagaimana cara menjejaki pesanan?",
-        faqQ8:"Bagaimana jika ada masalah atau saya mahu refund?",
-        faqQ9:"Bagaimana cara menghubungi admin?",
-        faqA1:"Kretek FX ialah kedai yang menyediakan EA dan perisian trading forex, serta perkhidmatan copy trade forex. Kami membantu trader — dari pemula hingga yang berpengalaman — trading dengan lebih pintar, pantas, dan automatik tanpa perlu memantau carta sepanjang hari.",
-        faqA2:"PhantomTrading ialah perisian terminal arbitraj untuk trading Forex & Kripto. Sekali bayar, lesen seumur hidup — perisian memantau perbezaan harga antara pasaran dan melaksanakan peluang arbitraj secara automatik mengikut peraturan yang anda tetapkan sendiri. Termasuk panduan pemasangan dan kemas kini. Anda memerlukan modal trading sendiri, akaun broker, dan VPS/pelayan supaya perisian dapat berjalan dengan stabil. PhantomTrading ialah alat bantu trading — bukan janji keuntungan, dan hasil trading bergantung pada pasaran serta keputusan anda sendiri. Harga $3,000 (seumur hidup), tersedia pakej 1, 3, atau 5 akaun.",
-        faqA3:"Copy Trade ialah perkhidmatan copy trade forex PERCUMA melalui komuniti Telegram kami di <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Pilih produk yang anda mahu, kemudian checkout dengan mengisi Nama, E-mel, dan Nombor WhatsApp. Bayar melalui pindahan bank — Mandiri, BNI, atau BCA seperti yang dipaparkan di checkout — kemudian muat naik bukti pembayaran di halaman berjaya atau di menu Pesanan Saya.",
-        faqA5:"Setelah pembayaran disahkan oleh admin, lesen dihantar ke e-mel dan WhatsApp anda — biasanya 1–5 minit selepas pembayaran disahkan. Pembeli PhantomTrading juga diarahkan ke WhatsApp Admin 2 di 0812-2063-0086 untuk maklumat lanjut.",
-        faqA6:"Ikuti panduan pemasangan yang disertakan bersama lesen, kemudian masukkan kod lesen yang anda terima untuk mengaktifkan produk. Langkah lengkap ada di menu Cara Mengaktifkan: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Buka Cara Mengaktifkan</button>",
-        faqA7:"Log masuk melalui butang Daftar / Log Masuk, kemudian buka menu Pesanan Saya. Di sana anda boleh melihat status pesanan anda: Menunggu Pembayaran atau Lunas.",
-        faqA8:"Semua produk Kretek FX ialah produk 100% digital dalam bentuk lesen. Buat masa ini kedai belum menerbitkan dasar pemulangan bertulis. Jika ada masalah dengan pesanan atau lesen anda, hubungi admin melalui Chat Admin di kretekfx.com atau WhatsApp Admin 1 di 0838-1128-7467 / Admin 2 di 0812-2063-0086 — admin akan membantu mencarikan penyelesaiannya.",
-        faqA9:"Anda boleh menghubungi kami melalui Chat Admin di laman web ini, WhatsApp Admin 1 di <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> atau Admin 2 di <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-mel <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, atau komuniti Telegram di <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"E-mel kedai:",
         footWaLbl:"WhatsApp Admin:",
@@ -2479,26 +2385,6 @@
         fReturnPolicy:"退货政策",
         fShipPolicy:"配送政策",
         fTrack:"查询订单",
-        faqIntro:"需要订单、付款、许可证发送或激活方面的帮助吗？Kretek FX 管理团队随时为您服务——请选择最适合您的方式：",
-        faqT:"帮助与常见问题",
-        faqQ1:"什么是 Kretek FX？",
-        faqQ2:"什么是 PhantomTrading？",
-        faqQ3:"什么是 Copy Trade？",
-        faqQ4:"如何购买？",
-        faqQ5:"许可证如何发送？",
-        faqQ6:"如何激活产品？",
-        faqQ7:"如何查询订单？",
-        faqQ8:"如果遇到问题或想要退款怎么办？",
-        faqQ9:"如何联系管理员？",
-        faqA1:"Kretek FX 是一家提供 EA 和外汇交易软件的商店，还提供外汇跟单交易服务。我们帮助交易者——从新手到经验丰富的交易者——更智能、更快速、更自动化地进行交易，无需整天盯着图表。",
-        faqA2:"PhantomTrading 是一款外汇与加密货币套利交易终端软件。一次付款，终身许可——软件会监控不同市场之间的价差，并根据您自己设定的规则自动执行套利机会。包含安装指南和更新。您需要自备交易资金、经纪商账户以及 VPS/服务器，以确保软件稳定运行。PhantomTrading 是一款交易辅助工具——不是盈利承诺，交易结果取决于市场和您自己的决定。价格 3,000 美元（终身），提供 1、3 或 5 个账户套餐。",
-        faqA3:"Copy Trade 是通过我们的 Telegram 社群 <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> 提供的免费外汇跟单交易服务。",
-        faqA4:"选择您想要的产品，然后填写姓名、邮箱和 WhatsApp 号码进行结账。通过银行转账付款——结账时显示的 Mandiri、BNI 或 BCA——然后在成功页面或“我的订单”菜单中上传付款凭证。",
-        faqA5:"管理员确认付款后，许可证会发送到您的邮箱和 WhatsApp——通常在付款确认后 1–5 分钟内。PhantomTrading 的买家还会被引导至 WhatsApp 管理员 2（0812-2063-0086）了解更多信息。",
-        faqA6:"请按照随许可证附带的安装指南操作，然后输入您收到的许可证代码以激活产品。完整步骤见“如何激活”菜单：<button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">打开如何激活</button>",
-        faqA7:"点击“注册 / 登录”按钮登录，然后打开“我的订单”菜单。在那里您可以查看订单状态：待付款或已付款。",
-        faqA8:"Kretek FX 的所有产品均为 100% 数字产品，以许可证形式提供。目前本店尚未发布书面的退款政策。如果您的订单或许可证有任何问题，请通过 kretekfx.com 上的 Chat Admin 或 WhatsApp 管理员 1（0838-1128-7467）/ 管理员 2（0812-2063-0086）联系管理员——管理员会帮助寻找解决方案。",
-        faqA9:"您可以通过本网站的 Chat Admin、WhatsApp 管理员 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> 或管理员 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>、邮箱 <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> 或 Telegram 社群 <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> 联系我们。",
         footCopyTradeLbl:"Copy Trade：",
         footEmailLbl:"店铺邮箱：",
         footWaLbl:"管理员 WhatsApp：",
@@ -2732,26 +2618,6 @@
         fReturnPolicy:"返品ポリシー",
         fShipPolicy:"配送ポリシー",
         fTrack:"注文を追跡",
-        faqIntro:"注文、支払い、ライセンス送信、アクティベーションについてお困りですか？Kretek FXの管理チームがお手伝いします——ご都合の良い方法をお選びください：",
-        faqT:"ヘルプとFAQ",
-        faqQ1:"Kretek FXとは？",
-        faqQ2:"PhantomTradingとは？",
-        faqQ3:"コピートレードとは？",
-        faqQ4:"購入方法は？",
-        faqQ5:"ライセンスはどのように届きますか？",
-        faqQ6:"製品の有効化方法は？",
-        faqQ7:"注文の追跡方法は？",
-        faqQ8:"問題がある場合や返金を希望する場合は？",
-        faqQ9:"管理者への連絡方法は？",
-        faqA1:"Kretek FXは、EAやFXトレーディングソフトウェアを提供するストアで、FXコピートレードサービスも提供しています。初心者から経験者まで、チャートを一日中監視することなく、より賢く、速く、自動的にトレードできるようサポートします。",
-        faqA2:"PhantomTradingは、FXと暗号資産の裁定取引ターミナルソフトウェアです。一度のお支払いでライセンスは生涯有効——ソフトウェアが市場間の価格差を監視し、ご自身で設定したルールに従って裁定取引の機会を自動で実行します。インストールガイドとアップデート付きです。安定して動作させるには、ご自身のトレード資金、ブローカー口座、VPS/サーバーが必要です。PhantomTradingはトレード支援ツールであり、利益を約束するものではありません。トレード結果は市場とご自身の判断によります。価格は3,000ドル（生涯有効）、1・3・5アカウントのパッケージがあります。",
-        faqA3:"コピートレードは、Telegramコミュニティ <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> を通じて提供される無料のFXコピートレードサービスです。",
-        faqA4:"ご希望の商品を選び、名前・メール・WhatsApp番号を入力してチェックアウトします。チェックアウト時に表示されるMandiri、BNI、またはBCAへの銀行振込でお支払いいただき、完了ページまたは「注文履歴」メニューで支払い証明をアップロードしてください。",
-        faqA5:"管理者がお支払いを確認後、ライセンスがメールとWhatsAppに送信されます——通常はお支払い確認後1〜5分以内です。PhantomTradingの購入者は、詳細情報についてWhatsApp管理者2（0812-2063-0086）へもご案内します。",
-        faqA6:"ライセンスに付属のインストールガイドに従い、受け取ったライセンスコードを入力して製品を有効化してください。詳しい手順は「アクティベーション方法」メニューにあります：<button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">アクティベーション方法を開く</button>",
-        faqA7:"「登録 / ログイン」ボタンでログインし、「注文履歴」メニューを開いてください。注文ステータス（支払い待ち / 支払い済み）が確認できます。",
-        faqA8:"Kretek FXのすべての製品は、ライセンス形式の100%デジタル製品です。現在、当店は書面による返金ポリシーを公開していません。注文やライセンスに問題がある場合は、kretekfx.comのChat AdminまたはWhatsApp管理者1（0838-1128-7467）/ 管理者2（0812-2063-0086）までご連絡ください——管理者が解決策を探すお手伝いをします。",
-        faqA9:"本サイトのChat Admin、WhatsApp管理者1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> または管理者2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>、メール <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>、Telegramコミュニティ <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> からご連絡いただけます。",
         footCopyTradeLbl:"Copy Trade：",
         footEmailLbl:"ストアのメール：",
         footWaLbl:"管理者WhatsApp：",
@@ -2985,26 +2851,6 @@
         fReturnPolicy:"반품 정책",
         fShipPolicy:"배송 정책",
         fTrack:"주문 추적",
-        faqIntro:"주문, 결제, 라이선스 발송 또는 활성화에 도움이 필요하신가요? Kretek FX 관리팀이 도와드릴 준비가 되어 있습니다 — 가장 편한 방법을 선택하세요:",
-        faqT:"도움말 및 FAQ",
-        faqQ1:"Kretek FX란 무엇인가요?",
-        faqQ2:"PhantomTrading이란 무엇인가요?",
-        faqQ3:"Copy Trade란 무엇인가요?",
-        faqQ4:"구매 방법은 어떻게 되나요?",
-        faqQ5:"라이선스는 어떻게 전달되나요?",
-        faqQ6:"제품 활성화 방법은 어떻게 되나요?",
-        faqQ7:"주문을 어떻게 추적하나요?",
-        faqQ8:"문제가 있거나 환불을 원하면 어떻게 하나요?",
-        faqQ9:"관리자에게 어떻게 연락하나요?",
-        faqA1:"Kretek FX는 EA와 외환 트레이딩 소프트웨어를 제공하는 스토어이며, 외환 카피 트레이딩 서비스도 제공합니다. 초보자부터 숙련된 트레이더까지 차트를 하루 종일 지켜보지 않고도 더 똑똑하고 빠르고 자동으로 트레이딩할 수 있도록 돕습니다.",
-        faqA2:"PhantomTrading은 외환 및 암호화폐 차익거래 트레이딩 터미널 소프트웨어입니다. 한 번 결제하면 평생 라이선스 — 소프트웨어가 시장 간 가격 차이를 모니터링하고 직접 설정한 규칙에 따라 차익거래 기회를 자동으로 실행합니다. 설치 안내와 업데이트가 포함됩니다. 안정적으로 실행하려면 본인의 트레이딩 자금, 브로커 계좌, VPS/서버가 필요합니다. PhantomTrading은 트레이딩 보조 도구이지 수익을 약속하는 것이 아니며, 트레이딩 결과는 시장과 본인의 결정에 달려 있습니다. 가격은 3,000달러(평생), 1개, 3개 또는 5개 계좌 패키지가 있습니다.",
-        faqA3:"Copy Trade는 텔레그램 커뮤니티 <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>를 통해 제공되는 무료 외환 카피 트레이딩 서비스입니다.",
-        faqA4:"원하는 제품을 선택한 뒤 이름, 이메일, WhatsApp 번호를 입력해 결제합니다. 결제 시 표시되는 Mandiri, BNI 또는 BCA로 은행 송금한 뒤, 완료 페이지나 '내 주문' 메뉴에서 결제 증빙을 업로드하세요.",
-        faqA5:"관리자가 결제를 확인하면 라이선스가 이메일과 WhatsApp으로 발송됩니다 — 보통 결제 확인 후 1~5분 이내입니다. PhantomTrading 구매자는 추가 정보를 위해 WhatsApp 관리자 2(0812-2063-0086)로도 안내됩니다.",
-        faqA6:"라이선스와 함께 제공된 설치 안내를 따르고 받은 라이선스 코드를 입력해 제품을 활성화하세요. 자세한 단계는 '활성화 방법' 메뉴에 있습니다: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">활성화 방법 열기</button>",
-        faqA7:"'가입 / 로그인' 버튼으로 로그인한 뒤 '내 주문' 메뉴를 여세요. 주문 상태(결제 대기 / 결제 완료)를 확인할 수 있습니다.",
-        faqA8:"Kretek FX의 모든 제품은 라이선스 형태의 100% 디지털 제품입니다. 현재 스토어는 서면 환불 정책을 공개하지 않았습니다. 주문이나 라이선스에 문제가 있으면 kretekfx.com의 Chat Admin 또는 WhatsApp 관리자 1(0838-1128-7467) / 관리자 2(0812-2063-0086)로 연락하세요 — 관리자가 해결책을 찾는 데 도움을 드립니다.",
-        faqA9:"이 웹사이트의 Chat Admin, WhatsApp 관리자 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> 또는 관리자 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, 이메일 <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, 텔레그램 커뮤니티 <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>로 연락하실 수 있습니다.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"스토어 이메일:",
         footWaLbl:"관리자 WhatsApp:",
@@ -3238,26 +3084,6 @@
         fReturnPolicy:"Política de devoluciones",
         fShipPolicy:"Política de entrega",
         fTrack:"Rastrear pedido",
-        faqIntro:"¿Necesitas ayuda con un pedido, un pago, el envío de una licencia o la activación? El equipo de administración de Kretek FX está listo para ayudarte — elige la forma que te resulte más cómoda:",
-        faqT:"Ayuda y preguntas frecuentes",
-        faqQ1:"¿Qué es Kretek FX?",
-        faqQ2:"¿Qué es PhantomTrading?",
-        faqQ3:"¿Qué es el Copy Trade?",
-        faqQ4:"¿Cómo compro?",
-        faqQ5:"¿Cómo se envía la licencia?",
-        faqQ6:"¿Cómo activo el producto?",
-        faqQ7:"¿Cómo sigo mi pedido?",
-        faqQ8:"¿Qué hago si hay un problema o quiero un reembolso?",
-        faqQ9:"¿Cómo contacto con el admin?",
-        faqA1:"Kretek FX es una tienda que ofrece EA y software de trading de forex, además de un servicio de copy trade de forex. Ayudamos a los traders — desde principiantes hasta experimentados — a operar de forma más inteligente, rápida y automática, sin mirar los gráficos todo el día.",
-        faqA2:"PhantomTrading es un software terminal de arbitraje para trading de Forex y Cripto. Un solo pago, licencia de por vida — el software monitorea las diferencias de precio entre mercados y ejecuta oportunidades de arbitraje automáticamente, según las reglas que tú mismo configures. Incluye guía de instalación y actualizaciones. Necesitas tu propio capital de trading, una cuenta de bróker y un VPS/servidor para que el software funcione de forma estable. PhantomTrading es una herramienta de ayuda para el trading — no una promesa de ganancias, y los resultados dependen del mercado y de tus propias decisiones. Precio $3,000 (de por vida), con paquetes de 1, 3 o 5 cuentas.",
-        faqA3:"El Copy Trade es un servicio GRATUITO de copy trade de forex a través de nuestra comunidad de Telegram en <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Elige el producto que quieras y completa el pago con tu Nombre, Correo y número de WhatsApp. Paga por transferencia bancaria — Mandiri, BNI o BCA, según se muestra en el pago — y luego sube el comprobante de pago en la página de éxito o en el menú Mis Pedidos.",
-        faqA5:"Una vez que el admin confirma tu pago, la licencia se envía a tu correo y WhatsApp — normalmente entre 1 y 5 minutos después de confirmar el pago. A los compradores de PhantomTrading también se les dirige al WhatsApp del Admin 2, 0812-2063-0086, para más información.",
-        faqA6:"Sigue la guía de instalación incluida con la licencia y luego introduce el código de licencia que recibiste para activar el producto. Los pasos completos están en el menú Cómo activar: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Abrir Cómo activar</button>",
-        faqA7:"Inicia sesión con el botón Registrarse / Iniciar sesión y abre el menú Mis Pedidos. Allí verás el estado de tu pedido: Pendiente de pago o Pagado.",
-        faqA8:"Todos los productos de Kretek FX son productos 100% digitales en forma de licencia. Por ahora, la tienda no ha publicado una política de reembolso por escrito. Si tienes un problema con tu pedido o tu licencia, contacta con el admin por Chat Admin en kretekfx.com o por WhatsApp al Admin 1, 0838-1128-7467 / Admin 2, 0812-2063-0086 — el admin te ayudará a buscar una solución.",
-        faqA9:"Puedes contactarnos por Chat Admin en esta web, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> o Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, correo <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> o la comunidad de Telegram en <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Email de la tienda:",
         footWaLbl:"WhatsApp del admin:",
@@ -3491,26 +3317,6 @@
         fReturnPolicy:"Politique de retour",
         fShipPolicy:"Politique de livraison",
         fTrack:"Suivre la commande",
-        faqIntro:"Besoin d'aide pour une commande, un paiement, l'envoi d'une licence ou l'activation ? L'équipe d'administration de Kretek FX est prête à vous aider — choisissez la méthode qui vous convient le mieux :",
-        faqT:"Aide et FAQ",
-        faqQ1:"Qu'est-ce que Kretek FX ?",
-        faqQ2:"Qu'est-ce que PhantomTrading ?",
-        faqQ3:"Qu'est-ce que le Copy Trade ?",
-        faqQ4:"Comment acheter ?",
-        faqQ5:"Comment la licence est-elle envoyée ?",
-        faqQ6:"Comment activer le produit ?",
-        faqQ7:"Comment suivre ma commande ?",
-        faqQ8:"Que faire en cas de problème ou si je veux un remboursement ?",
-        faqQ9:"Comment contacter l'admin ?",
-        faqA1:"Kretek FX est une boutique qui propose des EA et des logiciels de trading forex, ainsi qu'un service de copy trade forex. Nous aidons les traders — débutants comme expérimentés — à trader plus intelligemment, plus vite et automatiquement, sans surveiller les graphiques toute la journée.",
-        faqA2:"PhantomTrading est un logiciel terminal d'arbitrage pour le trading Forex et Crypto. Un seul paiement, licence à vie — le logiciel surveille les écarts de prix entre les marchés et exécute automatiquement les opportunités d'arbitrage selon les règles que vous définissez vous-même. Guide d'installation et mises à jour inclus. Vous avez besoin de votre propre capital de trading, d'un compte de courtier et d'un VPS/serveur pour que le logiciel fonctionne de manière stable. PhantomTrading est un outil d'aide au trading — pas une promesse de profit, et les résultats dépendent du marché et de vos propres décisions. Prix : 3 000 $ (à vie), avec des forfaits de 1, 3 ou 5 comptes.",
-        faqA3:"Le Copy Trade est un service GRATUIT de copy trade forex via notre communauté Telegram sur <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Choisissez le produit souhaité, puis payez avec votre Nom, votre E-mail et votre numéro WhatsApp. Payez par virement bancaire — Mandiri, BNI ou BCA, comme indiqué au paiement — puis téléversez votre preuve de paiement sur la page de confirmation ou dans le menu Mes Commandes.",
-        faqA5:"Une fois votre paiement confirmé par l'admin, la licence est envoyée par e-mail et WhatsApp — généralement 1 à 5 minutes après la confirmation du paiement. Les acheteurs de PhantomTrading sont également dirigés vers l'Admin 2 sur WhatsApp au 0812-2063-0086 pour plus d'informations.",
-        faqA6:"Suivez le guide d'installation fourni avec la licence, puis saisissez le code de licence reçu pour activer le produit. Les étapes complètes sont dans le menu Comment activer : <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Ouvrir Comment activer</button>",
-        faqA7:"Connectez-vous avec le bouton S'inscrire / Se connecter, puis ouvrez le menu Mes Commandes. Vous y verrez le statut de votre commande : En attente de paiement ou Payée.",
-        faqA8:"Tous les produits Kretek FX sont des produits 100 % numériques sous forme de licence. Pour l'instant, la boutique n'a pas publié de politique de remboursement écrite. En cas de problème avec votre commande ou votre licence, contactez l'admin via Chat Admin sur kretekfx.com ou WhatsApp Admin 1 au 0838-1128-7467 / Admin 2 au 0812-2063-0086 — l'admin vous aidera à trouver une solution.",
-        faqA9:"Vous pouvez nous contacter via Chat Admin sur ce site, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> ou Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-mail <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> ou la communauté Telegram sur <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade :",
         footEmailLbl:"E-mail de la boutique :",
         footWaLbl:"WhatsApp de l'admin :",
@@ -3744,26 +3550,6 @@
         fReturnPolicy:"Rückgaberichtlinien",
         fShipPolicy:"Versandrichtlinien",
         fTrack:"Bestellung verfolgen",
-        faqIntro:"Brauchen Sie Hilfe bei einer Bestellung, Zahlung, dem Lizenzversand oder der Aktivierung? Das Kretek FX Admin-Team hilft Ihnen gerne — wählen Sie die für Sie bequemste Art:",
-        faqT:"Hilfe & FAQ",
-        faqQ1:"Was ist Kretek FX?",
-        faqQ2:"Was ist PhantomTrading?",
-        faqQ3:"Was ist Copy Trade?",
-        faqQ4:"Wie kaufe ich?",
-        faqQ5:"Wie wird die Lizenz gesendet?",
-        faqQ6:"Wie aktiviere ich das Produkt?",
-        faqQ7:"Wie verfolge ich meine Bestellung?",
-        faqQ8:"Was tun bei einem Problem oder wenn ich eine Rückerstattung möchte?",
-        faqQ9:"Wie kontaktiere ich den Admin?",
-        faqA1:"Kretek FX ist ein Shop, der EAs und Forex-Trading-Software sowie einen Forex-Copy-Trade-Service anbietet. Wir helfen Tradern — vom Anfänger bis zum erfahrenen Trader — intelligenter, schneller und automatisch zu handeln, ohne den ganzen Tag Charts beobachten zu müssen.",
-        faqA2:"PhantomTrading ist eine Arbitrage-Trading-Terminal-Software für Forex & Krypto. Einmal zahlen, lebenslange Lizenz — die Software überwacht Preisunterschiede zwischen Märkten und führt Arbitrage-Chancen automatisch nach den Regeln aus, die Sie selbst festlegen. Inklusive Installationsanleitung und Updates. Sie benötigen eigenes Trading-Kapital, ein Broker-Konto und einen VPS/Server, damit die Software stabil läuft. PhantomTrading ist ein Trading-Hilfsmittel — kein Gewinnversprechen, und die Trading-Ergebnisse hängen vom Markt und Ihren eigenen Entscheidungen ab. Preis 3.000 $ (lebenslang), mit Paketen für 1, 3 oder 5 Konten.",
-        faqA3:"Copy Trade ist ein KOSTENLOSER Forex-Copy-Trade-Service über unsere Telegram-Community unter <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Wählen Sie das gewünschte Produkt und gehen Sie mit Name, E-Mail und WhatsApp-Nummer zur Kasse. Zahlen Sie per Banküberweisung — Mandiri, BNI oder BCA, wie an der Kasse angezeigt — und laden Sie dann Ihren Zahlungsnachweis auf der Erfolgsseite oder im Menü „Meine Bestellungen“ hoch.",
-        faqA5:"Sobald der Admin Ihre Zahlung bestätigt hat, wird die Lizenz an Ihre E-Mail und WhatsApp gesendet — in der Regel 1–5 Minuten nach Zahlungsbestätigung. Käufer von PhantomTrading werden außerdem für weitere Informationen an Admin 2 auf WhatsApp unter 0812-2063-0086 verwiesen.",
-        faqA6:"Folgen Sie der Installationsanleitung, die der Lizenz beiliegt, und geben Sie dann den erhaltenen Lizenzcode ein, um das Produkt zu aktivieren. Die vollständigen Schritte finden Sie im Menü „So aktiviert man“: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">So aktiviert man öffnen</button>",
-        faqA7:"Melden Sie sich über die Schaltfläche „Registrieren / Anmelden“ an und öffnen Sie dann das Menü „Meine Bestellungen“. Dort sehen Sie den Status Ihrer Bestellung: Ausstehende Zahlung oder Bezahlt.",
-        faqA8:"Alle Kretek FX Produkte sind zu 100 % digitale Produkte in Form von Lizenzen. Derzeit hat der Shop keine schriftliche Rückerstattungsrichtlinie veröffentlicht. Bei Problemen mit Ihrer Bestellung oder Lizenz wenden Sie sich bitte an den Admin über Chat Admin auf kretekfx.com oder WhatsApp Admin 1 unter 0838-1128-7467 / Admin 2 unter 0812-2063-0086 — der Admin hilft Ihnen, eine Lösung zu finden.",
-        faqA9:"Sie erreichen uns über Chat Admin auf dieser Website, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> oder Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, E-Mail <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> oder die Telegram-Community unter <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Shop-E-Mail:",
         footWaLbl:"Admin-WhatsApp:",
@@ -3997,26 +3783,6 @@
         fReturnPolicy:"Política de devolução",
         fShipPolicy:"Política de entrega",
         fTrack:"Rastrear pedido",
-        faqIntro:"Precisa de ajuda com um pedido, pagamento, envio de licença ou ativação? A equipe de administração da Kretek FX está pronta para ajudar — escolha a forma mais conveniente para você:",
-        faqT:"Ajuda e Perguntas Frequentes",
-        faqQ1:"O que é a Kretek FX?",
-        faqQ2:"O que é o PhantomTrading?",
-        faqQ3:"O que é o Copy Trade?",
-        faqQ4:"Como comprar?",
-        faqQ5:"Como a licença é enviada?",
-        faqQ6:"Como ativo o produto?",
-        faqQ7:"Como acompanho meu pedido?",
-        faqQ8:"E se houver um problema ou eu quiser um reembolso?",
-        faqQ9:"Como falo com o admin?",
-        faqA1:"A Kretek FX é uma loja que oferece EAs e software de trading forex, além de um serviço de copy trade forex. Ajudamos traders — de iniciantes a experientes — a operar de forma mais inteligente, rápida e automática, sem precisar monitorar gráficos o dia todo.",
-        faqA2:"O PhantomTrading é um software terminal de arbitragem para trading de Forex e Cripto. Pagamento único, licença vitalícia — o software monitora diferenças de preço entre mercados e executa oportunidades de arbitragem automaticamente, seguindo as regras que você mesmo define. Inclui guia de instalação e atualizações. Você precisa do seu próprio capital de trading, de uma conta de corretora e de um VPS/servidor para o software rodar com estabilidade. O PhantomTrading é uma ferramenta de apoio ao trading — não uma promessa de lucro, e os resultados dependem do mercado e das suas próprias decisões. Preço US$ 3.000 (vitalício), com pacotes de 1, 3 ou 5 contas.",
-        faqA3:"O Copy Trade é um serviço GRATUITO de copy trade forex através da nossa comunidade no Telegram em <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Escolha o produto que você quer e finalize a compra com Nome, E-mail e número de WhatsApp. Pague por transferência bancária — Mandiri, BNI ou BCA, conforme exibido no checkout — e depois envie o comprovante de pagamento na página de sucesso ou no menu Meus Pedidos.",
-        faqA5:"Depois que o admin confirma seu pagamento, a licença é enviada para seu e-mail e WhatsApp — geralmente de 1 a 5 minutos após a confirmação do pagamento. Os compradores do PhantomTrading também são direcionados ao WhatsApp do Admin 2, 0812-2063-0086, para mais informações.",
-        faqA6:"Siga o guia de instalação incluído com a licença e depois insira o código de licença que você recebeu para ativar o produto. Os passos completos estão no menu Como ativar: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Abrir Como ativar</button>",
-        faqA7:"Faça login com o botão Cadastrar / Entrar e abra o menu Meus Pedidos. Lá você vê o status do seu pedido: Aguardando Pagamento ou Pago.",
-        faqA8:"Todos os produtos da Kretek FX são produtos 100% digitais em forma de licença. Por enquanto, a loja não publicou uma política de reembolso por escrito. Se houver um problema com seu pedido ou sua licença, fale com o admin pelo Chat Admin em kretekfx.com ou pelo WhatsApp Admin 1, 0838-1128-7467 / Admin 2, 0812-2063-0086 — o admin ajudará a encontrar uma solução.",
-        faqA9:"Você pode falar conosco pelo Chat Admin neste site, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> ou Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-mail <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> ou a comunidade do Telegram em <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"E-mail da loja:",
         footWaLbl:"WhatsApp do admin:",
@@ -4250,26 +4016,6 @@
         fReturnPolicy:"سياسة الإرجاع",
         fShipPolicy:"سياسة التوصيل",
         fTrack:"تتبع الطلب",
-        faqIntro:"هل تحتاج مساعدة بشأن طلب أو دفعة أو إرسال ترخيص أو تفعيل؟ فريق إدارة Kretek FX جاهز لمساعدتك — اختر الطريقة الأنسب لك:",
-        faqT:"المساعدة والأسئلة الشائعة",
-        faqQ1:"ما هي Kretek FX؟",
-        faqQ2:"ما هو PhantomTrading؟",
-        faqQ3:"ما هو Copy Trade؟",
-        faqQ4:"كيف أشتري؟",
-        faqQ5:"كيف يتم إرسال الترخيص؟",
-        faqQ6:"كيف أفعّل المنتج؟",
-        faqQ7:"كيف أتتبع طلبي؟",
-        faqQ8:"ماذا أفعل إذا حدثت مشكلة أو أردت استرداد المبلغ؟",
-        faqQ9:"كيف أتواصل مع المشرف؟",
-        faqA1:"Kretek FX متجر يوفّر مستشارين خبراء (EA) وبرامج تداول فوركس، بالإضافة إلى خدمة نسخ تداول الفوركس. نساعد المتداولين — من المبتدئين إلى أصحاب الخبرة — على التداول بذكاء وسرعة وبشكل تلقائي، دون الحاجة إلى مراقبة الرسوم البيانية طوال اليوم.",
-        faqA2:"PhantomTrading برنامج طرفية لتداول المراجحة في الفوركس والعملات الرقمية. ادفع مرة واحدة واحصل على ترخيص مدى الحياة — يراقب البرنامج فروق الأسعار بين الأسواق وينفّذ فرص المراجحة تلقائيًا وفق القواعد التي تحددها بنفسك. يشمل دليل التثبيت والتحديثات. تحتاج إلى رأس مال تداول خاص بك، وحساب وسيط، وخادم VPS/خادم حتى يعمل البرنامج بثبات. PhantomTrading أداة مساعدة للتداول — وليس وعدًا بالربح، ونتائج التداول تعتمد على السوق وقراراتك أنت. السعر 3,000 دولار (مدى الحياة)، مع باقات حساب واحد أو 3 أو 5 حسابات.",
-        faqA3:"Copy Trade خدمة مجانية لنسخ تداول الفوركس عبر مجتمعنا على تيليجرام في <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"اختر المنتج الذي تريده، ثم أكمل الشراء بإدخال الاسم والبريد الإلكتروني ورقم واتساب. ادفع عن طريق التحويل البنكي — Mandiri أو BNI أو BCA كما يظهر عند الدفع — ثم ارفع إثبات الدفع في صفحة النجاح أو في قائمة طلباتي.",
-        faqA5:"بعد أن يؤكد المشرف دفعتك، يُرسل الترخيص إلى بريدك الإلكتروني وواتساب — عادةً خلال 1–5 دقائق بعد تأكيد الدفع. كما يتم توجيه مشتري PhantomTrading إلى واتساب المشرف 2 على الرقم 0812-2063-0086 لمزيد من المعلومات.",
-        faqA6:"اتبع دليل التثبيت المرفق مع الترخيص، ثم أدخل رمز الترخيص الذي تلقيته لتفعيل المنتج. الخطوات الكاملة موجودة في قائمة كيفية التفعيل: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">فتح كيفية التفعيل</button>",
-        faqA7:"سجّل الدخول عبر زر التسجيل / تسجيل الدخول، ثم افتح قائمة طلباتي. هناك يمكنك رؤية حالة طلبك: بانتظار الدفع أو مدفوع.",
-        faqA8:"جميع منتجات Kretek FX منتجات رقمية 100% على شكل تراخيص. حتى الآن، لم ينشر المتجر سياسة استرداد مكتوبة. إذا حدثت مشكلة في طلبك أو ترخيصك، تواصل مع المشرف عبر Chat Admin في kretekfx.com أو واتساب المشرف 1 على 0838-1128-7467 / المشرف 2 على 0812-2063-0086 — وسيساعدك المشرف في إيجاد حل.",
-        faqA9:"يمكنك التواصل معنا عبر Chat Admin في هذا الموقع، أو واتساب المشرف 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> أو المشرف 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>، أو البريد الإلكتروني <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>، أو مجتمع تيليجرام في <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"نسخ التداول:",
         footEmailLbl:"بريد المتجر:",
         footWaLbl:"واتساب المشرف:",
@@ -4503,26 +4249,6 @@
         fReturnPolicy:"वापसी नीति",
         fShipPolicy:"डिलीवरी नीति",
         fTrack:"ऑर्डर ट्रैक करें",
-        faqIntro:"क्या आपको ऑर्डर, भुगतान, लाइसेंस डिलीवरी या सक्रियण में मदद चाहिए? Kretek FX एडमिन टीम मदद के लिए तैयार है — अपने लिए सबसे सुविधाजनक तरीका चुनें:",
-        faqT:"सहायता और अक्सर पूछे जाने वाले प्रश्न",
-        faqQ1:"Kretek FX क्या है?",
-        faqQ2:"PhantomTrading क्या है?",
-        faqQ3:"Copy Trade क्या है?",
-        faqQ4:"मैं कैसे खरीदूँ?",
-        faqQ5:"लाइसेंस कैसे भेजा जाता है?",
-        faqQ6:"प्रोडक्ट को कैसे एक्टिवेट करूँ?",
-        faqQ7:"मैं अपना ऑर्डर कैसे ट्रैक करूँ?",
-        faqQ8:"अगर कोई समस्या हो या मुझे रिफ़ंड चाहिए तो क्या करूँ?",
-        faqQ9:"मैं एडमिन से कैसे संपर्क करूँ?",
-        faqA1:"Kretek FX एक स्टोर है जो EA और फ़ॉरेक्स ट्रेडिंग सॉफ़्टवेयर प्रदान करता है, साथ ही फ़ॉरेक्स कॉपी ट्रेड सेवा भी देता है। हम ट्रेडरों की — शुरुआती से लेकर अनुभवी तक — मदद करते हैं ताकि वे चार्ट पर पूरा दिन नज़र रखे बिना ज़्यादा स्मार्ट, तेज़ और अपने आप ट्रेड कर सकें।",
-        faqA2:"PhantomTrading फ़ॉरेक्स और क्रिप्टो के लिए आर्बिट्राज ट्रेडिंग टर्मिनल सॉफ़्टवेयर है। एक बार भुगतान करें, लाइफ़टाइम लाइसेंस — सॉफ़्टवेयर बाज़ारों के बीच कीमत के अंतर पर नज़र रखता है और आपके खुद तय किए गए नियमों के अनुसार आर्बिट्राज के मौके अपने आप पूरे करता है। इसमें इंस्टॉलेशन गाइड और अपडेट शामिल हैं। सॉफ़्टवेयर के स्थिर चलने के लिए आपको अपनी ट्रेडिंग पूंजी, ब्रोकर खाता और VPS/सर्वर चाहिए। PhantomTrading एक ट्रेडिंग सहायक टूल है — मुनाफ़े का वादा नहीं, और ट्रेडिंग के नतीजे बाज़ार और आपके अपने फ़ैसलों पर निर्भर करते हैं। कीमत $3,000 (लाइफ़टाइम), 1, 3 या 5 खातों के पैकेज उपलब्ध हैं।",
-        faqA3:"Copy Trade हमारे Telegram समुदाय <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> के ज़रिए दी जाने वाली मुफ़्त फ़ॉरेक्स कॉपी ट्रेड सेवा है।",
-        faqA4:"अपना मनपसंद प्रोडक्ट चुनें, फिर नाम, ईमेल और WhatsApp नंबर भरकर चेकआउट करें। बैंक ट्रांसफ़र से भुगतान करें — चेकआउट में दिखाए अनुसार Mandiri, BNI या BCA — फिर सफलता वाले पेज या 'मेरे ऑर्डर' मेनू में भुगतान का सबूत अपलोड करें।",
-        faqA5:"एडमिन द्वारा आपका भुगतान कन्फ़र्म होने के बाद, लाइसेंस आपके ईमेल और WhatsApp पर भेजा जाता है — आमतौर पर भुगतान कन्फ़र्म होने के 1–5 मिनट के भीतर। PhantomTrading के खरीदारों को ज़्यादा जानकारी के लिए WhatsApp एडमिन 2 (0812-2063-0086) पर भी भेजा जाता है।",
-        faqA6:"लाइसेंस के साथ दिए गए इंस्टॉलेशन गाइड का पालन करें, फिर प्रोडक्ट एक्टिवेट करने के लिए मिला हुआ लाइसेंस कोड डालें। पूरे चरण 'कैसे एक्टिवेट करें' मेनू में हैं: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">सक्रिय कैसे करें खोलें</button>",
-        faqA7:"साइन अप / लॉग इन बटन से लॉग इन करें, फिर 'मेरे ऑर्डर' मेनू खोलें। वहाँ आप अपने ऑर्डर का स्टेटस देख सकते हैं: भुगतान प्रतीक्षित या भुगतान हो गया।",
-        faqA8:"Kretek FX के सभी प्रोडक्ट लाइसेंस के रूप में 100% डिजिटल प्रोडक्ट हैं। फ़िलहाल स्टोर ने कोई लिखित रिफ़ंड नीति प्रकाशित नहीं की है। अगर आपके ऑर्डर या लाइसेंस में कोई समस्या है, तो kretekfx.com पर Chat Admin के ज़रिए या WhatsApp एडमिन 1 (0838-1128-7467) / एडमिन 2 (0812-2063-0086) से संपर्क करें — एडमिन समाधान खोजने में मदद करेगा।",
-        faqA9:"आप इस वेबसाइट पर Chat Admin, WhatsApp एडमिन 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> या एडमिन 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, ईमेल <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, या Telegram समुदाय <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> के ज़रिए हमसे संपर्क कर सकते हैं।",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"स्टोर ईमेल:",
         footWaLbl:"एडमिन WhatsApp:",
@@ -4756,26 +4482,6 @@
         fReturnPolicy:"Политика возврата",
         fShipPolicy:"Политика доставки",
         fTrack:"Отследить заказ",
-        faqIntro:"Нужна помощь с заказом, оплатой, отправкой лицензии или активацией? Команда админов Kretek FX готова помочь — выберите удобный для вас способ:",
-        faqT:"Помощь и FAQ",
-        faqQ1:"Что такое Kretek FX?",
-        faqQ2:"Что такое PhantomTrading?",
-        faqQ3:"Что такое Copy Trade?",
-        faqQ4:"Как купить?",
-        faqQ5:"Как отправляется лицензия?",
-        faqQ6:"Как активировать продукт?",
-        faqQ7:"Как отследить заказ?",
-        faqQ8:"Что делать при проблеме или если я хочу возврат?",
-        faqQ9:"Как связаться с администратором?",
-        faqA1:"Kretek FX — это магазин, который предлагает советников (EA) и программное обеспечение для торговли на форекс, а также услугу копирования сделок (copy trade). Мы помогаем трейдерам — от новичков до опытных — торговать умнее, быстрее и автоматически, не следя за графиками весь день.",
-        faqA2:"PhantomTrading — это терминальное программное обеспечение для арбитражной торговли на Форекс и криптовалютах. Один платёж — лицензия навсегда: программа следит за разницей цен между рынками и автоматически исполняет арбитражные возможности по правилам, которые вы задаёте сами. Включены руководство по установке и обновления. Нужны собственный торговый капитал, счёт у брокера и VPS/сервер, чтобы программа работала стабильно. PhantomTrading — это инструмент для торговли, а не обещание прибыли, а результаты торговли зависят от рынка и ваших собственных решений. Цена — 3 000 $ (навсегда), пакеты на 1, 3 или 5 счетов.",
-        faqA3:"Copy Trade — это БЕСПЛАТНАЯ услуга копирования сделок на форекс через наше сообщество в Telegram: <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Выберите нужный товар и оформите заказ, указав имя, e-mail и номер WhatsApp. Оплатите банковским переводом — Mandiri, BNI или BCA, как показано при оформлении, — а затем загрузите подтверждение оплаты на странице успеха или в меню «Мои заказы».",
-        faqA5:"После того как администратор подтвердит вашу оплату, лицензия отправляется на ваш e-mail и в WhatsApp — обычно в течение 1–5 минут после подтверждения оплаты. Покупателей PhantomTrading также направляют в WhatsApp к администратору 2 по номеру 0812-2063-0086 для получения дополнительной информации.",
-        faqA6:"Следуйте руководству по установке, прилагаемому к лицензии, затем введите полученный код лицензии, чтобы активировать продукт. Полные шаги — в меню «Как активировать»: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Открыть «Как активировать»</button>",
-        faqA7:"Войдите через кнопку «Регистрация / Вход», затем откройте меню «Мои заказы». Там вы увидите статус заказа: «Ожидает оплаты» или «Оплачен».",
-        faqA8:"Все продукты Kretek FX — это на 100 % цифровые продукты в виде лицензий. На данный момент магазин не опубликовал письменную политику возврата. Если возникла проблема с заказом или лицензией, свяжитесь с администратором через Chat Admin на kretekfx.com или WhatsApp: администратор 1 — 0838-1128-7467 / администратор 2 — 0812-2063-0086 — администратор поможет найти решение.",
-        faqA9:"Вы можете связаться с нами через Chat Admin на этом сайте, WhatsApp: администратор 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> или администратор 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-mail <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> или сообщество в Telegram: <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Почта магазина:",
         footWaLbl:"WhatsApp админа:",
@@ -5009,26 +4715,6 @@
         fReturnPolicy:"นโยบายการคืนสินค้า",
         fShipPolicy:"นโยบายการจัดส่ง",
         fTrack:"ติดตามคำสั่งซื้อ",
-        faqIntro:"ต้องการความช่วยเหลือเรื่องคำสั่งซื้อ การชำระเงิน การส่งใบอนุญาต หรือการเปิดใช้งานไหม? ทีมแอดมิน Kretek FX พร้อมช่วยเหลือ — เลือกวิธีที่สะดวกที่สุดสำหรับคุณ:",
-        faqT:"ช่วยเหลือและคำถามที่พบบ่อย",
-        faqQ1:"Kretek FX คืออะไร?",
-        faqQ2:"PhantomTrading คืออะไร?",
-        faqQ3:"Copy Trade คืออะไร?",
-        faqQ4:"ซื้ออย่างไร?",
-        faqQ5:"ไลเซนส์ส่งอย่างไร?",
-        faqQ6:"เปิดใช้งานสินค้าอย่างไร?",
-        faqQ7:"ติดตามคำสั่งซื้ออย่างไร?",
-        faqQ8:"ถ้ามีปัญหาหรือต้องการคืนเงินต้องทำอย่างไร?",
-        faqQ9:"ติดต่อแอดมินอย่างไร?",
-        faqA1:"Kretek FX คือร้านที่ให้บริการ EA และซอฟต์แวร์เทรดฟอเร็กซ์ พร้อมบริการคัดลอกการเทรดฟอเร็กซ์ เราช่วยเทรดเดอร์ — ตั้งแต่มือใหม่จนถึงผู้มีประสบการณ์ — ให้เทรดได้ฉลาดขึ้น เร็วขึ้น และอัตโนมัติ โดยไม่ต้องเฝ้ากราฟทั้งวัน",
-        faqA2:"PhantomTrading คือซอฟต์แวร์เทอร์มินัลเทรดแบบอาร์บิทราจสำหรับฟอเร็กซ์และคริปโต จ่ายครั้งเดียว ใช้งานไลเซนส์ตลอดชีพ — ซอฟต์แวร์จะคอยดูส่วนต่างราคาตามตลาดต่าง ๆ และทำรายการอาร์บิทราจโดยอัตโนมัติตามกฎที่คุณตั้งไว้เอง มีคู่มือการติดตั้งและการอัปเดตให้ด้วย คุณต้องมีเงินทุนเทรดของตัวเอง บัญชีโบรกเกอร์ และ VPS/เซิร์ฟเวอร์เพื่อให้ซอฟต์แวร์ทำงานได้อย่างเสถียร PhantomTrading คือเครื่องมือช่วยเทรด — ไม่ใช่การรับประกันกำไร และผลการเทรดขึ้นอยู่กับตลาดและการตัดสินใจของคุณเอง ราคา $3,000 (ตลอดชีพ) มีแพ็กเกจ 1, 3 หรือ 5 บัญชี",
-        faqA3:"Copy Trade คือบริการคัดลอกการเทรดฟอเร็กซ์ฟรี ผ่านชุมชน Telegram ของเราที่ <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>",
-        faqA4:"เลือกสินค้าที่ต้องการ จากนั้นชำระเงินโดยกรอกชื่อ อีเมล และหมายเลข WhatsApp ชำระเงินด้วยการโอนผ่านธนาคาร — Mandiri, BNI หรือ BCA ตามที่แสดงตอนชำระเงิน — แล้วอัปโหลดหลักฐานการชำระเงินที่หน้าสำเร็จหรือในเมนูคำสั่งซื้อของฉัน",
-        faqA5:"หลังจากแอดมินยืนยันการชำระเงินของคุณแล้ว ไลเซนส์จะถูกส่งไปยังอีเมลและ WhatsApp ของคุณ — โดยปกติภายใน 1–5 นาทีหลังยืนยันการชำระเงิน ผู้ซื้อ PhantomTrading จะได้รับคำแนะนำให้ติดต่อแอดมิน 2 ทาง WhatsApp ที่ 0812-2063-0086 เพื่อข้อมูลเพิ่มเติมด้วย",
-        faqA6:"ทำตามคู่มือการติดตั้งที่มาพร้อมกับไลเซนส์ แล้วกรอกรหัสไลเซนส์ที่ได้รับเพื่อเปิดใช้งานสินค้า ขั้นตอนทั้งหมดอยู่ในเมนูวิธีเปิดใช้งาน: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">เปิดวิธีเปิดใช้งาน</button>",
-        faqA7:"เข้าสู่ระบบด้วยปุ่มสมัครสมาชิก / เข้าสู่ระบบ แล้วเปิดเมนูคำสั่งซื้อของฉัน ที่นั่นคุณจะเห็นสถานะคำสั่งซื้อของคุณ: รอการชำระเงิน หรือชำระเงินแล้ว",
-        faqA8:"สินค้าทุกชิ้นของ Kretek FX เป็นสินค้าดิจิทัล 100% ในรูปแบบไลเซนส์ ขณะนี้ร้านยังไม่ได้ประกาศนโยบายการคืนเงินเป็นลายลักษณ์อักษร หากมีปัญหากับคำสั่งซื้อหรือไลเซนส์ของคุณ โปรดติดต่อแอดมินผ่าน Chat Admin ที่ kretekfx.com หรือ WhatsApp แอดมิน 1 ที่ 0838-1128-7467 / แอดมิน 2 ที่ 0812-2063-0086 — แอดมินจะช่วยหาทางแก้ไขให้",
-        faqA9:"คุณสามารถติดต่อเราได้ทาง Chat Admin บนเว็บไซต์นี้, WhatsApp แอดมิน 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> หรือแอดมิน 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, อีเมล <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> หรือชุมชน Telegram ที่ <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"อีเมลร้าน:",
         footWaLbl:"WhatsApp แอดมิน:",
@@ -5274,26 +4960,6 @@
         fReturnPolicy:"Chính sách trả hàng",
         fShipPolicy:"Chính sách giao hàng",
         fTrack:"Theo dõi đơn hàng",
-        faqIntro:"Cần trợ giúp về đơn hàng, thanh toán, giao giấy phép hoặc kích hoạt? Đội ngũ quản trị viên Kretek FX sẵn sàng giúp đỡ — hãy chọn cách thuận tiện nhất cho bạn:",
-        faqT:"Trợ giúp & Câu hỏi thường gặp",
-        faqQ1:"Kretek FX là gì?",
-        faqQ2:"PhantomTrading là gì?",
-        faqQ3:"Copy Trade là gì?",
-        faqQ4:"Mua hàng như thế nào?",
-        faqQ5:"Giấy phép được gửi như thế nào?",
-        faqQ6:"Làm thế nào để kích hoạt sản phẩm?",
-        faqQ7:"Làm thế nào để theo dõi đơn hàng?",
-        faqQ8:"Nếu có vấn đề hoặc tôi muốn hoàn tiền thì sao?",
-        faqQ9:"Làm thế nào để liên hệ quản trị viên?",
-        faqA1:"Kretek FX là cửa hàng cung cấp EA và phần mềm giao dịch forex, cùng với dịch vụ copy trade forex. Chúng tôi giúp các trader — từ người mới đến người có kinh nghiệm — giao dịch thông minh hơn, nhanh hơn và tự động, mà không cần theo dõi biểu đồ cả ngày.",
-        faqA2:"PhantomTrading là phần mềm terminal giao dịch chênh lệch giá (arbitrage) cho Forex & Crypto. Thanh toán một lần, giấy phép trọn đời — phần mềm theo dõi chênh lệch giá giữa các thị trường và tự động thực hiện các cơ hội chênh lệch giá theo quy tắc do chính bạn đặt ra. Bao gồm hướng dẫn cài đặt và cập nhật. Bạn cần vốn giao dịch của riêng mình, tài khoản sàn môi giới và VPS/máy chủ để phần mềm chạy ổn định. PhantomTrading là công cụ hỗ trợ giao dịch — không phải cam kết lợi nhuận, và kết quả giao dịch phụ thuộc vào thị trường và quyết định của chính bạn. Giá $3.000 (trọn đời), có gói 1, 3 hoặc 5 tài khoản.",
-        faqA3:"Copy Trade là dịch vụ copy trade forex MIỄN PHÍ qua cộng đồng Telegram của chúng tôi tại <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Chọn sản phẩm bạn muốn, sau đó thanh toán bằng cách điền Tên, Email và Số WhatsApp. Thanh toán bằng chuyển khoản ngân hàng — Mandiri, BNI hoặc BCA như hiển thị khi thanh toán — rồi tải lên bằng chứng thanh toán ở trang thành công hoặc trong menu Đơn hàng của tôi.",
-        faqA5:"Sau khi quản trị viên xác nhận thanh toán của bạn, giấy phép sẽ được gửi đến email và WhatsApp của bạn — thường trong vòng 1–5 phút sau khi xác nhận thanh toán. Người mua PhantomTrading cũng được hướng dẫn đến WhatsApp Quản trị viên 2 theo số 0812-2063-0086 để biết thêm thông tin.",
-        faqA6:"Làm theo hướng dẫn cài đặt đi kèm với giấy phép, sau đó nhập mã giấy phép bạn nhận được để kích hoạt sản phẩm. Các bước đầy đủ có trong menu Cách kích hoạt: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Mở Cách kích hoạt</button>",
-        faqA7:"Đăng nhập bằng nút Đăng ký / Đăng nhập, sau đó mở menu Đơn hàng của tôi. Ở đó bạn có thể xem trạng thái đơn hàng: Đang chờ thanh toán hoặc Đã thanh toán.",
-        faqA8:"Tất cả sản phẩm của Kretek FX đều là sản phẩm 100% kỹ thuật số dưới dạng giấy phép. Hiện tại, cửa hàng chưa công bố chính sách hoàn tiền bằng văn bản. Nếu có vấn đề với đơn hàng hoặc giấy phép của bạn, hãy liên hệ quản trị viên qua Chat Admin tại kretekfx.com hoặc WhatsApp Quản trị viên 1 theo số 0838-1128-7467 / Quản trị viên 2 theo số 0812-2063-0086 — quản trị viên sẽ giúp tìm giải pháp.",
-        faqA9:"Bạn có thể liên hệ với chúng tôi qua Chat Admin trên trang web này, WhatsApp Quản trị viên 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> hoặc Quản trị viên 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, email <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> hoặc cộng đồng Telegram tại <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Email cửa hàng:",
         footWaLbl:"WhatsApp quản trị viên:",
@@ -5539,26 +5205,6 @@
         fReturnPolicy:"İade Politikası",
         fShipPolicy:"Teslimat Politikası",
         fTrack:"Siparişi Takip Et",
-        faqIntro:"Sipariş, ödeme, lisans gönderimi veya etkinleştirme konusunda yardıma mı ihtiyacınız var? Kretek FX yönetim ekibi yardıma hazırdır — size en uygun yolu seçin:",
-        faqT:"Yardım ve SSS",
-        faqQ1:"Kretek FX nedir?",
-        faqQ2:"PhantomTrading nedir?",
-        faqQ3:"Copy Trade nedir?",
-        faqQ4:"Nasıl satın alabilirim?",
-        faqQ5:"Lisans nasıl gönderilir?",
-        faqQ6:"Ürünü nasıl etkinleştiririm?",
-        faqQ7:"Siparişimi nasıl takip ederim?",
-        faqQ8:"Bir sorun olursa veya iade istersem ne yapmalıyım?",
-        faqQ9:"Yöneticiyle nasıl iletişime geçerim?",
-        faqA1:"Kretek FX, EA ve forex işlem yazılımı sunan, ayrıca forex copy trade hizmeti veren bir mağazadır. Yeni başlayanlardan deneyimli yatırımcılara kadar herkese, grafikleri bütün gün izlemeden daha akıllı, daha hızlı ve otomatik işlem yapmalarında yardımcı oluyoruz.",
-        faqA2:"PhantomTrading, Forex ve Kripto için arbitraj işlem terminali yazılımıdır. Tek seferlik ödeme, ömür boyu lisans — yazılım, piyasalar arasındaki fiyat farklarını izler ve kendi belirlediğiniz kurallara göre arbitraj fırsatlarını otomatik olarak gerçekleştirir. Kurulum kılavuzu ve güncellemeler dahildir. Yazılımın istikrarlı çalışması için kendi işlem sermayenize, bir aracı kurum hesabına ve VPS/sunucuya ihtiyacınız var. PhantomTrading bir işlem yardımcı aracıdır — kâr vaadi değildir ve işlem sonuçları piyasaya ve kendi kararlarınıza bağlıdır. Fiyat 3.000 $ (ömür boyu), 1, 3 veya 5 hesap paketleri mevcuttur.",
-        faqA3:"Copy Trade, Telegram topluluğumuz <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> üzerinden sunulan ÜCRETSİZ forex copy trade hizmetidir.",
-        faqA4:"İstediğiniz ürünü seçin, ardından Ad, E-posta ve WhatsApp numaranızı girerek ödeme adımına geçin. Ödeme sırasında gösterilen Mandiri, BNI veya BCA'ya banka havalesiyle ödeyin, ardından ödeme kanıtını başarı sayfasında veya Siparişlerim menüsünde yükleyin.",
-        faqA5:"Yönetici ödemenizi onayladıktan sonra lisans e-postanıza ve WhatsApp'ınıza gönderilir — genellikle ödeme onaylandıktan 1–5 dakika sonra. PhantomTrading alıcıları daha fazla bilgi için WhatsApp üzerinden Yönetici 2'ye (0812-2063-0086) de yönlendirilir.",
-        faqA6:"Lisansla birlikte verilen kurulum kılavuzunu izleyin, ardından ürünü etkinleştirmek için aldığınız lisans kodunu girin. Tüm adımlar Nasıl Etkinleştirilir menüsündedir: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Nasıl Etkinleştirilir'i aç</button>",
-        faqA7:"Kayıt Ol / Giriş Yap düğmesiyle giriş yapın, ardından Siparişlerim menüsünü açın. Orada sipariş durumunuzu görebilirsiniz: Ödeme Bekleniyor veya Ödendi.",
-        faqA8:"Kretek FX ürünlerinin tamamı lisans biçiminde %100 dijital ürünlerdir. Şu an için mağaza yazılı bir iade politikası yayınlamamıştır. Siparişiniz veya lisansınızla ilgili bir sorun olursa kretekfx.com üzerindeki Chat Admin aracılığıyla ya da WhatsApp Yönetici 1 (0838-1128-7467) / Yönetici 2 (0812-2063-0086) ile iletişime geçin — yönetici çözüm bulmanıza yardımcı olur.",
-        faqA9:"Bize bu sitedeki Chat Admin, WhatsApp Yönetici 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> veya Yönetici 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-posta <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> ya da Telegram topluluğu <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a> üzerinden ulaşabilirsiniz.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Mağaza e-postası:",
         footWaLbl:"Yönetici WhatsApp:",
@@ -5804,26 +5450,6 @@
         fReturnPolicy:"Retourbeleid",
         fShipPolicy:"Verzendbeleid",
         fTrack:"Bestelling volgen",
-        faqIntro:"Hulp nodig bij een bestelling, betaling, licentieverzending of activering? Het Kretek FX-adminteam staat klaar om te helpen — kies de manier die jou het beste uitkomt:",
-        faqT:"Hulp & FAQ",
-        faqQ1:"Wat is Kretek FX?",
-        faqQ2:"Wat is PhantomTrading?",
-        faqQ3:"Wat is Copy Trade?",
-        faqQ4:"Hoe koop ik?",
-        faqQ5:"Hoe wordt de licentie verzonden?",
-        faqQ6:"Hoe activeer ik het product?",
-        faqQ7:"Hoe volg ik mijn bestelling?",
-        faqQ8:"Wat als er een probleem is of als ik een terugbetaling wil?",
-        faqQ9:"Hoe neem ik contact op met de admin?",
-        faqA1:"Kretek FX is een winkel die EA's en forexhandelssoftware aanbiedt, plus een forex copy trade-service. We helpen traders — van beginners tot ervaren traders — slimmer, sneller en automatisch te handelen, zonder de hele dag grafieken in de gaten te houden.",
-        faqA2:"PhantomTrading is een arbitrage-handelsterminal voor Forex & Crypto. Eén betaling, levenslange licentie — de software houdt prijsverschillen tussen markten in de gaten en voert arbitragekansen automatisch uit volgens regels die u zelf instelt. Inclusief installatiehandleiding en updates. U heeft uw eigen handelskapitaal, een brokeraccount en een VPS/server nodig zodat de software stabiel kan draaien. PhantomTrading is een hulpmiddel voor trading — geen belofte van winst, en handelsresultaten hangen af van de markt en uw eigen beslissingen. Prijs $3.000 (levenslang), met pakketten van 1, 3 of 5 accounts.",
-        faqA3:"Copy Trade is een GRATIS forex copy trade-service via onze Telegram-community op <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Kies het product dat u wilt en ga naar de kassa met uw Naam, E-mail en WhatsApp-nummer. Betaal per bankoverschrijving — Mandiri, BNI of BCA, zoals getoond bij de kassa — en upload daarna uw betalingsbewijs op de succespagina of in het menu Mijn Bestellingen.",
-        faqA5:"Zodra de admin uw betaling heeft bevestigd, wordt de licentie naar uw e-mail en WhatsApp gestuurd — meestal binnen 1–5 minuten na bevestiging van de betaling. Kopers van PhantomTrading worden voor meer informatie ook doorverwezen naar Admin 2 op WhatsApp via 0812-2063-0086.",
-        faqA6:"Volg de installatiehandleiding die bij de licentie zit en voer daarna de licentiecode in die u heeft ontvangen om het product te activeren. Alle stappen staan in het menu Hoe te activeren: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Open Hoe te activeren</button>",
-        faqA7:"Log in via de knop Registreren / Inloggen en open daarna het menu Mijn Bestellingen. Daar ziet u de status van uw bestelling: In afwachting van betaling of Betaald.",
-        faqA8:"Alle producten van Kretek FX zijn 100% digitale producten in de vorm van een licentie. Op dit moment heeft de winkel geen schriftelijk terugbetalingsbeleid gepubliceerd. Heeft u een probleem met uw bestelling of licentie, neem dan contact op met de admin via Chat Admin op kretekfx.com of WhatsApp Admin 1 via 0838-1128-7467 / Admin 2 via 0812-2063-0086 — de admin helpt u een oplossing te vinden.",
-        faqA9:"U kunt ons bereiken via Chat Admin op deze website, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> of Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, e-mail <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> of de Telegram-community op <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Winkel-e-mail:",
         footWaLbl:"Admin-WhatsApp:",
@@ -6069,26 +5695,6 @@
         fReturnPolicy:"Politica di reso",
         fShipPolicy:"Politica di consegna",
         fTrack:"Traccia ordine",
-        faqIntro:"Hai bisogno di aiuto con un ordine, un pagamento, l'invio di una licenza o l'attivazione? Il team admin di Kretek FX è pronto ad aiutarti — scegli il modo più comodo per te:",
-        faqT:"Aiuto e FAQ",
-        faqQ1:"Che cos'è Kretek FX?",
-        faqQ2:"Che cos'è PhantomTrading?",
-        faqQ3:"Che cos'è il Copy Trade?",
-        faqQ4:"Come si acquista?",
-        faqQ5:"Come viene inviata la licenza?",
-        faqQ6:"Come si attiva il prodotto?",
-        faqQ7:"Come seguo il mio ordine?",
-        faqQ8:"Cosa faccio se c'è un problema o voglio un rimborso?",
-        faqQ9:"Come contatto l'admin?",
-        faqA1:"Kretek FX è un negozio che offre EA e software di trading forex, oltre a un servizio di copy trade forex. Aiutiamo i trader — dai principianti agli esperti — a fare trading in modo più intelligente, rapido e automatico, senza dover guardare i grafici tutto il giorno.",
-        faqA2:"PhantomTrading è un software terminale di arbitraggio per il trading Forex e Cripto. Un solo pagamento, licenza a vita — il software monitora le differenze di prezzo tra i mercati ed esegue automaticamente le opportunità di arbitraggio secondo le regole impostate da te. Include guida di installazione e aggiornamenti. Servono un proprio capitale di trading, un conto broker e un VPS/server affinché il software funzioni in modo stabile. PhantomTrading è uno strumento di supporto al trading — non una promessa di profitto, e i risultati del trading dipendono dal mercato e dalle tue decisioni. Prezzo $3.000 (a vita), con pacchetti da 1, 3 o 5 account.",
-        faqA3:"Il Copy Trade è un servizio GRATUITO di copy trade forex tramite la nostra community Telegram su <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Scegli il prodotto che vuoi, poi vai alla cassa inserendo Nome, Email e numero WhatsApp. Paga tramite bonifico bancario — Mandiri, BNI o BCA come mostrato alla cassa — poi carica la prova di pagamento nella pagina di successo o nel menu I Miei Ordini.",
-        faqA5:"Una volta che l'admin conferma il pagamento, la licenza viene inviata alla tua email e su WhatsApp — di solito entro 1–5 minuti dalla conferma del pagamento. Gli acquirenti di PhantomTrading vengono indirizzati anche all'Admin 2 su WhatsApp al numero 0812-2063-0086 per ulteriori informazioni.",
-        faqA6:"Segui la guida di installazione inclusa con la licenza, poi inserisci il codice di licenza ricevuto per attivare il prodotto. I passaggi completi sono nel menu Come attivare: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Apri Come attivare</button>",
-        faqA7:"Accedi con il pulsante Registrati / Accedi, poi apri il menu I Miei Ordini. Lì puoi vedere lo stato del tuo ordine: In attesa di pagamento o Pagato.",
-        faqA8:"Tutti i prodotti Kretek FX sono prodotti 100% digitali sotto forma di licenza. Al momento il negozio non ha pubblicato una politica di rimborso scritta. Se hai un problema con il tuo ordine o la tua licenza, contatta l'admin tramite Chat Admin su kretekfx.com o WhatsApp Admin 1 al numero 0838-1128-7467 / Admin 2 al numero 0812-2063-0086 — l'admin ti aiuterà a trovare una soluzione.",
-        faqA9:"Puoi contattarci tramite Chat Admin su questo sito, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> o Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, email <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a> o la community Telegram su <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Email del negozio:",
         footWaLbl:"WhatsApp dell'admin:",
@@ -6334,26 +5940,6 @@
         fReturnPolicy:"Patakaran sa Pagbabalik",
         fShipPolicy:"Patakaran sa Pagpapadala",
         fTrack:"Subaybayan ang Order",
-        faqIntro:"Kailangan mo ba ng tulong sa order, bayad, pagpapadala ng lisensya, o pag-activate? Handang tumulong ang admin team ng Kretek FX — piliin ang paraang pinaka-kombenyente para sa iyo:",
-        faqT:"Tulong at FAQ",
-        faqQ1:"Ano ang Kretek FX?",
-        faqQ2:"Ano ang PhantomTrading?",
-        faqQ3:"Ano ang Copy Trade?",
-        faqQ4:"Paano bumili?",
-        faqQ5:"Paano ipinapadala ang lisensya?",
-        faqQ6:"Paano i-activate ang produkto?",
-        faqQ7:"Paano ko masusubaybayan ang aking order?",
-        faqQ8:"Paano kung may problema o gusto kong magpa-refund?",
-        faqQ9:"Paano ako makikipag-ugnayan sa admin?",
-        faqA1:"Ang Kretek FX ay isang tindahan na nagbibigay ng EA at software sa forex trading, pati na rin ng serbisyo sa forex copy trade. Tinutulungan namin ang mga trader — mula baguhan hanggang sa may karanasan — na mag-trade nang mas matalino, mas mabilis, at awtomatiko, nang hindi kailangang bantayan ang chart buong araw.",
-        faqA2:"Ang PhantomTrading ay software terminal para sa arbitrage trading ng Forex at Crypto. Isang beses magbayad, lisensya habang-buhay — sinusubaybayan ng software ang pagkakaiba ng presyo sa iba't ibang market at awtomatikong isinasagawa ang mga pagkakataon sa arbitrage ayon sa mga patakarang ikaw mismo ang nagtakda. Kasama ang gabay sa pag-install at mga update. Kailangan mo ng sarili mong trading capital, broker account, at VPS/server para tumakbo nang maayos ang software. Ang PhantomTrading ay isang trading tool — hindi pangako ng kita, at ang resulta ng trading ay nakadepende sa market at sa sarili mong mga desisyon. Presyo $3,000 (habang-buhay), may package na 1, 3, o 5 account.",
-        faqA3:"Ang Copy Trade ay LIBRENG serbisyo sa forex copy trade sa pamamagitan ng aming Telegram community sa <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
-        faqA4:"Piliin ang produktong gusto mo, pagkatapos ay mag-checkout gamit ang iyong Pangalan, Email, at numero ng WhatsApp. Magbayad sa pamamagitan ng bank transfer — Mandiri, BNI, o BCA ayon sa ipinapakita sa checkout — pagkatapos ay i-upload ang patunay ng pagbabayad sa success page o sa menu na Aking Mga Order.",
-        faqA5:"Kapag nakumpirma na ng admin ang iyong pagbabayad, ipinapadala ang lisensya sa iyong email at WhatsApp — karaniwang sa loob ng 1–5 minuto matapos makumpirma ang pagbabayad. Ang mga bumili ng PhantomTrading ay pinapunta rin sa WhatsApp Admin 2 sa 0812-2063-0086 para sa karagdagang impormasyon.",
-        faqA6:"Sundin ang gabay sa pag-install na kasama ng lisensya, pagkatapos ay ilagay ang license code na natanggap mo para ma-activate ang produkto. Ang kumpletong mga hakbang ay nasa menu na Paano I-activate: <button type=\"button\" class=\"faq-act-btn\" data-faq-act=\"1\">Buksan Paano I-activate</button>",
-        faqA7:"Mag-log in gamit ang button na Mag-sign Up / Mag-log In, pagkatapos ay buksan ang menu na Aking Mga Order. Doon mo makikita ang status ng iyong order: Naghihintay ng Pagbabayad o Bayad Na.",
-        faqA8:"Lahat ng produkto ng Kretek FX ay 100% digital na produkto sa anyo ng lisensya. Sa ngayon, hindi pa naglalathala ang tindahan ng nakasulat na patakaran sa pagbabalik ng bayad. Kung may problema sa iyong order o lisensya, makipag-ugnayan sa admin sa pamamagitan ng Chat Admin sa kretekfx.com o WhatsApp Admin 1 sa 0838-1128-7467 / Admin 2 sa 0812-2063-0086 — tutulungan ka ng admin na makahanap ng solusyon.",
-        faqA9:"Maaari mo kaming kontakin sa pamamagitan ng Chat Admin sa website na ito, WhatsApp Admin 1 <a href=\"https://wa.me/6283811287467\" target=\"_blank\" rel=\"noopener\">0838-1128-7467</a> o Admin 2 <a href=\"https://wa.me/6281220630086\" target=\"_blank\" rel=\"noopener\">0812-2063-0086</a>, email <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>, o sa Telegram community sa <a href=\"https://t.me/KretekFX\" target=\"_blank\" rel=\"noopener\">t.me/KretekFX</a>.",
         footCopyTradeLbl:"Copy Trade:",
         footEmailLbl:"Email ng tindahan:",
         footWaLbl:"WhatsApp ng Admin:",
@@ -6700,6 +6286,7 @@
     function payNameOf(pm){ return payName(pm); }
     function setLang(code){
       state.lang = code;
+      try{ localStorage.setItem("kfx_lang", code); }catch(e){}
       applyLang();
       var L=null; LANGS.forEach(function(x){ if(x.code===code) L=x; });
       toast(t("langSet")+(L?L.name:code));
@@ -6722,7 +6309,6 @@
       if(state.detail && state.view==="detail") openDetail(state.detail.id);
       if(state.view==="checkout") renderCheckout();
       if(typeof renderCustomer==="function") renderCustomer();
-      if(typeof renderFaq==="function") renderFaq();
       if(typeof refreshAuthTitles==="function") refreshAuthTitles();
       refreshRateNotes();
     }
@@ -6738,7 +6324,7 @@
 
     /* ==================== STATE ==================== */
     var state = {
-      lang:"id",
+      lang:(function(){ try{ var l=localStorage.getItem("kfx_lang"); return (l && I18N[l]) ? l : "id"; }catch(e){ return "id"; } })(),
       view:"home", cat:"Semua", query:"", sort:"relevan", priceMin:null, priceMax:null,
       detail:null, selColor:null, selSize:null, qty:1, galIdx:0,
       cart:{}, selected:{}, voucher:null, ship:"email", pay:"bca", lastOrder:null
@@ -7075,18 +6661,6 @@
     }
     function openAboutModal(){ openInfoModal("aboutModal","aboutClose"); }
     function closeAboutModal(){ closeInfoModal("aboutModal"); }
-
-    /* ==================== FAQ ACCORDION (Bantuan & FAQ) ==================== */
-    var faqOpen = -1; /* indeks pertanyaan yang terbuka (1-9); -1 = semua tertutup */
-    function renderFaq(){
-      var box = document.getElementById("faqAccordion");
-      if(!box) return;
-      var html = "";
-      for(var i=1;i<=9;i++){
-        html += '<div class="faq-item'+(faqOpen===i?' open':'')+'"><button type="button" class="faq-q" data-faq="'+i+'" aria-expanded="'+(faqOpen===i)+'"><span>'+t("faqQ"+i)+'</span><span class="faq-chev">'+(faqOpen===i?'\u2212':'+')+'</span></button><div class="faq-a">'+t("faqA"+i)+'</div></div>';
-      }
-      box.innerHTML = html;
-    }
 
     /* ==================== WHATSAPP CHAT ==================== */
     var WA_NUMBER = "6283811287467"; /* Admin 1 — Admin 2: 6281220630086 */
@@ -7979,7 +7553,6 @@
     /* ==================== POPUP FOOTER: TENTANG (item-item submenu) ==================== */
     (function(){
       var FOOT_POPUPS = [
-        { link:"footerFaqLink",          modal:"faqModal",          close:"faqClose",          backdrop:"faqBackdrop",          done:"faqDoneBtn",          chat:"faqChatBtn" },
         { link:"footerHowToBuyLink",     modal:"howToBuyModal",     close:"howToBuyClose",     backdrop:"howToBuyBackdrop",     done:"howToBuyDoneBtn",     chat:"howToBuyChatBtn" },
         { link:"footerTrackLink",        modal:"trackModal",        close:"trackClose",        backdrop:"trackBackdrop",        done:"trackDoneBtn",        chat:"trackChatBtn" },
         { link:"footerRefundLink",       modal:"refundModal",       close:"refundClose",       backdrop:"refundBackdrop",       done:"refundDoneBtn",       chat:"refundChatBtn" },
@@ -8009,16 +7582,6 @@
           if(m && m.classList.contains("open")) closeInfoModal(cfg.modal);
         });
       });
-      var faqBox = document.getElementById("faqAccordion");
-      if(faqBox) faqBox.addEventListener("click", function(ev){
-        var act = ev.target.closest ? ev.target.closest("[data-faq-act]") : null;
-        if(act){ closeInfoModal("faqModal"); openActivationModal(); return; }
-        var q = ev.target.closest ? ev.target.closest(".faq-q") : null;
-        if(!q) return;
-        var idx = parseInt(q.getAttribute("data-faq"), 10);
-        faqOpen = (faqOpen === idx) ? -1 : idx;
-        renderFaq();
-      });
     })();
 
     document.getElementById("waFab").addEventListener("click", function(){ toggleWa(!document.getElementById("waPanel").classList.contains("open")); });
@@ -8039,7 +7602,6 @@
     if(!SHOW_SIDE_PRODUCTS){ var rs=document.getElementById("recSection"); if(rs) rs.style.display="none"; } /* sembunyikan seksi produk sampingan (judul + grid + toolbar) */
     if(!SHOW_PAYMENT_METHODS){ var fp=document.getElementById("footPayCol"); if(fp) fp.style.display="none"; } /* sembunyikan kolom Pembayaran di footer */
     renderMenu(); renderGrid(); renderFeatured(); renderHero(); renderCart(); updateCartBadge();
-    if(typeof renderFaq==="function") renderFaq(); /* isi accordion Bantuan & FAQ saat pertama muat */
     refreshMe(); /* pulihkan session akun pelanggan bila masih login */
     loadRates(); /* ambil kurs live; gagal -> kurs cadangan + catatan kurs indikatif */
     </script>
