@@ -52,4 +52,11 @@ try {
         throw $e;
     }
 }
+// Kabari owner ada pesanan baru. Gagal kirim email TIDAK boleh
+// menggagalkan pesanan — pembeli tetap mendapat jawaban sukses.
+try {
+    notify_owner_new_order($code, $name, $email, clean_wa($wa), $items, $total, $currency, mb_substr($payment, 0, 60));
+} catch (Throwable $e) {
+    error_log('KretekFX notify owner failed for ' . $code . ': ' . $e->getMessage());
+}
 json(['ok' => true, 'code' => $code, 'customer_id' => $customerId]);
