@@ -6,6 +6,8 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/mail-template.php';
+require_once __DIR__ . '/payments.php';
+require_once __DIR__ . '/telegram.php';
 
 $configFile = __DIR__ . '/config.php';
 if (!file_exists($configFile)) {
@@ -196,4 +198,46 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
         . ($config['site_url'] ?? 'https://kretekfx.com') . "/admin-orders.html\n";
     $html = mail_wrap_html('Pesanan Baru — ' . $code, mail_text_to_html($text));
     return send_mail($to, $subject, $text, $html);
+}
+
+/** Email konfirmasi ke PEMBELI, langsung setelah pesanan dibuat.
+ * Isinya: kode pesanan, item + total, rekening tujuan sesuai metode bayar
+ * yang dipilih (atau ketiga rekening bila tidak cocok), langkah transfer,
+ * dan info bahwa lisensi dikirim setelah pembayaran terkonfirmasi.
+ * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
+ * dengan try/catch dan mengabaikan hasil false. */
+function notify_buyer_order_received(string $code, string $name, string $email, array $items, int $total, string $currency, string $payment): bool
+{
+    global $config;
+    if (!valid_email($email)) {
+        return false;
+    }
+    $lines = [];
+    foreach ($items as $it) {
+        $lines[] = '- ' . ($it['name'] ?? 'Produk') . ' ×' . (int) ($it['qty'] ?? 1)
+            . ' — ' . number_format((int) ($it['price'] ?? 0), 0, ',', '.') . ' ' . $currency;
+    }
+    $pm = kfx_payment_for($payment);
+    $rekening = $pm
+        ? "Transfer ke rekening berikut:\n" . kfx_payments_text($pm) . "\n"
+        : "Transfer ke salah satu rekening toko berikut:\n" . kfx_payments_text() . "\n";
+    $totalFmt = number_format($total, 0, ',', '.') . ' ' . $currency;
+    $subject = 'Pesanan kamu diterima — Kretek FX ' . $code;
+    $text = "Halo $name,\n\n"
+        . "Terima kasih, pesanan kamu sudah kami terima.\n\n"
+        . "Kode pesanan: $code\n"
+        . "Pembayaran: $payment\n"
+        . "Total yang harus ditransfer: $totalFmt\n\n"
+        . "Item:\n" . implode("\n", $lines) . "\n\n"
+        . $rekening . "\n"
+        . "Cara bayar:\n"
+        . "1. Transfer tepat $totalFmt ke rekening di atas.\n"
+        . "2. Tulis kode pesanan $code di berita/keterangan transfer.\n"
+        . "3. Batas waktu pembayaran: 1x24 jam sejak pesanan dibuat.\n\n"
+        . "Kami cek pembayaran kamu dan akan mengirim lisensi ke email ini "
+        . "setelah pembayaran terkonfirmasi. Ada pertanyaan? "
+        . "Chat admin WhatsApp 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
+        . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
+    $html = mail_wrap_html('Pesanan Diterima — ' . $code, mail_text_to_html($text));
+    return send_mail($email, $subject, $text, $html);
 }
