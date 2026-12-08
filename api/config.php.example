@@ -34,4 +34,15 @@ return [
     'otp_max_attempts' => 5,      // salah 5x -> kode hangus, minta kode baru
     'otp_resend_seconds' => 60,   // jeda minimal kirim ulang per email
     'otp_max_per_hour' => 5,      // maks 5 kode per email per jam
+
+    // --- Notifikasi owner & admin pesanan (lihat SETUP_AUTH.md Langkah 6) ---
+    // Email owner yang dikabari setiap ada pesanan baru + bila ada pesanan
+    // lunas tapi lisensinya belum tersimpan. Set false untuk mematikan.
+    'notify_email' => 'kretekfx@gmail.com',
+    'notify_on_order' => true,
+    // Token admin untuk halaman admin-orders.html + endpoint api/admin-*.
+    // WAJIB diganti dengan string acak panjang (mis. 32+ karakter huruf+angka)
+    // yang hanya diketahui owner & asisten. Jangan pakai nilai contoh ini
+    // di server, dan jangan pernah menaruh token asli di repo/GitHub.
+    'admin_token' => 'GANTI_DENGAN_TOKEN_ACAK_PANJANG',
 ];
