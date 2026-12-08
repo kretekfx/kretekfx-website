@@ -5,6 +5,8 @@
  */
 declare(strict_types=1);
 
+require_once __DIR__ . '/mail-template.php';
+
 $configFile = __DIR__ . '/config.php';
 if (!file_exists($configFile)) {
     http_response_code(503);
@@ -122,22 +124,27 @@ function public_customer(array $c): array
 }
 
 /** Kirim email apa pun. Jalur utama mail(), fallback SMTP bila dikonfigurasi.
- * Dipakai OTP, notifikasi owner, dan pengiriman lisensi. */
-function send_mail(string $email, string $subject, string $text): bool
+ * Dipakai OTP, notifikasi owner, dan pengiriman lisensi.
+ * Bila $html diisi, pesan dikirim sebagai multipart/alternative
+ * (teks polos + HTML bermerek); bila tidak, tetap teks polos seperti dulu. */
+function send_mail(string $email, string $subject, string $text, ?string $html = null): bool
 {
     global $config;
+    $part = mail_multipart($text, $html);
     $headers = 'From: ' . ($config['mail_from_name'] ?? 'Kretek FX') . ' <' . $config['mail_from'] . ">\r\n"
         . "Reply-To: " . $config['mail_from'] . "\r\n"
-        . "Content-Type: text/plain; charset=utf-8\r\n";
+        . $part['headers'];
 
-    $sent = @mail($email, $subject, $text, $headers);
+    $sent = @mail($email, $subject, $part['body'], $headers);
     if ($sent) {
         return true;
     }
     // Fallback: SMTP, hanya bila diisi di config.php (lihat SETUP_AUTH.md).
+    // smtp_send() menambahkan sendiri From/Reply-To/Subject, jadi yang
+    // diteruskan hanya header isi ($part['headers': MIME + Content-Type).
     if (!empty($config['smtp_host']) && !empty($config['smtp_user'])) {
         require_once __DIR__ . '/smtp.php';
-        return smtp_send($config, $email, $subject, $text);
+        return smtp_send($config, $email, $subject, $part['body'], $part['headers']);
     }
     return false;
 }
@@ -154,7 +161,7 @@ function send_otp_mail(string $email, string $code, string $purpose): bool
         . "Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin Kretek FX.\n\n"
         . "Kalau kamu tidak meminta kode ini, abaikan email ini.\n\n"
         . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
-    return send_mail($email, $subject, $text);
+    return send_mail($email, $subject, $text, mail_otp_html($code, $purpose));
 }
 
 /** Kabari owner (email di config notify_email) bila ada pesanan baru.
@@ -187,5 +194,6 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
         . "Item:\n" . implode("\n", $lines) . "\n\n"
         . "Buka halaman admin pesanan untuk menandai Lunas dan mengirim lisensi:\n"
         . ($config['site_url'] ?? 'https://kretekfx.com') . "/admin-orders.html\n";
-    return send_mail($to, $subject, $text);
+    $html = mail_wrap_html('Pesanan Baru — ' . $code, mail_text_to_html($text));
+    return send_mail($to, $subject, $text, $html);
 }
