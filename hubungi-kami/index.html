@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <link rel="icon" href="../assets/logo.jpg" />
+    <title>Hubungi Kami — Kretek FX</title>
+    <meta name="description" content="Hubungi Kretek FX — Chat Admin / WhatsApp Admin 1 dan 2, email kretekfx@gmail.com, dan komunitas Telegram." />
+    <style>
+      :root{
+        --accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
+        --bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
+        --text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
+        --border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
+        --shadow:0 1px 3px rgba(0,0,0,.55);
+        --header-bg:#0a0b11;
+        --gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+        background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+      button,select{min-height:2.25rem}
+      button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+      select{font:inherit;color:var(--text)}
+      a{color:var(--accent);text-decoration:none}
+      .wrap{max-width:860px;margin:0 auto;padding:0 14px}
+
+      header.site{background:var(--header-bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+      .logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+      .logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
+      .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
+      .back-link:hover{background:rgba(212,175,55,.12)}
+      .back-link .arr{display:inline-block}
+      [dir="rtl"] .back-link .arr{transform:scaleX(-1)}
+      #langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
+
+      main{padding:26px 0 40px}
+      h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
+      h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+      .qa-list{display:flex;flex-direction:column;gap:14px}
+      .qa{background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
+      .qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
+      .qa h2 .qa-num{color:var(--gold)}
+      .qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
+      .qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .qa-a b{color:var(--text)}
+      .faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
+      .faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
+
+      .act{scroll-margin-top:84px}
+      .act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
+      .activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+      .activation-steps li{display:flex;gap:12px;align-items:flex-start}
+      .activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .activation-steps .step-txt{flex:1;min-width:0}
+      .activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+      .activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
+
+      .contact{margin-top:36px;background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:18px 20px}
+      .contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
+      .contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
+      .contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
+      [dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
+      .contact ul b{color:var(--text)}
+      .contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      footer.site{border-top:1px solid var(--border);padding:18px 0 26px;text-align:center;color:var(--muted);font-size:13px}
+      @media (max-width:640px){
+        h1{font-size:22px}
+        .qa{padding:14px 15px}
+        .qa h2{font-size:15.5px}
+        #langSelect{max-width:140px}
+      }
+      .info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
+      .info-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+      .info-list li{display:flex;gap:10px;align-items:flex-start;color:var(--text-2);font-size:13.5px;line-height:1.55}
+      .info-list .tick{flex:none;width:24px;height:24px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+      .info-list a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .info-list b{color:var(--text)}
+      .activation-help{margin-top:18px;background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px 15px}
+      .activation-help b{display:block;margin-bottom:4px;color:var(--text)}
+      .activation-help p{margin:0;color:var(--text-2);font-size:13.5px;line-height:1.55}
+      .activation-help a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .activation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+      .btn{border-radius:4px;font-weight:700;padding:0 22px;min-height:2.9rem;display:inline-flex;align-items:center;gap:8px;justify-content:center}
+      .btn-solid{background:var(--accent);color:#fff}
+      .btn-outline{border:1.5px solid var(--accent);color:var(--accent);background:var(--accent-soft)}
+      .page-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+      section[id]{scroll-margin-top:84px}
+      .sec-lead{margin:0 0 16px;color:var(--text-2);font-size:14.5px;line-height:1.7}
+      .sec-lead a{color:var(--gold-2);font-weight:700;word-break:break-word}
+      .sec-lead b{color:var(--text)}
+      h2.sub{margin:28px 0 10px;font-size:18px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap">
+        <a class="logo" href="../">KRETEK FX<small>Forex &amp; Copy Trade</small></a>
+        <div class="head-right">
+          <a class="back-link" href="../"><span class="arr">&#8592;</span> <span data-i18n="backStoreT">Kembali ke Toko</span></a>
+          <select id="langSelect" aria-label="Bahasa"></select>
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <h1 data-i18n="contactT">Hubungi Kami</h1>
+      <section id="whatsapp">
+        <h2 class="sub" data-i18n="contactWaT">Hubungi Kami (WhatsApp)</h2>
+        <p class="sec-lead" data-i18n="contactWaIntro">Klik salah satu nomor di bawah ini untuk langsung chat dengan admin lewat WhatsApp.</p>
+        <ul class="info-list">
+          <li><span class="tick">✓</span><span><b>Admin 1</b> — <a href="https://wa.me/6283811287467?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener">0838-1128-7467</a></span></li>
+          <li><span class="tick">✓</span><span><b>Admin 2</b> — <a href="https://wa.me/6281220630086?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener">0812-2063-0086</a></span></li>
+        </ul>
+        <div class="page-actions">
+          <a class="btn btn-solid" href="https://wa.me/6283811287467?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener" data-i18n="chatAdmin1">Chat Admin 1</a>
+          <a class="btn btn-outline" href="https://wa.me/6281220630086?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener" data-i18n="chatAdmin2">Chat Admin 2</a>
+        </div>
+      </section>
+      <section id="email">
+        <h2 class="sub" data-i18n="contactEmailT">Hubungi Kami (Email)</h2>
+        <p class="sec-lead" data-i18n-html="contactEmailP1">Kirim pertanyaan atau kendala kamu ke email toko kami: <a href="mailto:kretekfx@gmail.com">kretekfx@gmail.com</a></p>
+        <p class="sec-lead" data-i18n="contactEmailP2">Butuh respons lebih cepat? Kamu juga bisa menghubungi admin lewat WhatsApp atau bergabung ke komunitas Telegram kami.</p>
+        <div class="page-actions">
+          <a class="btn btn-solid" href="mailto:kretekfx@gmail.com" data-i18n="sendEmail">Kirim Email</a>
+          <a class="btn btn-outline" href="#whatsapp" data-i18n="chatAdmin">Chat Admin</a>
+          <a class="btn btn-outline" href="https://t.me/KretekFX" target="_blank" rel="noopener" data-i18n="telegramW">Telegram</a>
+        </div>
+      </section>
+    </main>
+    <footer class="site">
+      <div class="wrap"><span data-i18n="fNote1">&copy; 2026 Kretek FX. Semua hak dilindungi.</span></div>
+    </footer>
+    <script>
+    var LANGS = [{"code": "id", "name": "Bahasa Indonesia", "dir": "ltr"}, {"code": "en", "name": "English", "dir": "ltr"}, {"code": "ms", "name": "Bahasa Melayu", "dir": "ltr"}, {"code": "zh", "name": "中文 (简体)", "dir": "ltr"}, {"code": "ja", "name": "日本語", "dir": "ltr"}, {"code": "ko", "name": "한국어", "dir": "ltr"}, {"code": "es", "name": "Español", "dir": "ltr"}, {"code": "fr", "name": "Français", "dir": "ltr"}, {"code": "de", "name": "Deutsch", "dir": "ltr"}, {"code": "pt", "name": "Português", "dir": "ltr"}, {"code": "ar", "name": "العربية", "dir": "rtl"}, {"code": "hi", "name": "हिन्दी", "dir": "ltr"}, {"code": "ru", "name": "Русский", "dir": "ltr"}, {"code": "th", "name": "ไทย", "dir": "ltr"}, {"code": "vi", "name": "Tiếng Việt", "dir": "ltr"}, {"code": "tr", "name": "Türkçe", "dir": "ltr"}, {"code": "nl", "name": "Nederlands", "dir": "ltr"}, {"code": "it", "name": "Italiano", "dir": "ltr"}, {"code": "fil", "name": "Filipino", "dir": "ltr"}];
+    var I18N = {"id": {"contactT": "Hubungi Kami","contactWaT": "Hubungi Kami (WhatsApp)","contactWaIntro": "Klik salah satu nomor di bawah ini untuk langsung chat dengan admin lewat WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Hubungi Kami (Email)","contactEmailP1": "Kirim pertanyaan atau kendala kamu ke email toko kami: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Butuh respons lebih cepat? Kamu juga bisa menghubungi admin lewat WhatsApp atau bergabung ke komunitas Telegram kami.","sendEmail": "Kirim Email","chatAdmin": "Chat Admin","telegramW": "Telegram","backStoreT": "Kembali ke Toko","fNote1": "© 2026 Kretek FX. Semua hak dilindungi."},"en": {"contactT": "Contact Us","contactWaT": "Contact Us (WhatsApp)","contactWaIntro": "Tap one of the numbers below to chat directly with an admin on WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Contact Us (Email)","contactEmailP1": "Send your questions or issues to our store email: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Need a faster response? You can also reach the admin via WhatsApp or join our Telegram community.","sendEmail": "Send Email","chatAdmin": "Chat Admin","telegramW": "Telegram","backStoreT": "Back to Store","fNote1": "© 2026 Kretek FX. All rights reserved."},"ms": {"contactT": "Hubungi Kami","contactWaT": "Hubungi Kami (WhatsApp)","contactWaIntro": "Klik salah satu nombor di bawah untuk terus chat dengan admin melalui WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Hubungi Kami (E-mel)","contactEmailP1": "Hantar soalan atau masalah anda ke e-mel kedai kami: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Perlukan respons lebih cepat? Anda juga boleh menghubungi admin melalui WhatsApp atau menyertai komuniti Telegram kami.","sendEmail": "Hantar E-mel","chatAdmin": "Chat Admin","telegramW": "Telegram","backStoreT": "Kembali ke Kedai","fNote1": "© 2026 Kretek FX. Semua hak terpelihara."},"zh": {"contactT": "联系我们","contactWaT": "联系我们（WhatsApp）","contactWaIntro": "点击下方任意号码，即可直接在 WhatsApp 上与管理员聊天。","chatAdmin1": "联系管理员 1","chatAdmin2": "联系管理员 2","contactEmailT": "联系我们（电子邮件）","contactEmailP1": "请将您的问题或困难发送到我们的店铺邮箱：<a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "需要更快的回复？您也可以通过 WhatsApp 联系管理员或加入我们的 Telegram 社群。","sendEmail": "发送邮件","chatAdmin": "联系管理员","telegramW": "Telegram","backStoreT": "返回商店","fNote1": "© 2026 Kretek FX。保留所有权利。"},"ja": {"contactT": "お問い合わせ","contactWaT": "お問い合わせ（WhatsApp）","contactWaIntro": "下の番号のいずれかをクリックすると、WhatsAppで管理者と直接チャットできます。","chatAdmin1": "管理者1にチャット","chatAdmin2": "管理者2にチャット","contactEmailT": "お問い合わせ（メール）","contactEmailP1": "ご質問やお困りごとは当店のメールまでお送りください：<a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "もっと早く返信が欲しいですか？WhatsAppで管理者に連絡するか、Telegramコミュニティに参加することもできます。","sendEmail": "メールを送る","chatAdmin": "管理者にチャット","telegramW": "Telegram","backStoreT": "ストアに戻る","fNote1": "© 2026 Kretek FX。すべての権利は留保されます。"},"ko": {"contactT": "문의하기","contactWaT": "문의하기 (WhatsApp)","contactWaIntro": "아래 번호 중 하나를 눌러 WhatsApp에서 관리자와 직접 채팅하세요.","chatAdmin1": "관리자 1에게 채팅","chatAdmin2": "관리자 2에게 채팅","contactEmailT": "문의하기 (이메일)","contactEmailP1": "질문이나 문제가 있으시면 스토어 이메일로 보내주세요: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "더 빠른 답변이 필요하신가요? WhatsApp으로 관리자에게 연락하거나 Telegram 커뮤니티에 참여할 수도 있습니다.","sendEmail": "이메일 보내기","chatAdmin": "관리자에게 채팅","telegramW": "Telegram","backStoreT": "스토어로 돌아가기","fNote1": "© 2026 Kretek FX. 모든 권리 보유."},"es": {"contactT": "Contáctanos","contactWaT": "Contáctanos (WhatsApp)","contactWaIntro": "Toca uno de los números de abajo para chatear directamente con un admin por WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Contáctanos (correo)","contactEmailP1": "Envía tus preguntas o problemas al correo de nuestra tienda: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "¿Necesitas una respuesta más rápida? También puedes contactar con el admin por WhatsApp o unirte a nuestra comunidad de Telegram.","sendEmail": "Enviar correo","chatAdmin": "Chat con el admin","telegramW": "Telegram","backStoreT": "Volver a la tienda","fNote1": "© 2026 Kretek FX. Todos los derechos reservados."},"fr": {"contactT": "Contactez-nous","contactWaT": "Nous contacter (WhatsApp)","contactWaIntro": "Cliquez sur l'un des numéros ci-dessous pour discuter directement avec un admin sur WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Nous contacter (e-mail)","contactEmailP1": "Envoyez vos questions ou problèmes à l'e-mail de notre boutique : <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Besoin d'une réponse plus rapide ? Vous pouvez aussi contacter l'admin via WhatsApp ou rejoindre notre communauté Telegram.","sendEmail": "Envoyer un e-mail","chatAdmin": "Chat avec l'admin","telegramW": "Telegram","backStoreT": "Retour à la boutique","fNote1": "© 2026 Kretek FX. Tous droits réservés."},"de": {"contactT": "Kontakt","contactWaT": "Kontakt (WhatsApp)","contactWaIntro": "Klicken Sie auf eine der Nummern unten, um direkt per WhatsApp mit einem Admin zu chatten.","chatAdmin1": "Admin 1 chatten","chatAdmin2": "Admin 2 chatten","contactEmailT": "Kontakt (E-Mail)","contactEmailP1": "Senden Sie Ihre Fragen oder Probleme an unsere Shop-E-Mail: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Brauchen Sie eine schnellere Antwort? Sie können den Admin auch per WhatsApp erreichen oder unserer Telegram-Community beitreten.","sendEmail": "E-Mail senden","chatAdmin": "Admin-Chat","telegramW": "Telegram","backStoreT": "Zurück zum Shop","fNote1": "© 2026 Kretek FX. Alle Rechte vorbehalten."},"pt": {"contactT": "Fale Conosco","contactWaT": "Fale conosco (WhatsApp)","contactWaIntro": "Toque em um dos números abaixo para conversar diretamente com um admin no WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Fale conosco (e-mail)","contactEmailP1": "Envie suas dúvidas ou problemas para o e-mail da nossa loja: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Precisa de uma resposta mais rápida? Você também pode falar com o admin pelo WhatsApp ou entrar na nossa comunidade no Telegram.","sendEmail": "Enviar e-mail","chatAdmin": "Chat com o admin","telegramW": "Telegram","backStoreT": "Voltar à loja","fNote1": "© 2026 Kretek FX. Todos os direitos reservados."},"ar": {"contactT": "اتصل بنا","contactWaT": "اتصل بنا (واتساب)","contactWaIntro": "انقر على أحد الأرقام أدناه للدردشة مباشرة مع مشرف عبر واتساب.","chatAdmin1": "محادثة المشرف 1","chatAdmin2": "محادثة المشرف 2","contactEmailT": "اتصل بنا (البريد الإلكتروني)","contactEmailP1": "أرسل أسئلتك أو مشاكلك إلى البريد الإلكتروني لمتجرنا: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "هل تحتاج ردًا أسرع؟ يمكنك أيضًا التواصل مع المشرف عبر واتساب أو الانضمام إلى مجتمع تيليجرام الخاص بنا.","sendEmail": "إرسال بريد","chatAdmin": "محادثة المشرف","telegramW": "تيليجرام","backStoreT": "العودة إلى المتجر","fNote1": "© 2026 Kretek FX. جميع الحقوق محفوظة."},"hi": {"contactT": "संपर्क करें","contactWaT": "संपर्क करें (WhatsApp)","contactWaIntro": "WhatsApp पर सीधे एडमिन से चैट करने के लिए नीचे दिए गए नंबरों में से किसी एक पर क्लिक करें।","chatAdmin1": "एडमिन 1 से चैट","chatAdmin2": "एडमिन 2 से चैट","contactEmailT": "संपर्क करें (ईमेल)","contactEmailP1": "अपने प्रश्न या समस्या हमारे स्टोर ईमेल पर भेजें: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "तेज़ जवाब चाहिए? आप WhatsApp से एडमिन से भी संपर्क कर सकते हैं या हमारे Telegram समुदाय से जुड़ सकते हैं।","sendEmail": "ईमेल भेजें","chatAdmin": "एडमिन से चैट","telegramW": "Telegram","backStoreT": "स्टोर पर वापस जाएं","fNote1": "© 2026 Kretek FX. सर्वाधिकार सुरक्षित।"},"ru": {"contactT": "Свяжитесь с нами","contactWaT": "Связаться с нами (WhatsApp)","contactWaIntro": "Нажмите на один из номеров ниже, чтобы напрямую написать админу в WhatsApp.","chatAdmin1": "Чат с админом 1","chatAdmin2": "Чат с админом 2","contactEmailT": "Связаться с нами (e-mail)","contactEmailP1": "Отправьте свои вопросы или проблемы на почту нашего магазина: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Нужен более быстрый ответ? Вы также можете связаться с админом через WhatsApp или присоединиться к нашему Telegram-сообществу.","sendEmail": "Отправить письмо","chatAdmin": "Чат с админом","telegramW": "Telegram","backStoreT": "Вернуться в магазин","fNote1": "© 2026 Kretek FX. Все права защищены."},"th": {"contactT": "ติดต่อเรา","contactWaT": "ติดต่อเรา (WhatsApp)","contactWaIntro": "คลิกหมายเลขใดหมายเลขหนึ่งด้านล่างเพื่อแชทกับแอดมินโดยตรงทาง WhatsApp","chatAdmin1": "แชทแอดมิน 1","chatAdmin2": "แชทแอดมิน 2","contactEmailT": "ติดต่อเรา (อีเมล)","contactEmailP1": "ส่งคำถามหรือปัญหาของคุณมาที่อีเมลของร้านเรา: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "ต้องการคำตอบที่เร็วขึ้นไหม? คุณยังสามารถติดต่อแอดมินทาง WhatsApp หรือเข้าร่วมชุมชน Telegram ของเราได้","sendEmail": "ส่งอีเมล","chatAdmin": "แชทกับแอดมิน","telegramW": "Telegram","backStoreT": "กลับไปที่ร้านค้า","fNote1": "© 2026 Kretek FX. สงวนลิขสิทธิ์."},"vi": {"contactT": "Liên hệ với chúng tôi","contactWaT": "Liên hệ chúng tôi (WhatsApp)","contactWaIntro": "Nhấn vào một trong các số bên dưới để trò chuyện trực tiếp với quản trị viên trên WhatsApp.","chatAdmin1": "Chat quản trị viên 1","chatAdmin2": "Chat quản trị viên 2","contactEmailT": "Liên hệ chúng tôi (Email)","contactEmailP1": "Gửi câu hỏi hoặc vấn đề của bạn đến email cửa hàng của chúng tôi: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Cần phản hồi nhanh hơn? Bạn cũng có thể liên hệ quản trị viên qua WhatsApp hoặc tham gia cộng đồng Telegram của chúng tôi.","sendEmail": "Gửi email","chatAdmin": "Chat với quản trị viên","telegramW": "Telegram","backStoreT": "Quay lại cửa hàng","fNote1": "© 2026 Kretek FX. Bảo lưu mọi quyền."},"tr": {"contactT": "Bize Ulaşın","contactWaT": "Bize Ulaşın (WhatsApp)","contactWaIntro": "WhatsApp üzerinden bir yöneticiyle doğrudan sohbet etmek için aşağıdaki numaralardan birine dokunun.","chatAdmin1": "Yönetici 1 ile Sohbet","chatAdmin2": "Yönetici 2 ile Sohbet","contactEmailT": "Bize Ulaşın (E-posta)","contactEmailP1": "Sorularınızı veya sorunlarınızı mağaza e-postamıza gönderin: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Daha hızlı bir yanıt mı istiyorsunuz? WhatsApp üzerinden yöneticiye de ulaşabilir veya Telegram topluluğumuza katılabilirsiniz.","sendEmail": "E-posta Gönder","chatAdmin": "Yönetici ile Sohbet","telegramW": "Telegram","backStoreT": "Mağazaya Dön","fNote1": "© 2026 Kretek FX. Tüm hakları saklıdır."},"nl": {"contactT": "Neem contact op","contactWaT": "Neem contact op (WhatsApp)","contactWaIntro": "Tik op een van de onderstaande nummers om direct met een admin te chatten via WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Neem contact op (e-mail)","contactEmailP1": "Stuur je vragen of problemen naar de e-mail van onze winkel: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Sneller antwoord nodig? Je kunt de admin ook bereiken via WhatsApp of lid worden van onze Telegram-community.","sendEmail": "E-mail verzenden","chatAdmin": "Chat met admin","telegramW": "Telegram","backStoreT": "Terug naar de winkel","fNote1": "© 2026 Kretek FX. Alle rechten voorbehouden."},"it": {"contactT": "Contattaci","contactWaT": "Contattaci (WhatsApp)","contactWaIntro": "Tocca uno dei numeri qui sotto per chattare direttamente con un admin su WhatsApp.","chatAdmin1": "Chat Admin 1","chatAdmin2": "Chat Admin 2","contactEmailT": "Contattaci (email)","contactEmailP1": "Invia le tue domande o i tuoi problemi all'email del nostro negozio: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Hai bisogno di una risposta più rapida? Puoi anche contattare l'admin via WhatsApp o unirti alla nostra community Telegram.","sendEmail": "Invia email","chatAdmin": "Chat con l'admin","telegramW": "Telegram","backStoreT": "Torna al negozio","fNote1": "© 2026 Kretek FX. Tutti i diritti riservati."},"fil": {"contactT": "Makipag-ugnayan sa Amin","contactWaT": "Makipag-ugnayan sa Amin (WhatsApp)","contactWaIntro": "I-click ang isa sa mga numero sa ibaba para direktang makipag-chat sa admin sa WhatsApp.","chatAdmin1": "Chat sa Admin 1","chatAdmin2": "Chat sa Admin 2","contactEmailT": "Makipag-ugnayan sa Amin (Email)","contactEmailP1": "Ipadala ang iyong mga tanong o problema sa email ng aming tindahan: <a href=\"mailto:kretekfx@gmail.com\">kretekfx@gmail.com</a>","contactEmailP2": "Kailangan mo ba ng mas mabilis na tugon? Maaari ka ring makipag-ugnayan sa admin sa pamamagitan ng WhatsApp o sumali sa aming komunidad sa Telegram.","sendEmail": "Magpadala ng Email","chatAdmin": "Chat sa Admin","telegramW": "Telegram","backStoreT": "Bumalik sa Tindahan","fNote1": "© 2026 Kretek FX. Nakalaan ang lahat ng karapatan."}};
+    var state = { lang: "id" };
+    try { var savedLang = localStorage.getItem("kfx_lang"); if (savedLang && I18N[savedLang]) state.lang = savedLang; } catch (e) {}
+    function t(k){ var d = I18N[state.lang] || {}; if (d[k] != null) return d[k]; if (I18N.en[k] != null) return I18N.en[k]; return I18N.id[k] != null ? I18N.id[k] : k; }
+    function applyLang(){
+      var L = null; LANGS.forEach(function(x){ if (x.code === state.lang) L = x; });
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = (L && L.dir === "rtl") ? "rtl" : "ltr";
+      document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
+      document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+      var sel = document.getElementById("langSelect"); if (sel) sel.value = state.lang;
+    }
+    document.getElementById("langSelect").innerHTML = LANGS.map(function(L){
+      return '<option value="' + L.code + '"' + (L.code === state.lang ? " selected" : "") + '>' + L.name + '</option>';
+    }).join("");
+    document.getElementById("langSelect").addEventListener("change", function(ev){
+      state.lang = ev.target.value;
+      try { localStorage.setItem("kfx_lang", state.lang); } catch (e) {}
+      applyLang();
+    });
+    applyLang();
+    /* Dukung buka langsung ke satu bagian lewat hash, mis. hubungi-kami/#whatsapp */
+    if (location.hash) {
+      var target = document.querySelector(location.hash);
+      if (target) setTimeout(function(){ target.scrollIntoView({ behavior: "smooth" }); }, 60);
+    }
+    </script>
+  </body>
+</html>
