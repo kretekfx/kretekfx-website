@@ -1,2 +1,5 @@
 # JANGAN commit file berisi kredensial asli.
 api/config.php
+# Data runtime: screenshot bukti pembayaran pembeli (dibuat server saat
+# ada yang upload, bukan bagian repo — jangan ikut ter-commit).
+uploads/
