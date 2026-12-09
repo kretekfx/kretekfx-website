@@ -465,7 +465,12 @@ el("sendFileBtn").addEventListener("click", sendFile);
 el("saveLicBtn").addEventListener("click", saveLicense);
 el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
 el("diagBtn").addEventListener("click", runMailDiag);
-el("licKey").addEventListener("change", function(){ el("licText").value = ""; });
+el("licKey").addEventListener("change", function(){
+  var key = el("licKey").value;
+  var found = licensedMap[key];
+  if(found){ el("licText").value = found.license_text; showMsg("Isi lisensi " + key + " dimuat ke form.", "ok"); }
+  else { el("licText").value = ""; }
+});
 
 if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
