@@ -93,7 +93,7 @@ $st->execute([$rel, $code]);
 // pembeli tetap mendapat jawaban sukses.
 try {
     $tgBase = trim((string) ($config['telegram_api_base'] ?? ''));
-    notify_telegram_proof($code, (string) $order['name'], (int) $order['total'], (string) $order['currency'], $dest, $config, $tgBase !== '' ? $tgBase : null);
+    notify_telegram_proof($code, (string) $order['name'], (int) $order['total'], (string) $order['currency'], $dest, $config, (string) ($order['email'] ?? ''), $tgBase !== '' ? $tgBase : null);
 } catch (Throwable $e) {
     error_log('KretekFX notify proof telegram failed for ' . $code . ': ' . $e->getMessage());
 }
