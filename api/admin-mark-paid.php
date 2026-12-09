@@ -65,15 +65,36 @@ foreach ($items as $it) {
 }
 $licenses = license_map($pdo, $keys);
 
+// Subjek + sapaan email menyesuaikan produk yang dibeli (permintaan user
+// 9 Des 2026): satu produk -> sebut namanya; beberapa produk berbeda ->
+// jamak generik; items kosong -> generik lama.
+$distinctLabels = [];
+foreach ($items as $it) {
+    $lbl = product_label(product_key_for_item($it));
+    if ($lbl !== '' && !in_array($lbl, $distinctLabels, true)) {
+        $distinctLabels[] = $lbl;
+    }
+}
+if (count($distinctLabels) === 1) {
+    $emailSubject = 'Your ' . $distinctLabels[0] . ' is now active — order ' . $code;
+    $thanksLine = 'We have received your payment for order ' . $code . '. Thank you for purchasing ' . $distinctLabels[0] . ' from Kretek FX!';
+} elseif (count($distinctLabels) > 1) {
+    $emailSubject = 'Your Kretek FX products are now active — order ' . $code;
+    $thanksLine = 'We have received your payment for order ' . $code . '. Thank you for shopping with Kretek FX!';
+} else {
+    $emailSubject = 'Your Kretek FX product is now active — order ' . $code;
+    $thanksLine = 'We have received your payment for order ' . $code . '. Thank you for shopping with Kretek FX!';
+}
+
 // Susun email ke pembeli.
 $sentParts = [];
 $missing = [];
 $bodyLines = [];
-$bodyLines[] = 'Halo ' . $order['name'] . ',';
+$bodyLines[] = 'Dear ' . $order['name'] . ',';
 $bodyLines[] = '';
-$bodyLines[] = 'Pembayaran untuk pesanan ' . $code . ' sudah kami terima. Terima kasih sudah berbelanja di Kretek FX!';
+$bodyLines[] = $thanksLine;
 $bodyLines[] = '';
-$bodyLines[] = 'Produk kamu:';
+$bodyLines[] = 'Your order includes:';
 foreach ($items as $it) {
     $key = product_key_for_item($it);
     $label = product_label($key);
@@ -84,25 +105,27 @@ foreach ($items as $it) {
         $bodyLines[] = $licenses[$key];
         $sentParts[] = $key;
     } else {
-        $bodyLines[] = 'Lisensi/link download untuk produk ini akan dikirim menyusul oleh admin. Simpan email ini — kami akan menghubungimu secepatnya.';
+        $bodyLines[] = 'Your license/download link for this product will be sent separately by our team. Please keep this email for your records — we will be in touch shortly.';
         $missing[] = $key;
     }
 }
 $bodyLines[] = '';
-$bodyLines[] = 'Total dibayar: ' . number_format((int) $order['total'], 0, ',', '.') . ' ' . $order['currency'];
+$bodyLines[] = 'Total paid: ' . number_format((int) $order['total'], 0, ',', '.') . ' ' . $order['currency'];
 $bodyLines[] = '';
-$bodyLines[] = 'Butuh bantuan aktivasi? Balas email ini atau hubungi admin lewat chat di kretekfx.com, email kretekfx@gmail.com, atau komunitas Telegram t.me/KretekFX.';
+$bodyLines[] = 'Need help with activation? Simply reply to this email, or reach our team via live chat at kretekfx.com, email kretekfx@gmail.com, or our Telegram community at t.me/KretekFX.';
 $bodyLines[] = '';
-$bodyLines[] = 'Kretek FX — ' . ($config['site_url'] ?? 'https://kretekfx.com');
+$bodyLines[] = 'Best regards,';
+$bodyLines[] = 'Kretek FX Team';
+$bodyLines[] = ($config['site_url'] ?? 'https://kretekfx.com');
 
 $emailBody = implode("\n", $bodyLines);
 $emailHtml = mail_wrap_html(
-    'Produk Kretek FX kamu sudah aktif — pesanan ' . $code,
+    $emailSubject,
     mail_text_to_html($emailBody)
 );
 $emailSent = send_mail(
     $order['email'],
-    'Produk Kretek FX kamu sudah aktif — pesanan ' . $code,
+    $emailSubject,
     $emailBody,
     $emailHtml
 );
@@ -120,7 +143,8 @@ if ($missing) {
             . "Segera isi lisensinya di halaman admin-orders.html, lalu klik \"Kirim ulang\" pada pesanan $code.\n";
         try {
             send_mail($to, $subject, $text,
-                mail_wrap_html('Perhatian: lisensi belum ada — pesanan ' . $code, mail_text_to_html($text)));
+                mail_wrap_html('Perhatian: lisensi belum ada — pesanan ' . $code, mail_text_to_html($text),
+                    'Email ini dikirim otomatis, mohon tidak dibalas bila hanya berisi kode.'));
         } catch (Throwable $e) {
             error_log('KretekFX missing-license notify failed for ' . $code . ': ' . $e->getMessage());
         }
