@@ -59,6 +59,12 @@
   .send-recip:last-child{border-bottom:0}
   .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .hist-item:last-child{border-bottom:0}
+  /* Riwayat pengiriman: kotaknya bisa di-scroll sendiri (maks 320px)
+     supaya halaman tidak memanjang saat riwayat sudah banyak. */
+  #sendHistoryList{max-height:320px;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
+  #sendHistoryList::-webkit-scrollbar{width:6px}
+  #sendHistoryList::-webkit-scrollbar-thumb{background:#3a4157;border-radius:3px}
+  #sendHistoryList::-webkit-scrollbar-track{background:transparent}
   .hidden{display:none}
   /* Atribut hidden harus menang atas .btn{display:inline-block} dkk —
      tanpa ini, elemen ber-atribut hidden tetap tampil (aturan author
@@ -118,6 +124,7 @@
         <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
         <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
         <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
+        <button type="button" class="filter-pill" data-status="Sampah">Sampah (<span id="trashCount">0</span>)</button>
       </div>
     </div>
     <div id="ordersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
@@ -172,10 +179,28 @@
       <button type="button" class="del-close" id="delClose" aria-label="Tutup">&times;</button>
     </div>
     <div class="del-body">
-      <p class="muted" style="margin:0 0 16px">Pesanan, bukti pembayaran, dan riwayat kirim file untuk pesanan ini ikut terhapus selamanya.</p>
+      <p class="muted" id="delBodyText" style="margin:0 0 16px">Pesanan tidak langsung hilang — masih bisa dipulihkan selama ada di Sampah.</p>
       <div class="del-actions">
         <button type="button" class="btn btn-outline" id="delNo">Tidak Jadi</button>
-        <button type="button" class="btn btn-danger" id="delYes">Ya, Hapus Pesanan</button>
+        <button type="button" class="btn btn-danger" id="delYes">Ya, Pindahkan ke Sampah</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Popup konfirmasi hapus PERMANEN dari Sampah (langkah ke-2): tidak bisa dibatalkan. -->
+<div class="del-modal" id="delPermModal" aria-hidden="true">
+  <div class="del-backdrop" id="delPermBackdrop"></div>
+  <div class="del-box" role="dialog" aria-modal="true" aria-labelledby="delPermTitle">
+    <div class="del-head">
+      <div><h2 id="delPermTitle">Hapus permanen pesanan</h2><p id="delPermMsg">Tindakan ini tidak bisa dibatalkan.</p></div>
+      <button type="button" class="del-close" id="delPermClose" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="del-body">
+      <p class="muted" style="margin:0 0 16px">Pesanan, bukti pembayaran, dan riwayat kirim file akan hilang selamanya.</p>
+      <div class="del-actions">
+        <button type="button" class="btn btn-outline" id="delPermNo">Tidak Jadi</button>
+        <button type="button" class="btn btn-danger" id="delPermYes">Ya, Hapus Permanen</button>
       </div>
     </div>
   </div>
@@ -189,6 +214,7 @@ var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "co
 var licensedMap = {};
 var selectedOrders = {}; // kode pesanan -> {code, name, email, member} (penerima file tercentang)
 var currentStatus = "Semua"; // filter status aktif (pill yang terpilih)
+var trashOrders = []; // pesanan di Sampah (semua status), diambil terpisah
 
 function el(id){ return document.getElementById(id); }
 function showMsg(text, kind){
@@ -242,17 +268,28 @@ function fillLicKeyOptions(extraKeys){
 }
 
 async function loadOrders(){
-  /* Selalu ambil SEMUA pesanan (status=Semua) lalu pisah di client:
-     Lunas -> section 3, sisanya -> section 2 sesuai filter aktif.
+  /* Ambil pesanan aktif (status=Semua = semua NON-trash) lalu pisah di
+     client: Lunas -> section 3, sisanya -> section 2 sesuai filter.
+     Pesanan Sampah diambil terpisah (status=Sampah) untuk pill Sampah
+     dan jumlahnya — section 3 Lunas tidak pernah menampilkan trash.
      (Filter API per status tidak dipakai lagi, supaya section 3 tetap
      terisi walau filter section 2 bukan "Semua".) */
   el("ordersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
   el("paidOrdersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
   try {
     var data = await api("api/admin-orders.php?status=Semua", {headers: headers()});
+    var trashData;
+    try {
+      trashData = await api("api/admin-orders.php?status=Sampah", {headers: headers()});
+    } catch(e2){
+      trashData = {orders: [], licensed: {}};
+    }
+    trashOrders = trashData.orders || [];
+    el("trashCount").textContent = String(trashOrders.length);
     await loadLicenses();
     fillLicKeyOptions(data.product_keys_in_orders || []);
-    renderOrders(data.orders || [], data.licensed || {});
+    var licensed = Object.assign({}, trashData.licensed || {}, data.licensed || {});
+    renderOrders(data.orders || [], licensed);
   } catch(e){
     el("ordersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
     el("paidOrdersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
@@ -261,8 +298,11 @@ async function loadOrders(){
 function memberIdFmt(id){ var n = parseInt(id, 10); if(!n) return ""; var s = String(n); while(s.length < 4) s = "0" + s; return "KFX-" + s; }
 /* Satu kartu pesanan — dipakai section 2 (#ordersList) dan section 3
    (#paidOrdersList). Isi lengkap: checkbox Pilih, badge/thumbnail bukti,
-   status lisensi, tombol Tandai Lunas / Kirim Ulang, dan tombol Hapus. */
-function orderCardHtml(o, licensed){
+   status lisensi, tombol Tandai Lunas / Kirim Ulang, dan tombol Hapus.
+   Mode Sampah (isTrash=true): TANPA checkbox Pilih dan TANPA tombol
+   Tandai Lunas — gantinya tombol Pulihkan + Hapus Permanen, plus baris
+   tanggal dihapus. */
+function orderCardHtml(o, licensed, isTrash){
     var paid = o.status === "Lunas";
     var itemsHtml = (o.items || []).map(function(it){
       var has = !!licensed[it.product_key];
@@ -276,6 +316,15 @@ function orderCardHtml(o, licensed){
       : (cancelled
         ? '<span class="muted">Dibatalkan oleh pembeli — tidak bisa ditandai Lunas.</span>'
         : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>');
+    var actionsHtml = isTrash
+      ? '<button class="btn" data-restore="' + esc(o.code) + '" type="button">Pulihkan</button><button class="btn btn-danger" data-delperm="' + esc(o.code) + '" type="button">Hapus Permanen</button>'
+      : actionBtn + '<button class="btn btn-danger" data-del="' + esc(o.code) + '" type="button">Hapus</button>';
+    var checkHtml = isTrash
+      ? ''
+      : '<label class="check-wrap"><input type="checkbox" class="order-check" data-code="' + esc(o.code) + '" data-name="' + esc(o.name) + '" data-email="' + esc(o.email) + '" data-member="' + esc(o.customer_id ? memberIdFmt(o.customer_id) : "Tamu") + '"' + (selectedOrders[o.code] ? " checked" : "") + '> Pilih</label>';
+    var trashRow = isTrash
+      ? '<dt>Dihapus</dt><dd>' + esc(o.deleted_at || "") + '</dd>'
+      : '';
     /* Bukti pembayaran: thumbnail BESAR langsung di dalam kartu (bukan
        teks/link kecil) — klik thumbnail atau tombol "Buka Bukti" untuk
        membuka gambar ukuran penuh di tab baru. */
@@ -292,16 +341,17 @@ function orderCardHtml(o, licensed){
         '</div>';
     }
     return '<div class="order' + (paid ? " paid" : "") + '">' +
-      '<div class="order-top"><label class="check-wrap"><input type="checkbox" class="order-check" data-code="' + esc(o.code) + '" data-name="' + esc(o.name) + '" data-email="' + esc(o.email) + '" data-member="' + esc(o.customer_id ? memberIdFmt(o.customer_id) : "Tamu") + '"' + (selectedOrders[o.code] ? " checked" : "") + '> Pilih</label><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
+      '<div class="order-top">' + checkHtml + '<code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
       '<dl>' +
       '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
       '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
       '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
       '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
+      trashRow +
       '</dl>' +
       itemsHtml +
       proofHtml +
-      '<div class="actions">' + actionBtn + '<button class="btn btn-danger" data-del="' + esc(o.code) + '" type="button">Hapus</button></div>' +
+      '<div class="actions">' + actionsHtml + '</div>' +
       '</div>';
   }
   /* Ikat handler tombol/checkbox di dalam satu wadah daftar (section 2
@@ -315,6 +365,12 @@ function orderCardHtml(o, licensed){
     });
     listEl.querySelectorAll("[data-del]").forEach(function(btn){
       btn.addEventListener("click", function(){ openDeleteConfirm(btn.getAttribute("data-del")); });
+    });
+    listEl.querySelectorAll("[data-restore]").forEach(function(btn){
+      btn.addEventListener("click", function(){ restoreOrder(btn.getAttribute("data-restore")); });
+    });
+    listEl.querySelectorAll("[data-delperm]").forEach(function(btn){
+      btn.addEventListener("click", function(){ openDeletePermanentConfirm(btn.getAttribute("data-delperm")); });
     });
     listEl.querySelectorAll(".order-check").forEach(function(cb){
       cb.addEventListener("change", function(){
@@ -342,13 +398,26 @@ function orderCardHtml(o, licensed){
       bindOrderList(paidList);
     }
     var list = el("ordersList");
-    var shown = rest.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
-    if(!shown.length){
-      list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
+    if(currentStatus === "Sampah"){
+      /* Filter Sampah: tampilkan pesanan ter-trash (semua status) dari
+         trashOrders — kartu mode Sampah (Pulihkan + Hapus Permanen). */
+      if(!trashOrders.length){
+        list.innerHTML = '<p class="muted">Sampah kosong.</p>';
+      } else {
+        list.innerHTML = trashOrders.map(function(o){ return orderCardHtml(o, licensed, true); }).join("");
+        bindOrderList(list);
+      }
     } else {
-      list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed); }).join("");
-      bindOrderList(list);
+      var shown = rest.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
+      if(!shown.length){
+        list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
+      } else {
+        list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed); }).join("");
+        bindOrderList(list);
+      }
     }
+    /* "Pilih semua" hanya relevan bila ada checkbox (bukan di Sampah). */
+    el("selectAllChk").disabled = (currentStatus === "Sampah");
     updateSelectionUI();
   }
 
@@ -502,14 +571,17 @@ async function runMailDiag(){
   }
 }
 
-/* Popup konfirmasi hapus pesanan (pengganti dialog bawaan browser):
+/* Popup konfirmasi PINDAH KE SAMPAH (langkah hapus ke-1, tidak permanen):
    modal hitam-emas seperti popup batal pesanan. ESC / klik backdrop /
-   "Tidak Jadi" / × hanya menutup popup tanpa menghapus. "Tidak Jadi"
+   "Tidak Jadi" / × hanya menutup popup tanpa memindahkan. "Tidak Jadi"
    dapat fokus awal. */
 var delPending = null;
 function openDeleteConfirm(code){
   delPending = code;
-  el("delTitle").textContent = "Hapus pesanan " + code + "?";
+  el("delTitle").textContent = "Pindahkan ke Sampah?";
+  el("delMsg").textContent = "Pesanan " + code + " akan dipindahkan ke Sampah. Kamu bisa memulihkannya dari menu Sampah, atau menghapus permanen dari sana.";
+  el("delBodyText").textContent = "Pesanan tidak langsung hilang — masih bisa dipulihkan selama ada di Sampah.";
+  el("delYes").textContent = "Ya, Pindahkan ke Sampah";
   var m = el("delModal");
   m.classList.add("open"); m.setAttribute("aria-hidden", "false");
   el("delNo").focus();
@@ -529,10 +601,10 @@ async function confirmDeleteYes(){
       body: JSON.stringify({code: code})});
     delete selectedOrders[code];
     updateSelectionUI();
-    showMsg("Pesanan " + code + " sudah dihapus.", "ok");
+    showMsg("Pesanan " + code + " dipindahkan ke Sampah.", "ok");
     loadOrders();
   } catch(e){
-    showMsg("Gagal menghapus pesanan " + code + ": " + e.message, "err");
+    showMsg("Gagal memindahkan pesanan " + code + " ke Sampah: " + e.message, "err");
   } finally {
     btn.disabled = false;
   }
@@ -543,6 +615,60 @@ el("delNo").addEventListener("click", closeDeleteConfirm);
 el("delYes").addEventListener("click", confirmDeleteYes);
 document.addEventListener("keydown", function(e){
   if(e.key === "Escape" && delPending){ closeDeleteConfirm(); }
+});
+
+/* Pulihkan pesanan dari Sampah (tanpa konfirmasi — tidak merusak). */
+async function restoreOrder(code){
+  try {
+    await api("api/admin-restore-order.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({code: code})});
+    showMsg("Pesanan " + code + " sudah dipulihkan dari Sampah.", "ok");
+    loadOrders();
+  } catch(e){
+    showMsg("Gagal memulihkan pesanan " + code + ": " + e.message, "err");
+  }
+}
+
+/* Popup konfirmasi HAPUS PERMANEN dari Sampah (langkah hapus ke-2, tidak
+   bisa dibatalkan). ESC / klik backdrop / "Tidak Jadi" / × hanya menutup
+   popup tanpa menghapus. "Tidak Jadi" dapat fokus awal. */
+var delPermPending = null;
+function openDeletePermanentConfirm(code){
+  delPermPending = code;
+  el("delPermTitle").textContent = "Hapus permanen pesanan " + code + "?";
+  var m = el("delPermModal");
+  m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+  el("delPermNo").focus();
+}
+function closeDeletePermanentConfirm(){
+  var m = el("delPermModal");
+  if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+  delPermPending = null;
+}
+async function confirmDeletePermanentYes(){
+  var code = delPermPending; if(!code) return;
+  var btn = el("delPermYes");
+  closeDeletePermanentConfirm();
+  btn.disabled = true;
+  try {
+    await api("api/admin-delete-permanent.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({code: code})});
+    delete selectedOrders[code];
+    updateSelectionUI();
+    showMsg("Pesanan " + code + " dihapus permanen.", "ok");
+    loadOrders();
+  } catch(e){
+    showMsg("Gagal menghapus permanen pesanan " + code + ": " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+el("delPermClose").addEventListener("click", closeDeletePermanentConfirm);
+el("delPermBackdrop").addEventListener("click", closeDeletePermanentConfirm);
+el("delPermNo").addEventListener("click", closeDeletePermanentConfirm);
+el("delPermYes").addEventListener("click", confirmDeletePermanentYes);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && delPermPending){ closeDeletePermanentConfirm(); }
 });
 
 el("saveTokenBtn").addEventListener("click", function(){
