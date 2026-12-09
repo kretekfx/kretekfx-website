@@ -35,12 +35,15 @@ function mail_text_to_html(string $text): string
 /**
  * Kerangka HTML bermerek Kretek FX.
  * $heading: judul besar di dalam kartu. $innerHtml: isi (HTML aman).
+ * $footerNote: catatan kaki; default Inggris. Email ke owner yang harus
+ * tetap Indonesia mengisi string Indonesianya sendiri.
  */
-function mail_wrap_html(string $heading, string $innerHtml): string
+function mail_wrap_html(string $heading, string $innerHtml, ?string $footerNote = null): string
 {
     $h = mail_escape($heading);
+    $footer = $footerNote ?? 'This is an automated message. If this email only contains a code, please do not reply to it.';
     return '<!DOCTYPE html>'
-        . '<html lang="id"><head><meta charset="utf-8">'
+        . '<html lang="en"><head><meta charset="utf-8">'
         . '<meta name="viewport" content="width=device-width, initial-scale=1">'
         . '<title>' . $h . '</title></head>'
         . '<body style="margin:0;padding:0;background-color:#06070c;font-family:Arial,Helvetica,sans-serif;">'
@@ -63,7 +66,7 @@ function mail_wrap_html(string $heading, string $innerHtml): string
         . '<tr><td style="padding:8px 28px 26px 28px;">'
         . '<div style="border-top:1px solid #2a2f42;padding-top:16px;color:#8a90a3;font-size:12px;line-height:1.6;">'
         . 'Kretek FX &mdash; <a href="https://kretekfx.com" style="color:#d4af37;text-decoration:none;">https://kretekfx.com</a>'
-        . '<br>Email ini dikirim otomatis, mohon tidak dibalas bila hanya berisi kode.'
+        . '<br>' . mail_escape($footer)
         . '</div></td></tr>'
         . '</table></td></tr></table></body></html>';
 }
@@ -72,16 +75,18 @@ function mail_wrap_html(string $heading, string $innerHtml): string
 function mail_otp_html(string $code, string $purpose): string
 {
     $code = preg_replace('/\D+/', '', $code) ?? '';
-    $heading = $purpose === 'login' ? 'Kode Login Kretek FX' : 'Kode Verifikasi Kretek FX';
-    $inner = '<p style="margin:0 0 14px 0;">Halo,</p>'
-        . '<p style="margin:0 0 18px 0;">Kode OTP Kretek FX kamu:</p>'
+    $heading = $purpose === 'login' ? 'Kretek FX Login Code' : 'Kretek FX Verification Code';
+    $codeLabel = $purpose === 'login' ? 'Your Kretek FX login code:' : 'Your Kretek FX verification code:';
+    $inner = '<p style="margin:0 0 14px 0;">Hello,</p>'
+        . '<p style="margin:0 0 18px 0;">' . $codeLabel . '</p>'
         . '<div style="text-align:center;margin:0 0 20px 0;">'
         . '<span style="display:inline-block;background-color:#06070c;border:2px solid #d4af37;border-radius:10px;'
         . 'color:#d4af37;font-size:38px;font-weight:bold;letter-spacing:10px;padding:14px 22px 14px 32px;">'
         . mail_escape($code) . '</span></div>'
-        . '<p style="margin:0 0 14px 0;">Kode ini berlaku <b>10 menit</b> dan hanya bisa dipakai sekali. '
-        . 'Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin Kretek FX.</p>'
-        . '<p style="margin:0;">Kalau kamu tidak meminta kode ini, abaikan email ini.</p>';
+        . '<p style="margin:0 0 14px 0;">This code is valid for <b>10 minutes</b> and can be used only once. '
+        . 'For your security, please do not share this code with anyone, including anyone claiming to be a Kretek FX admin.</p>'
+        . '<p style="margin:0 0 14px 0;">If you did not request this code, you can safely ignore this email.</p>'
+        . '<p style="margin:0;">Best regards,<br>Kretek FX Team</p>';
     return mail_wrap_html($heading, $inner);
 }
 
