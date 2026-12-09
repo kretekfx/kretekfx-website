@@ -132,8 +132,17 @@ function public_customer(array $c): array
  * (teks polos + HTML bermerek); bila tidak, tetap teks polos seperti dulu. */
 function send_mail(string $email, string $subject, string $text, ?string $html = null): bool
 {
+    return send_mail_with_attachment($email, $subject, $text, $html, []);
+}
+
+/** Kirim email dengan lampiran file (dipakai "Kirim File ke Pembeli").
+ * $attachments: daftar ['path' => ..., 'name' => ... (nama tampil),
+ * 'mime' => ...]. Transportasi sama persis dengan send_mail() (mail()
+ * dulu, fallback SMTP) — hanya isi pesannya yang jadi multipart/mixed. */
+function send_mail_with_attachment(string $email, string $subject, string $text, ?string $html, array $attachments): bool
+{
     global $config;
-    $part = mail_multipart($text, $html);
+    $part = mail_multipart_with_attachments($text, $html, $attachments);
     $headers = 'From: ' . ($config['mail_from_name'] ?? 'Kretek FX') . ' <' . $config['mail_from'] . ">\r\n"
         . "Reply-To: " . $config['mail_from'] . "\r\n"
         . $part['headers'];
