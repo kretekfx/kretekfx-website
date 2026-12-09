@@ -90,7 +90,14 @@
       .hero-main h1{margin:8px 0 6px;font-size:34px;line-height:1.12;letter-spacing:-.5px}
       .hero-main p{margin:0 0 16px;opacity:.92;max-width:38ch}
       .hero-main .cta{background:#fff;color:var(--accent-dark);font-weight:700;padding:0 18px;border-radius:4px;min-height:2.5rem}
-      .hero-art{position:absolute;right:6px;bottom:0;width:46%;max-width:340px;opacity:.95}
+      .hero-art{position:absolute;right:14px;bottom:12px;width:44%;max-width:330px;z-index:1}
+      .hero-art img{display:block;width:100%;border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.45),0 0 42px rgba(212,175,55,.22)}
+      .hero-badge{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(8,10,18,.9);border:1px solid rgba(212,175,55,.65);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:heroFloat 3.6s ease-in-out infinite}
+      .hero-badge svg{width:14px;height:14px;flex:0 0 auto;color:#e8c15a}
+      .hero-badge.b1{left:-12px;top:2%}
+      .hero-badge.b2{right:-8px;top:44%;animation-delay:.8s}
+      .hero-badge.b3{left:0;bottom:4%;animation-delay:1.6s}
+      @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
       .hero-dots{position:absolute;left:28px;bottom:14px;display:flex;gap:6px;z-index:2}
       .hero-dots button{width:22px;height:6px;min-height:6px;border-radius:3px;background:rgba(255,255,255,.45);padding:0}
       .hero-dots button.on{background:#fff}
@@ -764,14 +771,12 @@
               <p id="heroText" data-i18n="heroP0">Tidak ada ongkir dan tidak menunggu kurir — kode lisensi + link download tiba 1–5 menit setelah pembayaran.</p>
               <button class="cta" id="heroCta" data-i18n="heroCta">Belanja Sekarang</button>
             </div>
-            <svg class="hero-art" viewBox="0 0 200 150" fill="none" aria-hidden="true">
-              <rect x="118" y="52" width="62" height="52" rx="6" fill="rgba(255,255,255,.22)"/>
-              <path d="M118 66h62" stroke="rgba(255,255,255,.5)" stroke-width="4"/>
-              <rect x="30" y="70" width="52" height="42" rx="6" fill="rgba(255,255,255,.16)"/>
-              <circle cx="150" cy="34" r="17" fill="rgba(255,255,255,.25)"/>
-              <path d="M142 34h16M149 27v14" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
-              <path d="M20 122h160" stroke="rgba(255,255,255,.35)" stroke-width="5" stroke-linecap="round"/>
-            </svg>
+            <div class="hero-art" aria-hidden="true">
+              <img src="assets/phantom-trading.png" alt="PhantomTrading" />
+              <span class="hero-badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span data-i18n="heroBadge1">Lisensi Original</span></span>
+              <span class="hero-badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="heroBadge2">Garansi 30 Hari</span></span>
+              <span class="hero-badge b3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="heroBadge3">Kirim 1–5 Menit</span></span>
+            </div>
             <div class="hero-dots" id="heroDots"></div>
           </div>
           <div class="hero-side">
@@ -1555,6 +1560,9 @@
         heroK0:"Kretek FX — EA & Software Trading Forex",
         heroT0:"Lisensi original, dikirim instan ke email kamu",
         heroP0:"Tidak ada ongkir dan tidak menunggu kurir — kode lisensi + link download tiba 1–5 menit setelah pembayaran.",
+        heroBadge1:"Lisensi Original",
+        heroBadge2:"Garansi 30 Hari",
+        heroBadge3:"Kirim 1–5 Menit",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Toko"},
       en:{
@@ -1787,6 +1795,9 @@
         heroK0:"Digital Software Store",
         heroT0:"Original licenses, delivered instantly to your email",
         heroP0:"No shipping fees and no waiting for couriers — the license code + download link arrives 1–5 minutes after payment.",
+        heroBadge1:"Original Licence",
+        heroBadge2:"30-Day Guarantee",
+        heroBadge3:"Delivered in 1–5 Min",
         chatAdminTab:"CHAT ADMIN",
         waStore:"Store WhatsApp"}
     };
@@ -2020,6 +2031,9 @@
         heroK0:"Kedai Perisian Digital",
         heroT0:"Lesen asli, dihantar segera ke e-mel anda",
         heroP0:"Tiada kos penghantaran dan tidak perlu tunggu kurier — kod lesen + pautan muat turun tiba 1–5 minit selepas pembayaran.",
+        heroBadge1:"Lesen Original",
+        heroBadge2:"Jaminan 30 Hari",
+        heroBadge3:"Dihantar 1–5 Minit",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Kedai"};
     I18N.zh = {
@@ -2252,6 +2266,9 @@
         heroK0:"数字软件商店",
         heroT0:"正版许可证，即时发送到您的邮箱",
         heroP0:"免运费，无需等待快递 — 许可证代码 + 下载链接在付款后 1–5 分钟内到达。",
+        heroBadge1:"正版许可证",
+        heroBadge2:"30天保障",
+        heroBadge3:"1–5分钟送达",
         chatAdminTab:"联系管理员",
         waStore:"商店 WhatsApp"};
     I18N.ja = {
@@ -2484,6 +2501,9 @@
         heroK0:"デジタルソフトウェアストア",
         heroT0:"正規ライセンスをあなたのメールへ即時配送",
         heroP0:"送料も配達待ちも不要 — ライセンスコード＋ダウンロードリンクは支払い後1〜5分で届きます。",
+        heroBadge1:"正規ライセンス",
+        heroBadge2:"30日間保証",
+        heroBadge3:"1〜5分でお届け",
         chatAdminTab:"管理者にチャット",
         waStore:"ストアのWhatsApp"};
     I18N.ko = {
@@ -2716,6 +2736,9 @@
         heroK0:"디지털 소프트웨어 스토어",
         heroT0:"정품 라이선스를 이메일로 즉시 배송",
         heroP0:"배송비도 택배 대기도 없습니다 — 라이선스 코드 + 다운로드 링크가 결제 후 1~5분 안에 도착합니다.",
+        heroBadge1:"정품 라이선스",
+        heroBadge2:"30일 보증",
+        heroBadge3:"1–5분 내 배송",
         chatAdminTab:"관리자에게 채팅",
         waStore:"스토어 WhatsApp"};
     I18N.es = {
@@ -2948,6 +2971,9 @@
         heroK0:"Tienda de software digital",
         heroT0:"Licencias originales, entregadas al instante a tu correo",
         heroP0:"Sin gastos de envío ni esperas — el código de licencia + enlace de descarga llega 1–5 minutos después del pago.",
+        heroBadge1:"Licencia Original",
+        heroBadge2:"Garantía 30 Días",
+        heroBadge3:"Envío en 1–5 Min",
         chatAdminTab:"CHAT CON EL ADMIN",
         waStore:"WhatsApp de la tienda"};
     I18N.fr = {
@@ -3180,6 +3206,9 @@
         heroK0:"Boutique de logiciels numériques",
         heroT0:"Licences originales, livrées instantanément à votre e-mail",
         heroP0:"Pas de frais de port ni d'attente — le code de licence + le lien de téléchargement arrivent 1 à 5 minutes après le paiement.",
+        heroBadge1:"Licence Originale",
+        heroBadge2:"Garantie 30 Jours",
+        heroBadge3:"Livré en 1–5 Min",
         chatAdminTab:"CHAT AVEC L'ADMIN",
         waStore:"WhatsApp de la boutique"};
     I18N.de = {
@@ -3412,6 +3441,9 @@
         heroK0:"Digitaler Software-Shop",
         heroT0:"Originale Lizenzen, sofort an Ihre E-Mail geliefert",
         heroP0:"Keine Versandkosten und kein Warten auf Kuriere — Lizenzcode + Download-Link kommen 1–5 Minuten nach der Zahlung.",
+        heroBadge1:"Original-Lizenz",
+        heroBadge2:"30-Tage-Garantie",
+        heroBadge3:"Versand in 1–5 Min",
         chatAdminTab:"ADMIN-CHAT",
         waStore:"WhatsApp des Shops"};
     I18N.pt = {
@@ -3644,6 +3676,9 @@
         heroK0:"Loja de Software Digital",
         heroT0:"Licenças originais, entregues instantaneamente ao seu e-mail",
         heroP0:"Sem frete e sem esperar entregador — o código de licença + link de download chega 1–5 minutos após o pagamento.",
+        heroBadge1:"Licença Original",
+        heroBadge2:"Garantia de 30 Dias",
+        heroBadge3:"Envio em 1–5 Min",
         chatAdminTab:"CHAT COM O ADMIN",
         waStore:"WhatsApp da loja"};
     I18N.ar = {
@@ -3876,6 +3911,9 @@
         heroK0:"متجر البرامج الرقمية",
         heroT0:"تراخيص أصلية تُسلّم فورًا إلى بريدك الإلكتروني",
         heroP0:"بدون رسوم شحن وبدون انتظار شركات التوصيل — يصل رمز الترخيص + رابط التنزيل خلال 1–5 دقائق بعد الدفع.",
+        heroBadge1:"ترخيص أصلي",
+        heroBadge2:"ضمان 30 يومًا",
+        heroBadge3:"التسليم خلال 1–5 دقائق",
         chatAdminTab:"محادثة المشرف",
         waStore:"واتساب المتجر"};
     I18N.hi = {
@@ -4108,6 +4146,9 @@
         heroK0:"डिजिटल सॉफ़्टवेयर स्टोर",
         heroT0:"मूल लाइसेंस, तुरंत आपके ईमेल पर वितरित",
         heroP0:"कोई शिपिंग शुल्क नहीं और कूरियर का इंतज़ार नहीं — लाइसेंस कोड + डाउनलोड लिंक भुगतान के 1–5 मिनट बाद आ जाता है।",
+        heroBadge1:"असली लाइसेंस",
+        heroBadge2:"30 दिन की गारंटी",
+        heroBadge3:"1–5 मिनट में डिलीवरी",
         chatAdminTab:"एडमिन से चैट",
         waStore:"स्टोर WhatsApp"};
     I18N.ru = {
@@ -4340,6 +4381,9 @@
         heroK0:"Магазин цифрового ПО",
         heroT0:"Оригинальные лицензии с мгновенной доставкой на ваш e-mail",
         heroP0:"Без платы за доставку и ожидания курьера — код лицензии + ссылка на скачивание приходят через 1–5 минут после оплаты.",
+        heroBadge1:"Оригинальная лицензия",
+        heroBadge2:"Гарантия 30 дней",
+        heroBadge3:"Доставка за 1–5 мин",
         chatAdminTab:"ЧАТ С АДМИНОМ",
         waStore:"WhatsApp магазина"};
     I18N.th = {
@@ -4584,6 +4628,9 @@
         heroK0:"ร้านซอฟต์แวร์ดิจิทัล",
         heroT0:"ใบอนุญาตแท้ ส่งทันทีถึงอีเมลของคุณ",
         heroP0:"ไม่มีค่าจัดส่งและไม่ต้องรอพนักงานส่งของ — รหัสใบอนุญาต + ลิงก์ดาวน์โหลดจะมาถึงภายใน 1–5 นาทีหลังชำระเงิน",
+        heroBadge1:"ลิขสิทธิ์แท้",
+        heroBadge2:"รับประกัน 30 วัน",
+        heroBadge3:"จัดส่งใน 1–5 นาที",
         chatAdminTab:"แชทกับแอดมิน",
         waStore:"WhatsApp ของร้าน"};
     I18N.vi = {
@@ -4828,6 +4875,9 @@
         heroK0:"Cửa hàng Phần mềm Kỹ thuật số",
         heroT0:"Giấy phép chính hãng, giao ngay đến email của bạn",
         heroP0:"Không phí vận chuyển và không cần chờ người giao hàng — mã giấy phép + liên kết tải xuống sẽ đến trong 1–5 phút sau khi thanh toán.",
+        heroBadge1:"Giấy phép chính hãng",
+        heroBadge2:"Bảo hành 30 ngày",
+        heroBadge3:"Giao trong 1–5 phút",
         chatAdminTab:"CHAT VỚI QUẢN TRỊ VIÊN",
         waStore:"WhatsApp cửa hàng"};
     I18N.tr = {
@@ -5072,6 +5122,9 @@
         heroK0:"Dijital Yazılım Mağazası",
         heroT0:"Orijinal lisanslar e-postanıza anında teslim edilir",
         heroP0:"Kargo ücreti yok ve kurye beklemek yok — lisans kodu + indirme bağlantısı ödemeden 1–5 dakika sonra ulaşır.",
+        heroBadge1:"Orijinal Lisans",
+        heroBadge2:"30 Gün Garanti",
+        heroBadge3:"1–5 Dakikada Teslim",
         chatAdminTab:"YÖNETİCİ İLE SOHBET",
         waStore:"Mağaza WhatsApp"};
     I18N.nl = {
@@ -5316,6 +5369,9 @@
         heroK0:"Digitale Softwarewinkel",
         heroT0:"Originele licenties, direct geleverd in je e-mail",
         heroP0:"Geen verzendkosten en geen wachten op koeriers — de licentiecode + downloadlink arriveert 1–5 minuten na betaling.",
+        heroBadge1:"Originele Licentie",
+        heroBadge2:"30 Dagen Garantie",
+        heroBadge3:"Levering in 1–5 Min",
         chatAdminTab:"CHAT MET ADMIN",
         waStore:"WhatsApp van de winkel"};
     I18N.it = {
@@ -5560,6 +5616,9 @@
         heroK0:"Negozio di Software Digitale",
         heroT0:"Licenze originali, consegnate istantaneamente alla tua email",
         heroP0:"Nessuna spesa di spedizione e nessuna attesa per il corriere — il codice di licenza + link per il download arriva 1–5 minuti dopo il pagamento.",
+        heroBadge1:"Licenza Originale",
+        heroBadge2:"Garanzia 30 Giorni",
+        heroBadge3:"Consegna in 1–5 Min",
         chatAdminTab:"CHAT CON L'ADMIN",
         waStore:"WhatsApp del negozio"};
     I18N.fil = {
@@ -5804,6 +5863,9 @@
         heroK0:"Digital Software Store",
         heroT0:"Orihinal na lisensya, agad na ipinapadala sa iyong email",
         heroP0:"Walang shipping fee at hindi na kailangang maghintay ng courier — ang license code + download link ay darating sa loob ng 1–5 minuto pagkatapos ng bayad.",
+        heroBadge1:"Orihinal na Lisensya",
+        heroBadge2:"30-Araw na Garantiya",
+        heroBadge3:"Padala sa 1–5 Minuto",
         chatAdminTab:"CHAT SA ADMIN",
         waStore:"WhatsApp ng Tindahan"};
     var CAT_TR = {
