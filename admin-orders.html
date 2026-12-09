@@ -46,6 +46,10 @@
   .lic-item:last-child{border-bottom:0}
   .check-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9aa0b0;cursor:pointer;user-select:none;white-space:nowrap}
   .check-wrap input{width:18px;height:18px;accent-color:#d4af37;cursor:pointer}
+  /* Bar filter status horizontal ala pill profil: sejajar kiri-kanan; di HP boleh di-scroll ke samping supaya label tidak terpotong. */
+  .filter-pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+  .filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #3a4157;border-radius:10px;background:#10131d;color:#9aa0b0;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .filter-pill.on{background:rgba(212,175,55,.14);color:#d4af37;border-color:#d4af37}
   .send-recip{padding:6px 0;border-bottom:1px solid #1e2436;font-size:14px}
   .send-recip:last-child{border-bottom:0}
   .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
@@ -78,13 +82,13 @@
     <h2>2. Pesanan</h2>
     <div class="row">
       <div>
-        <label for="statusFilter">Filter status</label>
-        <select id="statusFilter">
-          <option value="Semua">Semua</option>
-          <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
-          <option value="Lunas">Lunas</option>
-          <option value="Dibatalkan">Dibatalkan</option>
-        </select>
+        <label>Filter status</label>
+        <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
+          <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
+          <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
+          <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
+          <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
+        </div>
       </div>
       <div>
         <label>&nbsp;</label>
@@ -134,6 +138,7 @@ var token = sessionStorage.getItem(TOKEN_KEY) || "";
 var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
 var licensedMap = {};
 var selectedOrders = {}; // kode pesanan -> {code, name, email, member} (penerima file tercentang)
+var currentStatus = "Semua"; // filter status aktif (pill yang terpilih)
 
 function el(id){ return document.getElementById(id); }
 function showMsg(text, kind){
@@ -189,7 +194,7 @@ function fillLicKeyOptions(extraKeys){
 async function loadOrders(){
   el("ordersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
   try {
-    var status = el("statusFilter").value;
+    var status = currentStatus;
     var data = await api("api/admin-orders.php?status=" + encodeURIComponent(status), {headers: headers()});
     await loadLicenses();
     fillLicKeyOptions(data.product_keys_in_orders || []);
@@ -399,7 +404,13 @@ el("saveTokenBtn").addEventListener("click", function(){
   loadSendHistory();
 });
 el("refreshBtn").addEventListener("click", loadOrders);
-el("statusFilter").addEventListener("change", loadOrders);
+el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
+  btn.addEventListener("click", function(){
+    currentStatus = btn.getAttribute("data-status");
+    el("statusFilter").querySelectorAll(".filter-pill").forEach(function(b){ b.classList.toggle("on", b === btn); });
+    loadOrders();
+  });
+});
 el("selectAllChk").addEventListener("change", function(){
   var boxes = el("ordersList").querySelectorAll(".order-check");
   var on = el("selectAllChk").checked;
