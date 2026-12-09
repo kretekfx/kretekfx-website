@@ -86,10 +86,59 @@ function mail_otp_html(string $code, string $purpose): string
 }
 
 /**
- * Bangun pesan multipart/alternative (teks polos + HTML) atau teks polos saja.
- * Mengembalikan ['headers' => ..., 'body' => ...] siap kirim ke mail()/SMTP.
- * $text dan $html harus memakai \r\n sebagai pemisah baris.
+ * Bangun pesan multipart/mixed: isi (teks polos + HTML, seperti
+ * mail_multipart) + lampiran file. Dipakai untuk mengirim file ke pembeli.
+ * $attachments: daftar ['path' => ..., 'name' => ... (nama tampil),
+ * 'mime' => ...]. Nama file dibersihkan dari CR/LF/quote supaya tidak bisa
+ * merusak header. File yang tidak bisa dibaca dilewati diam-diam.
+ * Tanpa lampiran, hasilnya sama persis dengan mail_multipart().
  */
+function mail_multipart_with_attachments(string $text, ?string $html, array $attachments): array
+{
+    $alt = mail_multipart($text, $html);
+    $attachments = array_values(array_filter($attachments, function ($a) {
+        return is_array($a) && !empty($a['path']) && is_file($a['path']) && is_readable($a['path']);
+    }));
+    if (!$attachments) {
+        return $alt;
+    }
+    $mixed = 'kfxm_' . bin2hex(random_bytes(12));
+    $isAlt = str_contains($alt['headers'], 'multipart/alternative');
+    if ($isAlt) {
+        preg_match('/boundary="([^"]+)"/', $alt['headers'], $m);
+        $altBoundary = $m[1] ?? '';
+        $innerHead = 'Content-Type: multipart/alternative; boundary="' . $altBoundary . "\"\r\n";
+        $innerBody = $alt['body'];
+    } else {
+        $innerHead = "Content-Type: text/plain; charset=utf-8\r\n\r\n";
+        $innerBody = $alt['body'] . "\r\n";
+    }
+    $body = '--' . $mixed . "\r\n" . $innerHead . "\r\n" . $innerBody . "\r\n";
+    foreach ($attachments as $a) {
+        $data = file_get_contents($a['path']);
+        if ($data === false) {
+            continue;
+        }
+        $name = preg_replace('/[\r\n"\\\\]/', '_', (string) ($a['name'] ?? basename($a['path'])));
+        $mime = (string) ($a['mime'] ?? 'application/octet-stream');
+        if (!preg_match('#^[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*/[A-Za-z0-9][A-Za-z0-9!#$&^_.+-]*$#', $mime)) {
+            $mime = 'application/octet-stream';
+        }
+        $body .= '--' . $mixed . "\r\n"
+            . 'Content-Type: ' . $mime . '; name="' . $name . "\"\r\n"
+            . "Content-Transfer-Encoding: base64\r\n"
+            . 'Content-Disposition: attachment; filename="' . $name . "\"\r\n"
+            . "\r\n"
+            . chunk_split(base64_encode($data), 76, "\r\n")
+            . "\r\n";
+    }
+    $body .= '--' . $mixed . "--\r\n";
+    return [
+        'headers' => "MIME-Version: 1.0\r\n"
+            . 'Content-Type: multipart/mixed; boundary="' . $mixed . "\"\r\n",
+        'body' => $body,
+    ];
+}
 function mail_multipart(string $text, ?string $html): array
 {
     if ($html === null || trim($html) === '') {
