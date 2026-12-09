@@ -122,6 +122,7 @@ function public_customer(array $c): array
         'email' => $c['email'],
         'whatsapp' => $c['whatsapp'],
         'email_verified_at' => $c['email_verified_at'] ?? null,
+        'created_at' => $c['created_at'] ?? null,
     ];
 }
 
