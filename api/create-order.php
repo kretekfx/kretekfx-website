@@ -63,7 +63,7 @@ try {
 // Gagal kirim juga tidak boleh menggagalkan pesanan.
 try {
     $tgBase = trim((string) ($config['telegram_api_base'] ?? ''));
-    notify_telegram_new_order($code, $name, $items, $total, $currency, mb_substr($payment, 0, 60), $config, $tgBase !== '' ? $tgBase : null);
+    notify_telegram_new_order($code, $name, $items, $total, $currency, mb_substr($payment, 0, 60), $config, $email, clean_wa($wa), $tgBase !== '' ? $tgBase : null);
 } catch (Throwable $e) {
     error_log('KretekFX notify telegram failed for ' . $code . ': ' . $e->getMessage());
 }
