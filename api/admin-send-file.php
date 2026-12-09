@@ -145,18 +145,18 @@ foreach ($codes as $code) {
     foreach ($items as $it) {
         $itemLines[] = '- ' . ($it['name'] ?? 'Produk') . ' ×' . (int) ($it['qty'] ?? 1);
     }
-    $text = 'Halo ' . $order['name'] . ",\n\n"
-        . "Berikut file untuk pesanan kamu $code di Kretek FX.\n\n"
+    $text = 'Dear ' . $order['name'] . ",\n\n"
+        . "Please find attached the file for your order $code.\n\n"
         . "File: $safeName\n"
-        . "Produk pesanan:\n" . implode("\n", $itemLines) . "\n\n"
-        . "Simpan file ini baik-baik. Bila file berupa software, ikuti panduan instalasi yang ada di dalamnya atau yang sudah kami kirim sebelumnya.\n\n"
-        . "Butuh bantuan aktivasi? Balas email ini atau hubungi admin lewat chat di kretekfx.com, email kretekfx@gmail.com, atau komunitas Telegram t.me/KretekFX.\n\n"
-        . 'Kretek FX — ' . ($config['site_url'] ?? 'https://kretekfx.com');
-    $html = mail_wrap_html('File Pesanan ' . $code . ' — Kretek FX', mail_text_to_html($text));
+        . "Products in this order:\n" . implode("\n", $itemLines) . "\n\n"
+        . "Please keep this file safe. If it is software, please follow the installation guide included in the file or the one we shared with you earlier.\n\n"
+        . "Need help with activation? Simply reply to this email, or reach our team via live chat at kretekfx.com, email kretekfx@gmail.com, or our Telegram community at t.me/KretekFX.\n\n"
+        . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com');
+    $html = mail_wrap_html('Order File ' . $code . ' — Kretek FX', mail_text_to_html($text));
     try {
         $ok = send_mail_with_attachment(
             $order['email'],
-            'File Pesanan ' . $code . ' — Kretek FX',
+            'Order File ' . $code . ' — Kretek FX',
             $text,
             $html,
             [['path' => $dest, 'name' => $safeName, 'mime' => $mime]]
