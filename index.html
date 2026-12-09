@@ -95,12 +95,6 @@
       .hero-shield{position:absolute;right:16px;top:44%;transform:translateY(-50%);height:min(78%,240px);aspect-ratio:1/1;z-index:0;pointer-events:none}
       .hero-shield svg{display:block;width:100%;height:100%}
       .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(4,6,11,.94) 0%,rgba(4,6,11,.88) 40%,rgba(4,6,11,.62) 68%,rgba(4,6,11,.45) 100%)}
-      .hero-badges{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-      .hero-badge{display:flex;align-items:center;gap:6px;background:rgba(8,10,18,.9);border:1px solid rgba(212,175,55,.65);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:heroFloat 3.6s ease-in-out infinite}
-      .hero-badge svg{width:14px;height:14px;flex:0 0 auto;color:#e8c15a}
-      .hero-badge.b2{animation-delay:.8s}
-      .hero-badge.b3{animation-delay:1.6s}
-      @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
       .hero-dots{position:absolute;left:28px;bottom:14px;display:flex;gap:6px;z-index:2}
       .hero-dots button{width:22px;height:6px;min-height:6px;border-radius:3px;background:rgba(255,255,255,.45);padding:0}
       .hero-dots button.on{background:#fff}
@@ -454,7 +448,6 @@
       .account-menu.open{display:block}
       .account-menu button{display:flex;width:100%;text-align:left;padding:10px 12px;border-radius:7px;color:var(--text);font-weight:600;font-size:13.5px;min-height:0}
       .account-menu button:hover{background:var(--surface-2);color:var(--gold-2)}
-      .account-menu .am-email{display:block;padding:8px 12px 4px;color:var(--text-2);font-size:12.5px;word-break:break-word}
       .auth-switch{text-align:center;margin:14px 0 0}
       .auth-switch + .auth-switch{margin-top:8px}
       .otp-step{text-align:center;color:var(--gold-2);font-weight:800;font-size:12.5px;letter-spacing:.05em;margin:0 0 12px}
@@ -503,7 +496,6 @@
         .hero-main .txt{max-width:100%;padding:20px}
         .hero-main h1{font-size:25px}
         .hero-art{display:none}
-        .hero-badges{display:none}
         .hero-dots{left:20px}
         .shortcuts{grid-template-columns:repeat(4,1fr)}
         .grid{grid-template-columns:repeat(2,1fr);padding:12px 10px 4px}
@@ -584,6 +576,16 @@
       .hero-banner img{display:block;width:100%;height:auto}
       .hero-banner-cap{padding:16px 24px 20px;background:linear-gradient(180deg,#0a0c14,#101527);border-top:1px solid rgba(212,175,55,.35)}
       .hero-banner-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:0}
+      .hero-banner-cap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 24px 16px}
+      .hb-info{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+      .hb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(212,175,55,.45);border-radius:20px;background:rgba(212,175,55,.08);color:var(--gold-2);font-size:13px;font-weight:700;white-space:nowrap}
+      .hb-chip b{color:#fff}
+      /* Potong ruang gelap kosong di bawah gambar banner (desktop): tagline berakhir
+         di baris ~735/912, jadi frame 2736/800 menampilkan gambar utuh sampai baris 800 */
+      @media (min-width:641px){
+        .hero-banner-media{aspect-ratio:2736/800;overflow:hidden}
+        .hero-banner-media img{width:100%;height:100%;object-fit:cover;object-position:center top}
+      }
       .hb-btn{border-radius:6px;font-weight:800;padding:0 20px;min-height:2.8rem;display:inline-flex;align-items:center;gap:8px}
       .hb-gold{background:var(--gold);color:var(--ink-on-gold)}
       .hb-gold:hover{background:var(--gold-2)}
@@ -597,8 +599,9 @@
         .logo img{width:38px;height:38px}
         .head-actions{flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%}
         .copytrade-btn{min-height:2.5rem;padding:0 9px;font-size:12.5px;gap:5px}
-        .hero-banner-cap{padding:14px 16px 16px}
+        .hero-banner-cap{padding:14px 16px 16px;flex-direction:column;align-items:stretch}
         .hb-btn{flex:1;justify-content:center}
+        .hb-info{justify-content:flex-start}
       }
       @media (prefers-reduced-motion: reduce){
         html{scroll-behavior:auto}
@@ -680,7 +683,7 @@
                 <span id="loginLabel" data-i18n="login">Daftar / Masuk</span>
               </button>
               <div class="account-menu" id="accountMenu" role="menu" aria-label="Menu akun">
-                <span class="am-email" id="accountEmail"></span>
+                <button type="button" id="menuProfileBtn" role="menuitem" data-i18n="profileW">Profil</button>
                 <button type="button" id="menuOrdersBtn" role="menuitem" data-i18n="ordersW">Pesanan Saya</button>
                 <button type="button" id="menuLogoutBtn" role="menuitem" data-i18n="logoutW">Keluar</button>
               </div>
@@ -724,6 +727,10 @@
             <div class="hero-banner-ctas">
               <button class="hb-btn hb-gold" id="bannerShopBtn" type="button" data-i18n="viewProducts">Lihat Produk</button>
               <a class="hb-btn hb-outline" href="https://t.me/KretekFX" target="_blank" rel="noopener" data-i18n-html="copyTradeFreeHtml">Copy Trade <span class="free-pill">GRATIS</span></a>
+            </div>
+            <div class="hb-info">
+              <span class="hb-chip">PhantomTrading • <b>$3,000</b>&nbsp;Lifetime</span>
+              <span class="hb-chip" data-i18n="shipBadge">⚡ Kirim Instan via Email</span>
             </div>
           </div>
         </section>
@@ -805,11 +812,6 @@
               <h1 id="heroTitle" data-i18n="heroT0">Lisensi original, dikirim instan ke email kamu</h1>
               <p id="heroText" data-i18n="heroP0">Tidak ada ongkir dan tidak menunggu kurir — kode lisensi + link download tiba 1–5 menit setelah pembayaran.</p>
               <button class="cta" id="heroCta" data-i18n="heroCta">Belanja Sekarang</button>
-            </div>
-            <div class="hero-badges" aria-hidden="true">
-              <span class="hero-badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span data-i18n="heroBadge1">Lisensi Original</span></span>
-              <span class="hero-badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="heroBadge2">Garansi 30 Hari</span></span>
-              <span class="hero-badge b3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="heroBadge3">Kirim 1–5 Menit</span></span>
             </div>
             <div class="hero-dots" id="heroDots"></div>
           </div>
@@ -1475,6 +1477,13 @@
         ordLoading:"Memuat pesanan…",
         ordPayLbl:"Pembayaran: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Batalkan Pesanan",
+        ordCancelConfirm:"Yakin mau batalkan pesanan {code}? Pesanan yang dibatalkan tidak bisa dikembalikan.",
+        ordCancelOk:"Pesanan {code} berhasil dibatalkan.",
+        ordCancelPaid:"Pesanan ini sudah lunas dan tidak bisa dibatalkan. Hubungi admin bila ada masalah.",
+        ordCancelDone:"Pesanan ini sudah dibatalkan sebelumnya.",
+        ordCancelNotFound:"Pesanan tidak ditemukan.",
+        ordCancelFail:"Pesanan gagal dibatalkan. Coba lagi ya.",
         ordSub:"Riwayat pesanan di akun ini (termasuk pesanan tamu dengan email yang sama).",
         otpLoginLink:"Masuk dengan kode OTP email",
         otpLoginNote:"Kami kirim kode 6 digit ke email kamu — tanpa password.",
@@ -1520,6 +1529,7 @@
        
         stPaid:"Lunas",
         stWait:"Menunggu Pembayaran",
+        stCancelled:"Dibatalkan",
         stockOutToast:"Maaf, stok produk ini habis.",
         stockOutW:"Stok Habis",
         tabLogin:"Masuk",
@@ -1587,9 +1597,6 @@
         heroK0:"Kretek FX — EA & Software Trading Forex",
         heroT0:"Lisensi original, dikirim instan ke email kamu",
         heroP0:"Tidak ada ongkir dan tidak menunggu kurir — kode lisensi + link download tiba 1–5 menit setelah pembayaran.",
-        heroBadge1:"Lisensi Original",
-        heroBadge2:"Garansi 30 Hari",
-        heroBadge3:"Kirim 1–5 Menit",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Toko"},
       en:{
@@ -1709,6 +1716,13 @@
         ordLoading:"Loading orders…",
         ordPayLbl:"Payment: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Cancel Order",
+        ordCancelConfirm:"Are you sure you want to cancel order {code}? A cancelled order cannot be restored.",
+        ordCancelOk:"Order {code} has been cancelled.",
+        ordCancelPaid:"This order is already paid and cannot be cancelled. Please contact admin if there is a problem.",
+        ordCancelDone:"This order has already been cancelled.",
+        ordCancelNotFound:"Order not found.",
+        ordCancelFail:"Failed to cancel the order. Please try again.",
         ordSub:"Order history for this account (including guest orders with the same email).",
         otpLoginLink:"Log in with an email OTP code",
         otpLoginNote:"We send a 6-digit code to your email — no password needed.",
@@ -1754,6 +1768,7 @@
        
         stPaid:"Paid",
         stWait:"Awaiting Payment",
+        stCancelled:"Cancelled",
         stockOutToast:"Sorry, this product is out of stock.",
         stockOutW:"Out of Stock",
         tabLogin:"Log In",
@@ -1821,9 +1836,6 @@
         heroK0:"Digital Software Store",
         heroT0:"Original licenses, delivered instantly to your email",
         heroP0:"No shipping fees and no waiting for couriers — the license code + download link arrives 1–5 minutes after payment.",
-        heroBadge1:"Original Licence",
-        heroBadge2:"30-Day Guarantee",
-        heroBadge3:"Delivered in 1–5 Min",
         chatAdminTab:"CHAT ADMIN",
         waStore:"Store WhatsApp"}
     };
@@ -1944,6 +1956,13 @@
         ordLoading:"Memuat pesanan…",
         ordPayLbl:"Pembayaran: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Batalkan Pesanan",
+        ordCancelConfirm:"Yakin mahu batalkan pesanan {code}? Pesanan yang dibatalkan tidak boleh dikembalikan.",
+        ordCancelOk:"Pesanan {code} berjaya dibatalkan.",
+        ordCancelPaid:"Pesanan ini sudah dibayar dan tidak boleh dibatalkan. Hubungi admin jika ada masalah.",
+        ordCancelDone:"Pesanan ini sudah dibatalkan sebelum ini.",
+        ordCancelNotFound:"Pesanan tidak dijumpai.",
+        ordCancelFail:"Gagal membatalkan pesanan. Cuba lagi.",
         ordSub:"Sejarah pesanan dalam akaun ini (termasuk pesanan tetamu dengan e-mel yang sama).",
         otpLoginLink:"Log masuk dengan kod OTP e-mel",
         otpLoginNote:"Kami hantar kod 6 digit ke e-mel anda — tanpa kata laluan.",
@@ -1989,6 +2008,7 @@
        
         stPaid:"Dibayar",
         stWait:"Menunggu Pembayaran",
+        stCancelled:"Dibatalkan",
         stockOutToast:"Maaf, stok produk ini habis.",
         stockOutW:"Stok Habis",
         tabLogin:"Log Masuk",
@@ -2056,9 +2076,6 @@
         heroK0:"Kedai Perisian Digital",
         heroT0:"Lesen asli, dihantar segera ke e-mel anda",
         heroP0:"Tiada kos penghantaran dan tidak perlu tunggu kurier — kod lesen + pautan muat turun tiba 1–5 minit selepas pembayaran.",
-        heroBadge1:"Lesen Original",
-        heroBadge2:"Jaminan 30 Hari",
-        heroBadge3:"Dihantar 1–5 Minit",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Kedai"};
     I18N.zh = {
@@ -2178,6 +2195,13 @@
         ordLoading:"正在加载订单…",
         ordPayLbl:"付款方式：",
         ordStatusLbl:"状态：",
+        ordCancel:"取消订单",
+        ordCancelConfirm:"确定要取消订单 {code} 吗？取消后无法恢复。",
+        ordCancelOk:"订单 {code} 已取消。",
+        ordCancelPaid:"该订单已付款，无法取消。如有问题请联系客服。",
+        ordCancelDone:"该订单已被取消。",
+        ordCancelNotFound:"未找到订单。",
+        ordCancelFail:"取消订单失败，请重试。",
         ordSub:"此账户的订单记录（包括使用同一邮箱的访客订单）。",
         otpLoginLink:"使用邮箱 OTP 验证码登录",
         otpLoginNote:"我们会向您的邮箱发送 6 位验证码——无需密码。",
@@ -2223,6 +2247,7 @@
        
         stPaid:"已付款",
         stWait:"等待付款",
+        stCancelled:"已取消",
         stockOutToast:"抱歉，该产品已售罄。",
         stockOutW:"已售罄",
         tabLogin:"登录",
@@ -2290,9 +2315,6 @@
         heroK0:"数字软件商店",
         heroT0:"正版许可证，即时发送到您的邮箱",
         heroP0:"免运费，无需等待快递 — 许可证代码 + 下载链接在付款后 1–5 分钟内到达。",
-        heroBadge1:"正版许可证",
-        heroBadge2:"30天保障",
-        heroBadge3:"1–5分钟送达",
         chatAdminTab:"联系管理员",
         waStore:"商店 WhatsApp"};
     I18N.ja = {
@@ -2412,6 +2434,13 @@
         ordLoading:"注文を読み込み中…",
         ordPayLbl:"支払い方法：",
         ordStatusLbl:"ステータス：",
+        ordCancel:"注文をキャンセル",
+        ordCancelConfirm:"注文 {code} をキャンセルしますか？キャンセルした注文は元に戻せません。",
+        ordCancelOk:"注文 {code} をキャンセルしました。",
+        ordCancelPaid:"この注文は支払い済みのためキャンセルできません。問題がある場合は管理者にご連絡ください。",
+        ordCancelDone:"この注文はすでにキャンセルされています。",
+        ordCancelNotFound:"注文が見つかりません。",
+        ordCancelFail:"注文のキャンセルに失敗しました。もう一度お試しください。",
         ordSub:"このアカウントの注文履歴（同じメールアドレスのゲスト注文を含む）。",
         otpLoginLink:"メールOTPコードでログイン",
         otpLoginNote:"6桁のコードをメールに送信します——パスワードは不要です。",
@@ -2457,6 +2486,7 @@
        
         stPaid:"支払い済み",
         stWait:"支払い待ち",
+        stCancelled:"キャンセル済み",
         stockOutToast:"申し訳ありません、この商品は在庫切れです。",
         stockOutW:"在庫切れ",
         tabLogin:"ログイン",
@@ -2524,9 +2554,6 @@
         heroK0:"デジタルソフトウェアストア",
         heroT0:"正規ライセンスをあなたのメールへ即時配送",
         heroP0:"送料も配達待ちも不要 — ライセンスコード＋ダウンロードリンクは支払い後1〜5分で届きます。",
-        heroBadge1:"正規ライセンス",
-        heroBadge2:"30日間保証",
-        heroBadge3:"1〜5分でお届け",
         chatAdminTab:"管理者にチャット",
         waStore:"ストアのWhatsApp"};
     I18N.ko = {
@@ -2646,6 +2673,13 @@
         ordLoading:"주문을 불러오는 중…",
         ordPayLbl:"결제 방법: ",
         ordStatusLbl:"상태: ",
+        ordCancel:"주문 취소",
+        ordCancelConfirm:"주문 {code}을(를) 취소하시겠습니까? 취소한 주문은 복구할 수 없습니다.",
+        ordCancelOk:"주문 {code}이(가) 취소되었습니다.",
+        ordCancelPaid:"이 주문은 이미 결제되어 취소할 수 없습니다. 문제가 있으면 관리자에게 문의하세요.",
+        ordCancelDone:"이 주문은 이미 취소되었습니다.",
+        ordCancelNotFound:"주문을 찾을 수 없습니다.",
+        ordCancelFail:"주문 취소에 실패했습니다. 다시 시도해 주세요.",
         ordSub:"이 계정의 주문 내역(동일 이메일의 비회원 주문 포함).",
         otpLoginLink:"이메일 OTP 코드로 로그인",
         otpLoginNote:"6자리 코드를 이메일로 보내드립니다 — 비밀번호가 필요 없습니다.",
@@ -2691,6 +2725,7 @@
        
         stPaid:"결제 완료",
         stWait:"결제 대기",
+        stCancelled:"취소됨",
         stockOutToast:"죄송합니다. 이 상품은 품절되었습니다.",
         stockOutW:"품절",
         tabLogin:"로그인",
@@ -2758,9 +2793,6 @@
         heroK0:"디지털 소프트웨어 스토어",
         heroT0:"정품 라이선스를 이메일로 즉시 배송",
         heroP0:"배송비도 택배 대기도 없습니다 — 라이선스 코드 + 다운로드 링크가 결제 후 1~5분 안에 도착합니다.",
-        heroBadge1:"정품 라이선스",
-        heroBadge2:"30일 보증",
-        heroBadge3:"1–5분 내 배송",
         chatAdminTab:"관리자에게 채팅",
         waStore:"스토어 WhatsApp"};
     I18N.es = {
@@ -2880,6 +2912,13 @@
         ordLoading:"Cargando pedidos…",
         ordPayLbl:"Pago: ",
         ordStatusLbl:"Estado: ",
+        ordCancel:"Cancelar pedido",
+        ordCancelConfirm:"¿Seguro que quieres cancelar el pedido {code}? Un pedido cancelado no se puede recuperar.",
+        ordCancelOk:"El pedido {code} ha sido cancelado.",
+        ordCancelPaid:"Este pedido ya está pagado y no se puede cancelar. Contacta con el administrador si hay algún problema.",
+        ordCancelDone:"Este pedido ya fue cancelado.",
+        ordCancelNotFound:"Pedido no encontrado.",
+        ordCancelFail:"No se pudo cancelar el pedido. Inténtalo de nuevo.",
         ordSub:"Historial de pedidos de esta cuenta (incluidos los pedidos de invitado con el mismo correo).",
         otpLoginLink:"Iniciar sesión con un código OTP por correo",
         otpLoginNote:"Te enviamos un código de 6 dígitos a tu correo, sin contraseña.",
@@ -2925,6 +2964,7 @@
        
         stPaid:"Pagado",
         stWait:"Esperando el pago",
+        stCancelled:"Cancelado",
         stockOutToast:"Lo sentimos, este producto está agotado.",
         stockOutW:"Agotado",
         tabLogin:"Iniciar sesión",
@@ -2992,9 +3032,6 @@
         heroK0:"Tienda de software digital",
         heroT0:"Licencias originales, entregadas al instante a tu correo",
         heroP0:"Sin gastos de envío ni esperas — el código de licencia + enlace de descarga llega 1–5 minutos después del pago.",
-        heroBadge1:"Licencia Original",
-        heroBadge2:"Garantía 30 Días",
-        heroBadge3:"Envío en 1–5 Min",
         chatAdminTab:"CHAT CON EL ADMIN",
         waStore:"WhatsApp de la tienda"};
     I18N.fr = {
@@ -3114,6 +3151,13 @@
         ordLoading:"Chargement des commandes…",
         ordPayLbl:"Paiement : ",
         ordStatusLbl:"Statut : ",
+        ordCancel:"Annuler la commande",
+        ordCancelConfirm:"Voulez-vous vraiment annuler la commande {code} ? Une commande annulée ne peut pas être restaurée.",
+        ordCancelOk:"La commande {code} a été annulée.",
+        ordCancelPaid:"Cette commande est déjà payée et ne peut pas être annulée. Contactez l'administrateur en cas de problème.",
+        ordCancelDone:"Cette commande a déjà été annulée.",
+        ordCancelNotFound:"Commande introuvable.",
+        ordCancelFail:"Échec de l'annulation de la commande. Veuillez réessayer.",
         ordSub:"Historique des commandes de ce compte (y compris les commandes invité avec le même e-mail).",
         otpLoginLink:"Se connecter avec un code OTP par e-mail",
         otpLoginNote:"Nous envoyons un code à 6 chiffres à votre e-mail — sans mot de passe.",
@@ -3159,6 +3203,7 @@
        
         stPaid:"Payé",
         stWait:"En attente de paiement",
+        stCancelled:"Annulée",
         stockOutToast:"Désolé, ce produit est en rupture de stock.",
         stockOutW:"Rupture de stock",
         tabLogin:"Se connecter",
@@ -3226,9 +3271,6 @@
         heroK0:"Boutique de logiciels numériques",
         heroT0:"Licences originales, livrées instantanément à votre e-mail",
         heroP0:"Pas de frais de port ni d'attente — le code de licence + le lien de téléchargement arrivent 1 à 5 minutes après le paiement.",
-        heroBadge1:"Licence Originale",
-        heroBadge2:"Garantie 30 Jours",
-        heroBadge3:"Livré en 1–5 Min",
         chatAdminTab:"CHAT AVEC L'ADMIN",
         waStore:"WhatsApp de la boutique"};
     I18N.de = {
@@ -3348,6 +3390,13 @@
         ordLoading:"Bestellungen werden geladen…",
         ordPayLbl:"Zahlung: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Bestellung stornieren",
+        ordCancelConfirm:"Möchtest du die Bestellung {code} wirklich stornieren? Eine stornierte Bestellung kann nicht wiederhergestellt werden.",
+        ordCancelOk:"Bestellung {code} wurde storniert.",
+        ordCancelPaid:"Diese Bestellung ist bereits bezahlt und kann nicht storniert werden. Bitte wende dich bei Problemen an den Admin.",
+        ordCancelDone:"Diese Bestellung wurde bereits storniert.",
+        ordCancelNotFound:"Bestellung nicht gefunden.",
+        ordCancelFail:"Stornierung fehlgeschlagen. Bitte versuche es erneut.",
         ordSub:"Bestellverlauf dieses Kontos (einschließlich Gastbestellungen mit derselben E-Mail).",
         otpLoginLink:"Mit einem OTP-Code per E-Mail anmelden",
         otpLoginNote:"Wir senden einen 6-stelligen Code an Ihre E-Mail — ganz ohne Passwort.",
@@ -3393,6 +3442,7 @@
        
         stPaid:"Bezahlt",
         stWait:"Warten auf Zahlung",
+        stCancelled:"Storniert",
         stockOutToast:"Entschuldigung, dieses Produkt ist ausverkauft.",
         stockOutW:"Ausverkauft",
         tabLogin:"Anmelden",
@@ -3460,9 +3510,6 @@
         heroK0:"Digitaler Software-Shop",
         heroT0:"Originale Lizenzen, sofort an Ihre E-Mail geliefert",
         heroP0:"Keine Versandkosten und kein Warten auf Kuriere — Lizenzcode + Download-Link kommen 1–5 Minuten nach der Zahlung.",
-        heroBadge1:"Original-Lizenz",
-        heroBadge2:"30-Tage-Garantie",
-        heroBadge3:"Versand in 1–5 Min",
         chatAdminTab:"ADMIN-CHAT",
         waStore:"WhatsApp des Shops"};
     I18N.pt = {
@@ -3582,6 +3629,13 @@
         ordLoading:"Carregando pedidos…",
         ordPayLbl:"Pagamento: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Cancelar pedido",
+        ordCancelConfirm:"Tem certeza de que deseja cancelar o pedido {code}? Um pedido cancelado não pode ser restaurado.",
+        ordCancelOk:"O pedido {code} foi cancelado.",
+        ordCancelPaid:"Este pedido já foi pago e não pode ser cancelado. Fale com o administrador se houver algum problema.",
+        ordCancelDone:"Este pedido já foi cancelado.",
+        ordCancelNotFound:"Pedido não encontrado.",
+        ordCancelFail:"Falha ao cancelar o pedido. Tente novamente.",
         ordSub:"Histórico de pedidos desta conta (incluindo pedidos de convidado com o mesmo e-mail).",
         otpLoginLink:"Entrar com código OTP por e-mail",
         otpLoginNote:"Enviamos um código de 6 dígitos ao seu e-mail — sem senha.",
@@ -3627,6 +3681,7 @@
        
         stPaid:"Pago",
         stWait:"Aguardando pagamento",
+        stCancelled:"Cancelado",
         stockOutToast:"Desculpe, este produto está esgotado.",
         stockOutW:"Esgotado",
         tabLogin:"Entrar",
@@ -3694,9 +3749,6 @@
         heroK0:"Loja de Software Digital",
         heroT0:"Licenças originais, entregues instantaneamente ao seu e-mail",
         heroP0:"Sem frete e sem esperar entregador — o código de licença + link de download chega 1–5 minutos após o pagamento.",
-        heroBadge1:"Licença Original",
-        heroBadge2:"Garantia de 30 Dias",
-        heroBadge3:"Envio em 1–5 Min",
         chatAdminTab:"CHAT COM O ADMIN",
         waStore:"WhatsApp da loja"};
     I18N.ar = {
@@ -3816,6 +3868,13 @@
         ordLoading:"جارٍ تحميل الطلبات…",
         ordPayLbl:"الدفع: ",
         ordStatusLbl:"الحالة: ",
+        ordCancel:"إلغاء الطلب",
+        ordCancelConfirm:"هل أنت متأكد من إلغاء الطلب {code}؟ لا يمكن استعادة الطلب الملغي.",
+        ordCancelOk:"تم إلغاء الطلب {code}.",
+        ordCancelPaid:"هذا الطلب مدفوع بالفعل ولا يمكن إلغاؤه. تواصل مع الإدارة إذا كانت هناك مشكلة.",
+        ordCancelDone:"تم إلغاء هذا الطلب من قبل.",
+        ordCancelNotFound:"الطلب غير موجود.",
+        ordCancelFail:"تعذّر إلغاء الطلب. حاول مرة أخرى.",
         ordSub:"سجل طلبات هذا الحساب (بما في ذلك طلبات الضيوف بنفس البريد الإلكتروني).",
         otpLoginLink:"تسجيل الدخول برمز OTP عبر البريد الإلكتروني",
         otpLoginNote:"نرسل رمزًا من 6 أرقام إلى بريدك الإلكتروني — دون الحاجة إلى كلمة مرور.",
@@ -3861,6 +3920,7 @@
        
         stPaid:"مدفوع",
         stWait:"بانتظار الدفع",
+        stCancelled:"ملغي",
         stockOutToast:"عذرًا، هذا المنتج غير متوفر.",
         stockOutW:"نفدت الكمية",
         tabLogin:"تسجيل الدخول",
@@ -3928,9 +3988,6 @@
         heroK0:"متجر البرامج الرقمية",
         heroT0:"تراخيص أصلية تُسلّم فورًا إلى بريدك الإلكتروني",
         heroP0:"بدون رسوم شحن وبدون انتظار شركات التوصيل — يصل رمز الترخيص + رابط التنزيل خلال 1–5 دقائق بعد الدفع.",
-        heroBadge1:"ترخيص أصلي",
-        heroBadge2:"ضمان 30 يومًا",
-        heroBadge3:"التسليم خلال 1–5 دقائق",
         chatAdminTab:"محادثة المشرف",
         waStore:"واتساب المتجر"};
     I18N.hi = {
@@ -4050,6 +4107,13 @@
         ordLoading:"ऑर्डर लोड हो रहे हैं…",
         ordPayLbl:"भुगतान: ",
         ordStatusLbl:"स्थिति: ",
+        ordCancel:"ऑर्डर रद्द करें",
+        ordCancelConfirm:"क्या आप वाकई ऑर्डर {code} रद्द करना चाहते हैं? रद्द किया गया ऑर्डर वापस नहीं लाया जा सकता।",
+        ordCancelOk:"ऑर्डर {code} रद्द कर दिया गया है।",
+        ordCancelPaid:"यह ऑर्डर पहले ही भुगतान किया जा चुका है और इसे रद्द नहीं किया जा सकता। कोई समस्या हो तो एडमिन से संपर्क करें।",
+        ordCancelDone:"यह ऑर्डर पहले ही रद्द किया जा चुका है।",
+        ordCancelNotFound:"ऑर्डर नहीं मिला।",
+        ordCancelFail:"ऑर्डर रद्द करने में विफल। कृपया पुनः प्रयास करें।",
         ordSub:"इस खाते का ऑर्डर इतिहास (उसी ईमेल वाले अतिथि ऑर्डर सहित)।",
         otpLoginLink:"ईमेल OTP कोड से लॉग इन करें",
         otpLoginNote:"हम आपके ईमेल पर 6 अंकों का कोड भेजते हैं — बिना पासवर्ड के।",
@@ -4095,6 +4159,7 @@
        
         stPaid:"भुगतान किया गया",
         stWait:"भुगतान की प्रतीक्षा",
+        stCancelled:"रद्द",
         stockOutToast:"क्षमा करें, यह उत्पाद स्टॉक में नहीं है।",
         stockOutW:"स्टॉक समाप्त",
         tabLogin:"लॉग इन",
@@ -4162,9 +4227,6 @@
         heroK0:"डिजिटल सॉफ़्टवेयर स्टोर",
         heroT0:"मूल लाइसेंस, तुरंत आपके ईमेल पर वितरित",
         heroP0:"कोई शिपिंग शुल्क नहीं और कूरियर का इंतज़ार नहीं — लाइसेंस कोड + डाउनलोड लिंक भुगतान के 1–5 मिनट बाद आ जाता है।",
-        heroBadge1:"असली लाइसेंस",
-        heroBadge2:"30 दिन की गारंटी",
-        heroBadge3:"1–5 मिनट में डिलीवरी",
         chatAdminTab:"एडमिन से चैट",
         waStore:"स्टोर WhatsApp"};
     I18N.ru = {
@@ -4284,6 +4346,13 @@
         ordLoading:"Загрузка заказов…",
         ordPayLbl:"Оплата: ",
         ordStatusLbl:"Статус: ",
+        ordCancel:"Отменить заказ",
+        ordCancelConfirm:"Точно отменить заказ {code}? Отменённый заказ нельзя восстановить.",
+        ordCancelOk:"Заказ {code} отменён.",
+        ordCancelPaid:"Этот заказ уже оплачен и не может быть отменён. При проблеме обратитесь к администратору.",
+        ordCancelDone:"Этот заказ уже был отменён.",
+        ordCancelNotFound:"Заказ не найден.",
+        ordCancelFail:"Не удалось отменить заказ. Попробуйте ещё раз.",
         ordSub:"История заказов этого аккаунта (включая гостевые заказы с тем же e-mail).",
         otpLoginLink:"Войти по коду OTP из письма",
         otpLoginNote:"Мы отправляем 6-значный код на ваш e-mail — без пароля.",
@@ -4329,6 +4398,7 @@
        
         stPaid:"Оплачено",
         stWait:"Ожидание оплаты",
+        stCancelled:"Отменён",
         stockOutToast:"Извините, этого товара нет в наличии.",
         stockOutW:"Нет в наличии",
         tabLogin:"Войти",
@@ -4396,9 +4466,6 @@
         heroK0:"Магазин цифрового ПО",
         heroT0:"Оригинальные лицензии с мгновенной доставкой на ваш e-mail",
         heroP0:"Без платы за доставку и ожидания курьера — код лицензии + ссылка на скачивание приходят через 1–5 минут после оплаты.",
-        heroBadge1:"Оригинальная лицензия",
-        heroBadge2:"Гарантия 30 дней",
-        heroBadge3:"Доставка за 1–5 мин",
         chatAdminTab:"ЧАТ С АДМИНОМ",
         waStore:"WhatsApp магазина"};
     I18N.th = {
@@ -4518,6 +4585,13 @@
         ordLoading:"กำลังโหลดคำสั่งซื้อ…",
         ordPayLbl:"การชำระเงิน: ",
         ordStatusLbl:"สถานะ: ",
+        ordCancel:"ยกเลิกคำสั่งซื้อ",
+        ordCancelConfirm:"คุณแน่ใจหรือไม่ว่าจะยกเลิกคำสั่งซื้อ {code}? คำสั่งซื้อที่ยกเลิกแล้วไม่สามารถกู้คืนได้",
+        ordCancelOk:"ยกเลิกคำสั่งซื้อ {code} แล้ว",
+        ordCancelPaid:"คำสั่งซื้อนี้ชำระเงินแล้ว จึงยกเลิกไม่ได้ หากมีปัญหาโปรดติดต่อแอดมิน",
+        ordCancelDone:"คำสั่งซื้อนี้ถูกยกเลิกไปแล้ว",
+        ordCancelNotFound:"ไม่พบคำสั่งซื้อ",
+        ordCancelFail:"ยกเลิกคำสั่งซื้อไม่สำเร็จ โปรดลองอีกครั้ง",
         ordSub:"ประวัติคำสั่งซื้อของบัญชีนี้ (รวมถึงคำสั่งซื้อแบบแขกที่ใช้อีเมลเดียวกัน)",
         otpLoginLink:"เข้าสู่ระบบด้วยรหัส OTP ทางอีเมล",
         otpLoginNote:"เราจะส่งรหัส 6 หลักไปยังอีเมลของคุณ — ไม่ต้องใช้รหัสผ่าน",
@@ -4563,6 +4637,7 @@
        
         stPaid:"ชำระแล้ว",
         stWait:"รอการชำระเงิน",
+        stCancelled:"ยกเลิกแล้ว",
         stockOutToast:"ขออภัย สินค้านี้หมดสต็อก",
         stockOutW:"สินค้าหมด",
         tabLogin:"เข้าสู่ระบบ",
@@ -4642,9 +4717,6 @@
         heroK0:"ร้านซอฟต์แวร์ดิจิทัล",
         heroT0:"ใบอนุญาตแท้ ส่งทันทีถึงอีเมลของคุณ",
         heroP0:"ไม่มีค่าจัดส่งและไม่ต้องรอพนักงานส่งของ — รหัสใบอนุญาต + ลิงก์ดาวน์โหลดจะมาถึงภายใน 1–5 นาทีหลังชำระเงิน",
-        heroBadge1:"ลิขสิทธิ์แท้",
-        heroBadge2:"รับประกัน 30 วัน",
-        heroBadge3:"จัดส่งใน 1–5 นาที",
         chatAdminTab:"แชทกับแอดมิน",
         waStore:"WhatsApp ของร้าน"};
     I18N.vi = {
@@ -4764,6 +4836,13 @@
         ordLoading:"Đang tải đơn hàng…",
         ordPayLbl:"Thanh toán: ",
         ordStatusLbl:"Trạng thái: ",
+        ordCancel:"Hủy đơn hàng",
+        ordCancelConfirm:"Bạn có chắc muốn hủy đơn hàng {code} không? Đơn hàng đã hủy không thể khôi phục.",
+        ordCancelOk:"Đơn hàng {code} đã được hủy.",
+        ordCancelPaid:"Đơn hàng này đã thanh toán nên không thể hủy. Vui lòng liên hệ quản trị viên nếu có vấn đề.",
+        ordCancelDone:"Đơn hàng này đã được hủy trước đó.",
+        ordCancelNotFound:"Không tìm thấy đơn hàng.",
+        ordCancelFail:"Hủy đơn hàng thất bại. Vui lòng thử lại.",
         ordSub:"Lịch sử đơn hàng của tài khoản này (bao gồm đơn hàng khách vãng lai có cùng email).",
         otpLoginLink:"Đăng nhập bằng mã OTP qua email",
         otpLoginNote:"Chúng tôi gửi mã 6 chữ số đến email của bạn — không cần mật khẩu.",
@@ -4809,6 +4888,7 @@
        
         stPaid:"Đã thanh toán",
         stWait:"Chờ thanh toán",
+        stCancelled:"Đã hủy",
         stockOutToast:"Xin lỗi, sản phẩm này đã hết hàng.",
         stockOutW:"Hết hàng",
         tabLogin:"Đăng nhập",
@@ -4888,9 +4968,6 @@
         heroK0:"Cửa hàng Phần mềm Kỹ thuật số",
         heroT0:"Giấy phép chính hãng, giao ngay đến email của bạn",
         heroP0:"Không phí vận chuyển và không cần chờ người giao hàng — mã giấy phép + liên kết tải xuống sẽ đến trong 1–5 phút sau khi thanh toán.",
-        heroBadge1:"Giấy phép chính hãng",
-        heroBadge2:"Bảo hành 30 ngày",
-        heroBadge3:"Giao trong 1–5 phút",
         chatAdminTab:"CHAT VỚI QUẢN TRỊ VIÊN",
         waStore:"WhatsApp cửa hàng"};
     I18N.tr = {
@@ -5010,6 +5087,13 @@
         ordLoading:"Siparişler yükleniyor…",
         ordPayLbl:"Ödeme: ",
         ordStatusLbl:"Durum: ",
+        ordCancel:"Siparişi İptal Et",
+        ordCancelConfirm:"{code} numaralı siparişi iptal etmek istediğine emin misin? İptal edilen sipariş geri alınamaz.",
+        ordCancelOk:"{code} numaralı sipariş iptal edildi.",
+        ordCancelPaid:"Bu sipariş zaten ödendi ve iptal edilemez. Sorun varsa yöneticiyle iletişime geç.",
+        ordCancelDone:"Bu sipariş zaten iptal edilmiş.",
+        ordCancelNotFound:"Sipariş bulunamadı.",
+        ordCancelFail:"Sipariş iptal edilemedi. Lütfen tekrar dene.",
         ordSub:"Bu hesabın sipariş geçmişi (aynı e-postayla verilen misafir siparişleri dahil).",
         otpLoginLink:"E-posta OTP koduyla giriş yap",
         otpLoginNote:"E-postanıza 6 haneli bir kod gönderiyoruz — şifre gerekmez.",
@@ -5055,6 +5139,7 @@
        
         stPaid:"Ödendi",
         stWait:"Ödeme Bekleniyor",
+        stCancelled:"İptal Edildi",
         stockOutToast:"Üzgünüz, bu ürün tükendi.",
         stockOutW:"Stokta yok",
         tabLogin:"Giriş Yap",
@@ -5134,9 +5219,6 @@
         heroK0:"Dijital Yazılım Mağazası",
         heroT0:"Orijinal lisanslar e-postanıza anında teslim edilir",
         heroP0:"Kargo ücreti yok ve kurye beklemek yok — lisans kodu + indirme bağlantısı ödemeden 1–5 dakika sonra ulaşır.",
-        heroBadge1:"Orijinal Lisans",
-        heroBadge2:"30 Gün Garanti",
-        heroBadge3:"1–5 Dakikada Teslim",
         chatAdminTab:"YÖNETİCİ İLE SOHBET",
         waStore:"Mağaza WhatsApp"};
     I18N.nl = {
@@ -5256,6 +5338,13 @@
         ordLoading:"Bestellingen laden…",
         ordPayLbl:"Betaling: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Bestelling annuleren",
+        ordCancelConfirm:"Weet je zeker dat je bestelling {code} wilt annuleren? Een geannuleerde bestelling kan niet worden hersteld.",
+        ordCancelOk:"Bestelling {code} is geannuleerd.",
+        ordCancelPaid:"Deze bestelling is al betaald en kan niet worden geannuleerd. Neem contact op met de beheerder als er een probleem is.",
+        ordCancelDone:"Deze bestelling is al geannuleerd.",
+        ordCancelNotFound:"Bestelling niet gevonden.",
+        ordCancelFail:"Annuleren mislukt. Probeer het opnieuw.",
         ordSub:"Bestelgeschiedenis van dit account (inclusief gastbestellingen met hetzelfde e-mailadres).",
         otpLoginLink:"Inloggen met een OTP-code per e-mail",
         otpLoginNote:"We sturen een 6-cijferige code naar je e-mail — zonder wachtwoord.",
@@ -5301,6 +5390,7 @@
        
         stPaid:"Betaald",
         stWait:"Wachten op betaling",
+        stCancelled:"Geannuleerd",
         stockOutToast:"Sorry, dit product is uitverkocht.",
         stockOutW:"Uitverkocht",
         tabLogin:"Inloggen",
@@ -5380,9 +5470,6 @@
         heroK0:"Digitale Softwarewinkel",
         heroT0:"Originele licenties, direct geleverd in je e-mail",
         heroP0:"Geen verzendkosten en geen wachten op koeriers — de licentiecode + downloadlink arriveert 1–5 minuten na betaling.",
-        heroBadge1:"Originele Licentie",
-        heroBadge2:"30 Dagen Garantie",
-        heroBadge3:"Levering in 1–5 Min",
         chatAdminTab:"CHAT MET ADMIN",
         waStore:"WhatsApp van de winkel"};
     I18N.it = {
@@ -5502,6 +5589,13 @@
         ordLoading:"Caricamento ordini…",
         ordPayLbl:"Pagamento: ",
         ordStatusLbl:"Stato: ",
+        ordCancel:"Annulla ordine",
+        ordCancelConfirm:"Sei sicuro di voler annullare l'ordine {code}? Un ordine annullato non può essere ripristinato.",
+        ordCancelOk:"L'ordine {code} è stato annullato.",
+        ordCancelPaid:"Questo ordine è già stato pagato e non può essere annullato. Contatta l'amministratore in caso di problemi.",
+        ordCancelDone:"Questo ordine è già stato annullato.",
+        ordCancelNotFound:"Ordine non trovato.",
+        ordCancelFail:"Annullamento dell'ordine non riuscito. Riprova.",
         ordSub:"Cronologia ordini di questo account (inclusi gli ordini ospite con la stessa email).",
         otpLoginLink:"Accedi con codice OTP via email",
         otpLoginNote:"Ti inviamo un codice di 6 cifre via email — senza password.",
@@ -5547,6 +5641,7 @@
        
         stPaid:"Pagato",
         stWait:"In attesa di pagamento",
+        stCancelled:"Annullato",
         stockOutToast:"Spiacenti, questo prodotto è esaurito.",
         stockOutW:"Esaurito",
         tabLogin:"Accedi",
@@ -5626,9 +5721,6 @@
         heroK0:"Negozio di Software Digitale",
         heroT0:"Licenze originali, consegnate istantaneamente alla tua email",
         heroP0:"Nessuna spesa di spedizione e nessuna attesa per il corriere — il codice di licenza + link per il download arriva 1–5 minuti dopo il pagamento.",
-        heroBadge1:"Licenza Originale",
-        heroBadge2:"Garanzia 30 Giorni",
-        heroBadge3:"Consegna in 1–5 Min",
         chatAdminTab:"CHAT CON L'ADMIN",
         waStore:"WhatsApp del negozio"};
     I18N.fil = {
@@ -5748,6 +5840,13 @@
         ordLoading:"Naglo-load ng mga order…",
         ordPayLbl:"Bayad: ",
         ordStatusLbl:"Status: ",
+        ordCancel:"Kanselahin ang Order",
+        ordCancelConfirm:"Sigurado ka bang kanselahin ang order {code}? Ang kinanselang order ay hindi na maibabalik.",
+        ordCancelOk:"Kinansela na ang order {code}.",
+        ordCancelPaid:"Bayad na ang order na ito kaya hindi na ito makakansela. Makipag-ugnayan sa admin kung may problema.",
+        ordCancelDone:"Kinansela na ang order na ito noon pa.",
+        ordCancelNotFound:"Hindi nahanap ang order.",
+        ordCancelFail:"Hindi makansela ang order. Subukan ulit.",
         ordSub:"Kasaysayan ng order ng account na ito (kabilang ang mga guest order na may parehong email).",
         otpLoginLink:"Mag-log in gamit ang OTP code sa email",
         otpLoginNote:"Nagpapadala kami ng 6-digit na code sa iyong email — walang password na kailangan.",
@@ -5793,6 +5892,7 @@
        
         stPaid:"Bayad na",
         stWait:"Naghihintay ng Bayad",
+        stCancelled:"Kinansela",
         stockOutToast:"Paumanhin, ubos na ang produktong ito.",
         stockOutW:"Ubos na ang stock",
         tabLogin:"Mag-log In",
@@ -5872,9 +5972,6 @@
         heroK0:"Digital Software Store",
         heroT0:"Orihinal na lisensya, agad na ipinapadala sa iyong email",
         heroP0:"Walang shipping fee at hindi na kailangang maghintay ng courier — ang license code + download link ay darating sa loob ng 1–5 minuto pagkatapos ng bayad.",
-        heroBadge1:"Orihinal na Lisensya",
-        heroBadge2:"30-Araw na Garantiya",
-        heroBadge3:"Padala sa 1–5 Minuto",
         chatAdminTab:"CHAT SA ADMIN",
         waStore:"WhatsApp ng Tindahan"};
     var CAT_TR = {
@@ -6034,7 +6131,31 @@
       if(!p.sold) return '<span class="star">★</span><b>'+t("newProdW")+'</b>';
       return '<span class="star">★</span><b>'+p.rating.toFixed(1)+'</b><span class="sep">|</span><span>'+prodSold(p)+' '+t("soldW")+'</span>';
     }
-    function statusLabel(s){ return s==="Lunas" ? t("stPaid") : (s==="Menunggu Pembayaran" ? t("stWait") : s); }
+    function statusLabel(s){ return s==="Lunas" ? t("stPaid") : (s==="Menunggu Pembayaran" ? t("stWait") : (s==="Dibatalkan" ? t("stCancelled") : s)); }
+    /* Pesan error batal-pesanan dari server (kode error) -> teks bahasa aktif. */
+    function cancelErrMsg(r){
+      var e = r && r.error;
+      if(e==="already_paid") return t("ordCancelPaid");
+      if(e==="already_cancelled") return t("ordCancelDone");
+      if(e==="not_found") return t("ordCancelNotFound");
+      if(e==="unauthorized") return authMsg(r.message || "");
+      return t("ordCancelFail");
+    }
+    /* Batalkan satu pesanan: konfirmasi dulu, lalu panggil api/cancel-order.php.
+       Sukses -> daftar dimuat ulang (status jadi Dibatalkan, tombol bukti + batal hilang). */
+    function cancelOrder(code, btn, msgEl, body, opts){
+      if(!confirm(fmt(t("ordCancelConfirm"), {code: code}))) return;
+      btn.disabled = true;
+      api("cancel-order.php", {method:"POST", body:JSON.stringify({code: code})}).then(function(r){
+        if(r && r.ok){
+          toast(fmt(t("ordCancelOk"), {code: code}));
+          renderOrdersInto(body, opts);
+        } else {
+          btn.disabled = false;
+          if(msgEl){ msgEl.textContent = cancelErrMsg(r); msgEl.style.color = "#ff9d9d"; }
+        }
+      });
+    }
     function authMsg(msg){
       if(!msg) return t("eBadResp");
       var m = String(msg);
@@ -6760,7 +6881,6 @@
       var menu = document.getElementById("accountMenu");
       if(customer){
         lbl.textContent = customer.name.split(" ")[0];
-        document.getElementById("accountEmail").textContent = customer.email;
         document.getElementById("loginLink").setAttribute("aria-expanded","false");
       } else {
         lbl.textContent = t("login");
@@ -6839,11 +6959,22 @@
               '<button type="button" class="btn proof-pick" style="background:#1a1f2e;color:#e8e6df;border:1px solid #d4af37;padding:8px 14px;font-size:13.5px;min-height:38px">'+(o.proof_path?PR.reupload:PR.upload)+'</button>'+
               '<span class="proof-msg" style="font-size:13px;margin-left:8px"></span></div>';
           }
+          var cancelHtml="";
+          if(o.status==="Menunggu Pembayaran"){
+            cancelHtml='<div style="margin-top:8px"><button type="button" class="btn ord-cancel" data-code="'+esc(o.code)+'" style="background:transparent;color:#ff9d9d;border:1px solid #5a2e2e;padding:8px 14px;font-size:13.5px;min-height:38px">'+t("ordCancel")+'</button>'+
+              '<span class="ord-cancel-msg" style="font-size:13px;margin-left:8px"></span></div>';
+          }
           return '<div class="order-item"><div class="oi-top"><span>' + esc(o.code) + '</span><span>' + rpCur(o.total, o.currency||"IDR") + '</span></div>' +
-            '<div class="oi-meta">' + esc(items) + '<br>' + t("ordPayLbl") + esc(SHOW_PAYMENT_METHODS ? (o.payment||"—") : t("payPending")) + ' · ' + esc(o.created_at) + '<br>' + t("ordStatusLbl") + '<span class="oi-status">' + esc(statusLabel(o.status)) + '</span></div>'+licHtml+proofHtml+'</div>';
+            '<div class="oi-meta">' + esc(items) + '<br>' + t("ordPayLbl") + esc(SHOW_PAYMENT_METHODS ? (o.payment||"—") : t("payPending")) + ' · ' + esc(o.created_at) + '<br>' + t("ordStatusLbl") + '<span class="oi-status">' + esc(statusLabel(o.status)) + '</span></div>'+licHtml+proofHtml+cancelHtml+'</div>';
         }).join("");
         body.querySelectorAll(".proof-mini").forEach(function(mini){
           bindProofUpload(mini, mini.getAttribute("data-code"), !opts.inProfile, opts.onProofSent);
+        });
+        body.querySelectorAll(".ord-cancel").forEach(function(btn){
+          btn.addEventListener("click", function(){
+            var msgEl = btn.parentElement ? btn.parentElement.querySelector(".ord-cancel-msg") : null;
+            cancelOrder(btn.getAttribute("data-code"), btn, msgEl, body, opts);
+          });
         });
       });
     }
@@ -7156,6 +7287,9 @@
     document.addEventListener("click", function(ev){
       var wrap = document.querySelector(".account-wrap");
       if(wrap && !wrap.contains(ev.target)) document.getElementById("accountMenu").classList.remove("open");
+    });
+    document.getElementById("menuProfileBtn").addEventListener("click", function(){
+      document.getElementById("accountMenu").classList.remove("open"); location.href = "profil/";
     });
     document.getElementById("menuOrdersBtn").addEventListener("click", function(){
       document.getElementById("accountMenu").classList.remove("open"); openOrdersModal();
