@@ -175,6 +175,7 @@ async function loadOrders(){
     el("ordersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
   }
 }
+function memberIdFmt(id){ var n = parseInt(id, 10); if(!n) return ""; var s = String(n); while(s.length < 4) s = "0" + s; return "KFX-" + s; }
 function renderOrders(orders, licensed){
   var list = el("ordersList");
   if(!orders.length){ list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>'; return; }
@@ -211,6 +212,7 @@ function renderOrders(orders, licensed){
       '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
       '<dl>' +
       '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
+      '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
       '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
       '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
       '</dl>' +
