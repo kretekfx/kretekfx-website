@@ -132,3 +132,36 @@ function ensure_orders_proof_column(PDO $pdo): void
         }
     }
 }
+
+/** Apakah tabel orders sudah punya kolom deleted_at (Sampah)? */
+function orders_has_deleted_at(PDO $pdo): bool
+{
+    try {
+        $st = $pdo->query("SHOW COLUMNS FROM orders LIKE 'deleted_at'");
+        return $st->fetch() !== false;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/** Tambah kolom deleted_at ke tabel orders bila belum ada (idempotent).
+ * Dipakai fitur Sampah: hapus pesanan hanya mengisi deleted_at (soft
+ * delete); hapus permanen baru menghapus baris. Dipanggil endpoint
+ * admin delete/restore/permanent/orders supaya tidak perlu langkah
+ * phpMyAdmin di server. Lihat db/migrate_trash.sql untuk referensi
+ * SQL-nya. */
+function ensure_orders_deleted_at_column(PDO $pdo): void
+{
+    if (orders_has_deleted_at($pdo)) {
+        return;
+    }
+    try {
+        $pdo->exec('ALTER TABLE orders ADD COLUMN deleted_at DATETIME NULL');
+    } catch (Throwable $e) {
+        // Kolom mungkin dibuat bersamaan oleh request lain — lanjut bila
+        // sekarang sudah ada, baru lempar bila benar-benar gagal.
+        if (!orders_has_deleted_at($pdo)) {
+            throw $e;
+        }
+    }
+}
