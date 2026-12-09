@@ -87,6 +87,32 @@ function orders_has_proof_path(PDO $pdo): bool
     }
 }
 
+/** Buat tabel riwayat kirim file (license_file_sends) bila belum ada
+ * (idempotent). Dipanggil api/admin-send-file.php supaya tidak perlu
+ * langkah phpMyAdmin di server. Lihat db/migrate_license_files.sql
+ * untuk referensi SQL-nya. */
+function ensure_license_file_sends_table(PDO $pdo): void
+{
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS license_file_sends (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            order_code VARCHAR(20) NOT NULL,
+            buyer_email VARCHAR(190) NOT NULL,
+            buyer_name VARCHAR(120) NOT NULL,
+            original_name VARCHAR(255) NOT NULL,
+            stored_path VARCHAR(255) NOT NULL,
+            size_bytes INT UNSIGNED NOT NULL DEFAULT 0,
+            mime VARCHAR(120) NULL,
+            sent_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            INDEX idx_order_code (order_code),
+            INDEX idx_sent_at (sent_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (Throwable $e) {
+        error_log('KretekFX ensure license_file_sends failed: ' . $e->getMessage());
+        throw $e;
+    }
+}
+
 /** Tambah kolom proof_path ke tabel orders bila belum ada (idempotent).
  * Dipanggil upload-proof.php supaya tidak perlu langkah phpMyAdmin di
  * server. Tanpa AFTER supaya tetap jalan walau kolom delivered_at belum
