@@ -38,6 +38,12 @@ if (!$order) {
     json(['ok' => false, 'error' => 'not_found', 'message' => 'Pesanan tidak ditemukan.'], 404);
 }
 
+// Pesanan yang sudah dibatalkan pembeli tidak boleh ditandai Lunas —
+// lisensi tidak boleh terkirim untuk pesanan yang dibatalkan.
+if ($order['status'] === 'Dibatalkan') {
+    json(['ok' => false, 'error' => 'cancelled', 'message' => 'Pesanan ini sudah dibatalkan pembeli dan tidak bisa ditandai Lunas.'], 422);
+}
+
 $alreadyPaid = $order['status'] === 'Lunas';
 if ($alreadyPaid && !$resend) {
     json(['ok' => true, 'code' => $code, 'already_paid' => true, 'resent' => false,
