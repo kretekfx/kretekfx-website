@@ -27,6 +27,17 @@ return [
     'smtp_user' => '',            // contoh: noreply@kretekfx.com
     'smtp_pass' => '',            // password akun email di atas
 
+    // --- Midtrans (payment gateway) — KERANGKA, DORMAN ---
+    // Isi setelah daftar di midtrans.com dan ambil kunci di dashboard
+    // Settings > Access Keys (tab Sandbox dulu untuk tes, Production
+    // bila sudah live). Server Key RAHASIA — hanya di config.php
+    // server, jangan pernah di-commit atau dikirim lewat chat. Selama
+    // midtrans_server_key kosong, endpoint Midtrans menolak bersih dan
+    // toko tetap transfer manual saja. Lihat api/MIDTRANS_SKELETON.md.
+    'midtrans_server_key' => '',   // contoh: ISI_SERVER_KEY_MIDTRANS_DI_SINI
+    'midtrans_client_key' => '',   // contoh: ISI_CLIENT_KEY_MIDTRANS_DI_SINI
+    'midtrans_is_production' => false,  // false = sandbox, true = production
+
     // --- Keamanan ---
     'site_url' => 'https://kretekfx.com',
     'otp_ttl_seconds' => 600,     // kode OTP berlaku 10 menit
