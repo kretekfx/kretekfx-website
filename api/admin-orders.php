@@ -16,16 +16,17 @@ $status = trim((string) ($_GET['status'] ?? ''));
 $deliveredCol = orders_has_delivered_at($pdo) ? 'delivered_at' : 'NULL AS delivered_at';
 $proofCol = orders_has_proof_path($pdo) ? 'proof_path' : 'NULL AS proof_path';
 if ($status === '' || $status === 'Semua') {
-    $st = $pdo->query("SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders ORDER BY created_at DESC, id DESC LIMIT 100");
+    $st = $pdo->query("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders ORDER BY created_at DESC, id DESC LIMIT 100");
     $orders = $st->fetchAll();
 } else {
-    $st = $pdo->prepare("SELECT code, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT 100");
+    $st = $pdo->prepare("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT 100");
     $st->execute([mb_substr($status, 0, 30)]);
     $orders = $st->fetchAll();
 }
 
 $keysInOrders = [];
 foreach ($orders as &$o) {
+    $o['customer_id'] = $o['customer_id'] !== null ? (int) $o['customer_id'] : null;
     $o['items'] = json_decode($o['items'] ?? '[]', true) ?: [];
     $o['total'] = (int) $o['total'];
     foreach ($o['items'] as &$it) {
