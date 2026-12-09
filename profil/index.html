@@ -689,11 +689,13 @@
       var paid = orders.filter(function(o){ return o.status === "Lunas"; });
       document.getElementById("profStatOrders").textContent = String(orders.length);
       document.getElementById("profStatPaid").textContent = String(paid.length);
-      var sums = {}, counts = {};
-      paid.forEach(function(o){ var c = o.currency || "IDR"; sums[c] = (sums[c] || 0) + (o.total || 0); counts[c] = (counts[c] || 0) + 1; });
-      var bestCur = CUR_BY_LANG[state.lang] || "IDR", bestCount = -1;
-      Object.keys(sums).forEach(function(c){ if(counts[c] > bestCount){ bestCount = counts[c]; bestCur = c; } });
-      document.getElementById("profStatSpent").textContent = rpCur(sums[bestCur] || 0, bestCur);
+      /* Total Belanja = SEMUA pesanan Lunas dijumlah setelah dikonversi ke mata
+         uang tampilan (convert pakai kurs yang sedang berlaku, live bila sudah
+         masuk). Jangan lagi pilih satu mata uang saja — pesanan Lunas IDR + USD
+         yang seri jumlahnya dulu membuat total IDR hilang dari tampilan. */
+      var spent = 0;
+      paid.forEach(function(o){ spent += convert(o.total || 0, o.currency || "IDR"); });
+      document.getElementById("profStatSpent").textContent = rp(spent);
     }
     function renderProfLicenses(orders){
       var body = document.getElementById("profLicBody");
