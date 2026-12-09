@@ -50,6 +50,11 @@
   .filter-pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   .filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #3a4157;border-radius:10px;background:#10131d;color:#9aa0b0;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
   .filter-pill.on{background:rgba(212,175,55,.14);color:#d4af37;border-color:#d4af37}
+  /* Judul section 2 + tombol Muat Ulang di pojok kanan atas; bar pill jadi satu baris penuh di bawahnya. */
+  .orders-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+  .orders-head h2{margin:0}
+  .orders-head .btn{flex:0 0 auto;white-space:nowrap}
+  @media (max-width:480px){.orders-head .btn{padding:9px 12px;font-size:13.5px;min-height:40px}}
   .send-recip{padding:6px 0;border-bottom:1px solid #1e2436;font-size:14px}
   .send-recip:last-child{border-bottom:0}
   .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
@@ -79,20 +84,17 @@
   </section>
 
   <section class="card hidden" id="ordersCard">
-    <h2>2. Pesanan</h2>
-    <div class="row">
-      <div>
-        <label>Filter status</label>
-        <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
-          <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
-          <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
-          <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
-          <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
-        </div>
-      </div>
-      <div>
-        <label>&nbsp;</label>
-        <button class="btn btn-outline" id="refreshBtn" type="button">Muat Ulang</button>
+    <div class="orders-head">
+      <h2>2. Pesanan</h2>
+      <button class="btn btn-outline" id="refreshBtn" type="button">Muat Ulang</button>
+    </div>
+    <div>
+      <label>Filter status</label>
+      <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
+        <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
+        <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
+        <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
+        <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
       </div>
     </div>
     <div id="ordersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
