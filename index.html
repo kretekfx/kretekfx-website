@@ -90,13 +90,14 @@
       .hero-main h1{margin:8px 0 6px;font-size:34px;line-height:1.12;letter-spacing:-.5px}
       .hero-main p{margin:0 0 16px;opacity:.92;max-width:38ch}
       .hero-main .cta{background:#fff;color:var(--accent-dark);font-weight:700;padding:0 18px;border-radius:4px;min-height:2.5rem}
-      .hero-art{position:absolute;right:14px;bottom:12px;width:44%;max-width:330px;z-index:1}
-      .hero-art img{display:block;width:100%;border-radius:10px;box-shadow:0 14px 44px rgba(0,0,0,.55),0 0 0 1px rgba(212,175,55,.45),0 0 42px rgba(212,175,55,.22)}
-      .hero-badge{position:absolute;display:flex;align-items:center;gap:6px;background:rgba(8,10,18,.9);border:1px solid rgba(212,175,55,.65);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:heroFloat 3.6s ease-in-out infinite}
+      .hero-art{position:absolute;inset:0;z-index:0;overflow:hidden}
+      .hero-ill{display:block;width:100%;height:100%}
+      .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(4,6,11,.94) 0%,rgba(4,6,11,.88) 40%,rgba(4,6,11,.62) 68%,rgba(4,6,11,.45) 100%)}
+      .hero-badges{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+      .hero-badge{display:flex;align-items:center;gap:6px;background:rgba(8,10,18,.9);border:1px solid rgba(212,175,55,.65);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:heroFloat 3.6s ease-in-out infinite}
       .hero-badge svg{width:14px;height:14px;flex:0 0 auto;color:#e8c15a}
-      .hero-badge.b1{left:-12px;top:2%}
-      .hero-badge.b2{right:-8px;top:44%;animation-delay:.8s}
-      .hero-badge.b3{left:0;bottom:4%;animation-delay:1.6s}
+      .hero-badge.b2{animation-delay:.8s}
+      .hero-badge.b3{animation-delay:1.6s}
       @keyframes heroFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
       .hero-dots{position:absolute;left:28px;bottom:14px;display:flex;gap:6px;z-index:2}
       .hero-dots button{width:22px;height:6px;min-height:6px;border-radius:3px;background:rgba(255,255,255,.45);padding:0}
@@ -106,6 +107,9 @@
       .mini-banner b{font-size:17px}
       .mini-banner span{font-size:12.5px;opacity:.92}
       .mini-1{background:linear-gradient(120deg,#b45309,#d97706)}
+      .mini-ship-rows{display:flex;flex-direction:column;gap:6px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.35);width:100%}
+      .mini-ship-row{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600}
+      .mini-ship-row svg{width:15px;height:15px;flex:0 0 auto}
       .mini-2{background:linear-gradient(120deg,#1e4e79,#2b6ea8)}
 
       /* ---------- Shortcut ---------- */
@@ -508,6 +512,7 @@
         .hero-main .txt{max-width:100%;padding:20px}
         .hero-main h1{font-size:25px}
         .hero-art{display:none}
+        .hero-badges{display:none}
         .hero-dots{left:20px}
         .shortcuts{grid-template-columns:repeat(4,1fr)}
         .grid{grid-template-columns:repeat(2,1fr);padding:12px 10px 4px}
@@ -765,14 +770,50 @@
 
         <div class="hero">
           <div class="hero-main">
+            <div class="hero-art" aria-hidden="true">
+              <svg class="hero-ill" viewBox="0 0 640 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
+                <defs>
+                  <radialGradient id="heroGlow" cx="75%" cy="48%" r="55%">
+                    <stop offset="0%" stop-color="#d4af37" stop-opacity=".30"/>
+                    <stop offset="60%" stop-color="#d4af37" stop-opacity=".09"/>
+                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+                  </radialGradient>
+                  <linearGradient id="heroShieldStroke" x1="0" y1="0" x2="1" y2="1">
+                    <stop offset="0%" stop-color="#f0d47a"/>
+                    <stop offset="55%" stop-color="#d4af37"/>
+                    <stop offset="100%" stop-color="#9a7b1e"/>
+                  </linearGradient>
+                  <linearGradient id="heroShieldFill" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#1d2438"/>
+                    <stop offset="100%" stop-color="#0b0e18"/>
+                  </linearGradient>
+                </defs>
+                <circle cx="480" cy="172" r="210" fill="url(#heroGlow)"/>
+                <circle cx="480" cy="168" r="118" stroke="rgba(212,175,55,.18)" stroke-width="1.5"/>
+                <polyline points="16,268 90,228 160,244 235,196 310,208 385,160 460,172 540,124 624,136" stroke="rgba(212,175,55,.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <polyline points="16,292 100,262 180,272 260,232 340,242 420,200 500,210 580,172 632,182" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <g stroke="rgba(212,175,55,.55)" stroke-width="2" stroke-linecap="round">
+                  <line x1="70" y1="190" x2="70" y2="222"/><line x1="130" y1="214" x2="130" y2="244"/><line x1="330" y1="168" x2="330" y2="198"/><line x1="560" y1="96" x2="560" y2="126"/>
+                </g>
+                <g fill="rgba(212,175,55,.30)">
+                  <rect x="65" y="196" width="10" height="14" rx="2"/><rect x="125" y="220" width="10" height="12" rx="2"/><rect x="325" y="174" width="10" height="12" rx="2"/><rect x="555" y="102" width="10" height="12" rx="2"/>
+                </g>
+                <circle cx="90" cy="228" r="3.5" fill="#d4af37"/><circle cx="235" cy="196" r="3.5" fill="#d4af37"/><circle cx="385" cy="160" r="3.5" fill="#d4af37"/><circle cx="540" cy="124" r="3.5" fill="#d4af37"/>
+                <circle cx="180" cy="272" r="3" fill="rgba(255,255,255,.5)"/><circle cx="420" cy="200" r="3" fill="rgba(255,255,255,.5)"/>
+                <path d="M52 78v12M46 84h12" stroke="rgba(212,175,55,.6)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M600 290v10M595 295h10" stroke="rgba(212,175,55,.5)" stroke-width="2" stroke-linecap="round"/>
+                <path d="M480 62 L556 88 V158 C556 212 522 252 480 268 C438 252 404 212 404 158 V88 Z" fill="url(#heroShieldFill)" stroke="url(#heroShieldStroke)" stroke-width="5" stroke-linejoin="round"/>
+                <path d="M452 158 L474 180 L512 132" stroke="url(#heroShieldStroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="hero-veil" aria-hidden="true"></div>
             <div class="txt">
               <div class="kicker" id="heroKicker" data-i18n="heroK0">Toko Software Digital</div>
               <h1 id="heroTitle" data-i18n="heroT0">Lisensi original, dikirim instan ke email kamu</h1>
               <p id="heroText" data-i18n="heroP0">Tidak ada ongkir dan tidak menunggu kurir — kode lisensi + link download tiba 1–5 menit setelah pembayaran.</p>
               <button class="cta" id="heroCta" data-i18n="heroCta">Belanja Sekarang</button>
             </div>
-            <div class="hero-art" aria-hidden="true">
-              <img src="assets/phantom-trading.png" alt="PhantomTrading" />
+            <div class="hero-badges" aria-hidden="true">
               <span class="hero-badge b1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></svg><span data-i18n="heroBadge1">Lisensi Original</span></span>
               <span class="hero-badge b2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg><span data-i18n="heroBadge2">Garansi 30 Hari</span></span>
               <span class="hero-badge b3"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 2L4.5 13.5H11L9.5 22 19 10h-6.5z"/></svg><span data-i18n="heroBadge3">Kirim 1–5 Menit</span></span>
@@ -783,6 +824,11 @@
             <button class="mini-banner mini-1" id="miniShip">
               <b data-i18n="miniShipT">Kirim Instan ⚡</b>
               <span data-i18n="miniShipD">Semua lisensi dikirim via email / WhatsApp 1–5 menit setelah pembayaran. Tanpa ongkir.</span>
+              <span class="mini-ship-rows">
+                <span class="mini-ship-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i18n="miniShip1">Email Instan</span></span>
+                <span class="mini-ship-row"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg><span data-i18n="miniShip2">WhatsApp</span></span>
+                <span class="mini-ship-row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg><span data-i18n="miniShip3">Link Download</span></span>
+              </span>
             </button>
           </div>
         </div>
@@ -1563,6 +1609,9 @@
         heroBadge1:"Lisensi Original",
         heroBadge2:"Garansi 30 Hari",
         heroBadge3:"Kirim 1–5 Menit",
+        miniShip1:"Email Instan",
+        miniShip2:"WhatsApp",
+        miniShip3:"Link Download",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Toko"},
       en:{
@@ -1798,6 +1847,9 @@
         heroBadge1:"Original Licence",
         heroBadge2:"30-Day Guarantee",
         heroBadge3:"Delivered in 1–5 Min",
+        miniShip1:"Instant Email",
+        miniShip2:"WhatsApp",
+        miniShip3:"Download Link",
         chatAdminTab:"CHAT ADMIN",
         waStore:"Store WhatsApp"}
     };
@@ -2034,6 +2086,9 @@
         heroBadge1:"Lesen Original",
         heroBadge2:"Jaminan 30 Hari",
         heroBadge3:"Dihantar 1–5 Minit",
+        miniShip1:"E-mel Segera",
+        miniShip2:"WhatsApp",
+        miniShip3:"Pautan Muat Turun",
         chatAdminTab:"CHAT ADMIN",
         waStore:"WhatsApp Kedai"};
     I18N.zh = {
@@ -2269,6 +2324,9 @@
         heroBadge1:"正版许可证",
         heroBadge2:"30天保障",
         heroBadge3:"1–5分钟送达",
+        miniShip1:"即时邮件",
+        miniShip2:"WhatsApp",
+        miniShip3:"下载链接",
         chatAdminTab:"联系管理员",
         waStore:"商店 WhatsApp"};
     I18N.ja = {
@@ -2504,6 +2562,9 @@
         heroBadge1:"正規ライセンス",
         heroBadge2:"30日間保証",
         heroBadge3:"1〜5分でお届け",
+        miniShip1:"即時メール",
+        miniShip2:"WhatsApp",
+        miniShip3:"ダウンロードリンク",
         chatAdminTab:"管理者にチャット",
         waStore:"ストアのWhatsApp"};
     I18N.ko = {
@@ -2739,6 +2800,9 @@
         heroBadge1:"정품 라이선스",
         heroBadge2:"30일 보증",
         heroBadge3:"1–5분 내 배송",
+        miniShip1:"즉시 이메일",
+        miniShip2:"WhatsApp",
+        miniShip3:"다운로드 링크",
         chatAdminTab:"관리자에게 채팅",
         waStore:"스토어 WhatsApp"};
     I18N.es = {
@@ -2974,6 +3038,9 @@
         heroBadge1:"Licencia Original",
         heroBadge2:"Garantía 30 Días",
         heroBadge3:"Envío en 1–5 Min",
+        miniShip1:"Email instantáneo",
+        miniShip2:"WhatsApp",
+        miniShip3:"Enlace de descarga",
         chatAdminTab:"CHAT CON EL ADMIN",
         waStore:"WhatsApp de la tienda"};
     I18N.fr = {
@@ -3209,6 +3276,9 @@
         heroBadge1:"Licence Originale",
         heroBadge2:"Garantie 30 Jours",
         heroBadge3:"Livré en 1–5 Min",
+        miniShip1:"E-mail instantané",
+        miniShip2:"WhatsApp",
+        miniShip3:"Lien de téléchargement",
         chatAdminTab:"CHAT AVEC L'ADMIN",
         waStore:"WhatsApp de la boutique"};
     I18N.de = {
@@ -3444,6 +3514,9 @@
         heroBadge1:"Original-Lizenz",
         heroBadge2:"30-Tage-Garantie",
         heroBadge3:"Versand in 1–5 Min",
+        miniShip1:"E-Mail sofort",
+        miniShip2:"WhatsApp",
+        miniShip3:"Download-Link",
         chatAdminTab:"ADMIN-CHAT",
         waStore:"WhatsApp des Shops"};
     I18N.pt = {
@@ -3679,6 +3752,9 @@
         heroBadge1:"Licença Original",
         heroBadge2:"Garantia de 30 Dias",
         heroBadge3:"Envio em 1–5 Min",
+        miniShip1:"E-mail instantâneo",
+        miniShip2:"WhatsApp",
+        miniShip3:"Link de download",
         chatAdminTab:"CHAT COM O ADMIN",
         waStore:"WhatsApp da loja"};
     I18N.ar = {
@@ -3914,6 +3990,9 @@
         heroBadge1:"ترخيص أصلي",
         heroBadge2:"ضمان 30 يومًا",
         heroBadge3:"التسليم خلال 1–5 دقائق",
+        miniShip1:"بريد فوري",
+        miniShip2:"واتساب",
+        miniShip3:"رابط التنزيل",
         chatAdminTab:"محادثة المشرف",
         waStore:"واتساب المتجر"};
     I18N.hi = {
@@ -4149,6 +4228,9 @@
         heroBadge1:"असली लाइसेंस",
         heroBadge2:"30 दिन की गारंटी",
         heroBadge3:"1–5 मिनट में डिलीवरी",
+        miniShip1:"तुरंत ईमेल",
+        miniShip2:"WhatsApp",
+        miniShip3:"डाउनलोड लिंक",
         chatAdminTab:"एडमिन से चैट",
         waStore:"स्टोर WhatsApp"};
     I18N.ru = {
@@ -4384,6 +4466,9 @@
         heroBadge1:"Оригинальная лицензия",
         heroBadge2:"Гарантия 30 дней",
         heroBadge3:"Доставка за 1–5 мин",
+        miniShip1:"Мгновенный e-mail",
+        miniShip2:"WhatsApp",
+        miniShip3:"Ссылка на скачивание",
         chatAdminTab:"ЧАТ С АДМИНОМ",
         waStore:"WhatsApp магазина"};
     I18N.th = {
@@ -4631,6 +4716,9 @@
         heroBadge1:"ลิขสิทธิ์แท้",
         heroBadge2:"รับประกัน 30 วัน",
         heroBadge3:"จัดส่งใน 1–5 นาที",
+        miniShip1:"อีเมลทันที",
+        miniShip2:"WhatsApp",
+        miniShip3:"ลิงก์ดาวน์โหลด",
         chatAdminTab:"แชทกับแอดมิน",
         waStore:"WhatsApp ของร้าน"};
     I18N.vi = {
@@ -4878,6 +4966,9 @@
         heroBadge1:"Giấy phép chính hãng",
         heroBadge2:"Bảo hành 30 ngày",
         heroBadge3:"Giao trong 1–5 phút",
+        miniShip1:"Email tức thì",
+        miniShip2:"WhatsApp",
+        miniShip3:"Liên kết tải xuống",
         chatAdminTab:"CHAT VỚI QUẢN TRỊ VIÊN",
         waStore:"WhatsApp cửa hàng"};
     I18N.tr = {
@@ -5125,6 +5216,9 @@
         heroBadge1:"Orijinal Lisans",
         heroBadge2:"30 Gün Garanti",
         heroBadge3:"1–5 Dakikada Teslim",
+        miniShip1:"Anında E-posta",
+        miniShip2:"WhatsApp",
+        miniShip3:"İndirme Bağlantısı",
         chatAdminTab:"YÖNETİCİ İLE SOHBET",
         waStore:"Mağaza WhatsApp"};
     I18N.nl = {
@@ -5372,6 +5466,9 @@
         heroBadge1:"Originele Licentie",
         heroBadge2:"30 Dagen Garantie",
         heroBadge3:"Levering in 1–5 Min",
+        miniShip1:"Directe e-mail",
+        miniShip2:"WhatsApp",
+        miniShip3:"Downloadlink",
         chatAdminTab:"CHAT MET ADMIN",
         waStore:"WhatsApp van de winkel"};
     I18N.it = {
@@ -5619,6 +5716,9 @@
         heroBadge1:"Licenza Originale",
         heroBadge2:"Garanzia 30 Giorni",
         heroBadge3:"Consegna in 1–5 Min",
+        miniShip1:"Email istantanea",
+        miniShip2:"WhatsApp",
+        miniShip3:"Link per il download",
         chatAdminTab:"CHAT CON L'ADMIN",
         waStore:"WhatsApp del negozio"};
     I18N.fil = {
@@ -5866,6 +5966,9 @@
         heroBadge1:"Orihinal na Lisensya",
         heroBadge2:"30-Araw na Garantiya",
         heroBadge3:"Padala sa 1–5 Minuto",
+        miniShip1:"Instant na Email",
+        miniShip2:"WhatsApp",
+        miniShip3:"Link sa Pag-download",
         chatAdminTab:"CHAT SA ADMIN",
         waStore:"WhatsApp ng Tindahan"};
     var CAT_TR = {
