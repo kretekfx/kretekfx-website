@@ -126,8 +126,9 @@ function public_customer(array $c): array
     ];
 }
 
-/** Kirim email apa pun. Jalur utama mail(), fallback SMTP bila dikonfigurasi.
- * Dipakai OTP, notifikasi owner, dan pengiriman lisensi.
+/** Kirim email apa pun. Jalur utama SMTP bila dikonfigurasi di config.php,
+ * fallback mail() bila SMTP gagal; bila SMTP tidak dikonfigurasi, mail()
+ * seperti dulu. Dipakai OTP, notifikasi owner, dan pengiriman lisensi.
  * Bila $html diisi, pesan dikirim sebagai multipart/alternative
  * (teks polos + HTML bermerek); bila tidak, tetap teks polos seperti dulu. */
 function send_mail(string $email, string $subject, string $text, ?string $html = null): bool
@@ -137,8 +138,10 @@ function send_mail(string $email, string $subject, string $text, ?string $html =
 
 /** Kirim email dengan lampiran file (dipakai "Kirim File ke Pembeli").
  * $attachments: daftar ['path' => ..., 'name' => ... (nama tampil),
- * 'mime' => ...]. Transportasi sama persis dengan send_mail() (mail()
- * dulu, fallback SMTP) — hanya isi pesannya yang jadi multipart/mixed. */
+ * 'mime' => ...]. Transportasi: SMTP dulu bila dikonfigurasi di config.php
+ * (mail() di shared hosting sering diterima server lokal tapi tidak pernah
+ * sampai ke Gmail), fallback mail() bila SMTP gagal — hanya isi pesannya
+ * yang jadi multipart/mixed. */
 function send_mail_with_attachment(string $email, string $subject, string $text, ?string $html, array $attachments): bool
 {
     global $config;
@@ -147,16 +150,26 @@ function send_mail_with_attachment(string $email, string $subject, string $text,
         . "Reply-To: " . $config['mail_from'] . "\r\n"
         . $part['headers'];
 
+    // SMTP DULU bila dikonfigurasi (lihat SETUP_AUTH.md).
+    // smtp_send() menambahkan sendiri From/Reply-To/Subject, jadi yang
+    // diteruskan hanya header isi ($part['headers': MIME + Content-Type).
+    // Bila SMTP gagal (false) atau melempar error, lanjut ke mail() di
+    // bawah sebagai fallback — satu kegagalan SMTP tidak boleh
+    // menggagalkan seluruh pengiriman.
+    if (!empty($config['smtp_host']) && !empty($config['smtp_user'])) {
+        require_once __DIR__ . '/smtp.php';
+        try {
+            if (smtp_send($config, $email, $subject, $part['body'], $part['headers'])) {
+                return true;
+            }
+        } catch (Throwable $e) {
+            error_log('KretekFX smtp_send gagal, fallback ke mail(): ' . $e->getMessage());
+        }
+    }
+
     $sent = @mail($email, $subject, $part['body'], $headers);
     if ($sent) {
         return true;
-    }
-    // Fallback: SMTP, hanya bila diisi di config.php (lihat SETUP_AUTH.md).
-    // smtp_send() menambahkan sendiri From/Reply-To/Subject, jadi yang
-    // diteruskan hanya header isi ($part['headers': MIME + Content-Type).
-    if (!empty($config['smtp_host']) && !empty($config['smtp_user'])) {
-        require_once __DIR__ . '/smtp.php';
-        return smtp_send($config, $email, $subject, $part['body'], $part['headers']);
     }
     return false;
 }
