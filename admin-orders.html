@@ -99,7 +99,7 @@
   </section>
 
   <section class="card hidden" id="licenseCard">
-    <h2>3. Lisensi Produk</h2>
+    <h2>3. Lisensi Produk &amp; Kirim File</h2>
     <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan ditandai Lunas. <b>Jangan isi lisensi palsu atau contoh.</b></p>
     <label for="licKey">Produk</label>
     <select id="licKey"></select>
@@ -110,10 +110,8 @@
       <button class="btn btn-outline" id="loadLicBtn" type="button">Lihat Isi Tersimpan</button>
     </div>
     <div id="licenseList" style="margin-top:14px"></div>
-  </section>
-
-  <section class="card hidden" id="fileCard">
-    <h2>4. Kirim File ke Pembeli</h2>
+    <hr style="margin:24px 0 4px;border:0;border-top:1px solid rgba(212,175,55,.35)">
+    <h3 style="margin:16px 0 12px;font-size:16px;color:#d4af37">Kirim File ke Pembeli</h3>
     <p class="muted">Pilih file, centang pesanan penerimanya di daftar pesanan (bagian 2), lalu klik Kirim File — file yang sama dikirim sebagai lampiran email ke semua pembeli yang tercentang. Tipe yang diizinkan: ZIP, PDF, EXE, MSI, DMG, TXT, DOCX, XLSX, PNG, JPG — maks 10 MB.</p>
     <label for="sendFileInput">File yang dikirim</label>
     <input type="file" id="sendFileInput">
@@ -122,7 +120,7 @@
     <div style="margin-top:12px">
       <button class="btn" id="sendFileBtn" type="button">Kirim File</button>
     </div>
-    <h2 style="margin-top:20px">Riwayat Pengiriman File</h2>
+    <h3 style="margin:20px 0 12px;font-size:16px;color:#d4af37">Riwayat Pengiriman File</h3>
     <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
   </section>
 
@@ -396,7 +394,6 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
-  el("fileCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
   loadSendHistory();
@@ -426,7 +423,6 @@ if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
-  el("fileCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
   loadSendHistory();
