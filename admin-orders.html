@@ -81,6 +81,11 @@
       <button class="btn" id="saveTokenBtn" type="button">Simpan &amp; Muat Pesanan</button>
     </div>
     <p class="muted" id="tokenState">Belum ada token di tab ini.</p>
+    <div style="margin-top:14px">
+      <button class="btn btn-outline" id="diagBtn" type="button">Tes Diagnostik Email</button>
+      <p class="muted">Mengirim satu email tes ke kretekfx@gmail.com dan menampilkan langkah SMTP-nya (connect / auth / kirim) — untuk mencari tahu kenapa email tidak sampai.</p>
+      <pre id="diagOut" class="hidden" style="background:#06070c;border:1px solid rgba(212,175,55,.35);border-radius:8px;padding:12px;overflow:auto;max-height:320px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.5;margin:10px 0 0"></pre>
+    </div>
   </section>
 
   <section class="card hidden" id="ordersCard">
@@ -392,6 +397,35 @@ async function loadLicenseIntoForm(){
   }
 }
 
+// Diagnostik email: memanggil api/mail-diag.php dan menampilkan JSON
+// langkah SMTP-nya apa adanya. Sengaja TIDAK memakai helper api():
+// api() melempar (dan membuang payload) bila data.ok=false — padahal
+// mail-diag justru mengembalikan ok=false saat SMTP gagal, dan langkah
+// gagal itulah yang harus terlihat. fetch + headers() yang sudah ada.
+async function runMailDiag(){
+  var btn = el("diagBtn");
+  var out = el("diagOut");
+  btn.disabled = true;
+  try {
+    var res = await fetch("api/mail-diag.php", {method: "POST", headers: headers(), body: JSON.stringify({to: "kretekfx@gmail.com"})});
+    var data;
+    try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP "+res.status+")"}; }
+    out.classList.remove("hidden");
+    out.textContent = JSON.stringify(data, null, 2);
+    if(data.ok){
+      showMsg("Diagnostik selesai: email tes terkirim lewat " + (data.transport_used || "?") + ".", "ok");
+    } else {
+      showMsg("Diagnostik selesai: " + (data.message || "SMTP gagal.") + " Transport: " + (data.transport_used || "?") + " — lihat detail JSON di bawah.", "warn");
+    }
+  } catch(e){
+    out.classList.remove("hidden");
+    out.textContent = "Gagal memanggil diagnostik: " + e.message;
+    showMsg("Gagal menjalankan diagnostik: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+
 el("saveTokenBtn").addEventListener("click", function(){
   var v = el("tokenInput").value.trim();
   if(!v){ showMsg("Tempel token admin dulu.", "err"); return; }
@@ -430,6 +464,7 @@ el("selectAllChk").addEventListener("change", function(){
 el("sendFileBtn").addEventListener("click", sendFile);
 el("saveLicBtn").addEventListener("click", saveLicense);
 el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
+el("diagBtn").addEventListener("click", runMailDiag);
 el("licKey").addEventListener("change", function(){ el("licText").value = ""; });
 
 if(token){
