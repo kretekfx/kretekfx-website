@@ -467,35 +467,6 @@
       .otp-boxes input{width:52px;height:58px;text-align:center;font-size:24px;font-weight:800;border:1px solid var(--border);border-radius:10px;background:var(--surface-2);color:var(--text);padding:0}
       .otp-boxes input:focus{border-color:var(--gold);outline:2px solid rgba(212,175,55,.4)}
       .otp-timer{color:var(--text-2);font-size:13px;text-align:center;margin:8px 0 0}
-      /* ---------- Dasbor Profil customer ---------- */
-      .prof-head{display:flex;align-items:center;gap:12px;min-width:0}
-      .prof-avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:800}
-      .prof-head-email{word-break:break-word}
-      .prof-tabs{display:flex;gap:6px;padding:12px 18px 0;flex:none;flex-wrap:wrap}
-      .prof-tab{flex:1;min-width:0;padding:9px 6px;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text-2);font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-      .prof-tab.on{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
-      .prof-pane{display:none}
-      .prof-pane.on{display:block}
-      .prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px 18px 0;flex:none}
-      .prof-stat{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;min-width:0}
-      .prof-stat b{display:block;font-size:19px;line-height:1.25;color:var(--gold-2);word-break:break-word}
-      .prof-stat span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--text-2)}
-      .prof-cards{padding:14px 18px 18px;display:grid;gap:10px}
-      .prof-card{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:14px}
-      .prof-card h3{margin:0 0 4px;font-size:15px}
-      .prof-card p{margin:0 0 10px;color:var(--text-2);font-size:13.5px;line-height:1.5}
-      .prof-card .row{display:flex;gap:8px;flex-wrap:wrap}
-      .prof-card .row a{color:var(--gold-2)}
-      .prof-lic{display:grid;gap:8px}
-      .prof-lic-item{background:var(--surface-2);border:1px solid var(--border);border-radius:10px;padding:12px}
-      .prof-lic-item .t{font-weight:700;line-height:1.35}
-      .prof-lic-item .m{font-size:13px;color:var(--text-2);margin-top:2px}
-      .prof-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
-      .prof-pill.ok{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
-      .prof-pill.wait{background:#3a2f10;color:#f0d47a;border:1px solid #6b5a1f}
-      .prof-meta{display:grid;gap:10px;margin-bottom:14px}
-      .prof-meta .lbl{font-size:12px;font-weight:700;color:var(--text-2)}
-      .prof-meta .val{font-weight:700;word-break:break-word}
       .nav-profile-sub{display:block;font-size:12px;font-weight:400;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
       .field input:disabled{opacity:.75}
       .order-item{border:1px solid var(--border);border-radius:10px;padding:12px 14px;margin-bottom:10px;background:var(--surface-2)}
@@ -1205,89 +1176,6 @@
           <button type="button" class="activation-close" id="ordersClose" aria-label="Tutup">&times;</button>
         </div>
         <div class="activation-body" id="ordersBody"><p class="info-intro" data-i18n="ordLoading">Memuat pesanan…</p></div>
-      </div>
-    </div>
-
-    <!-- ================= MODAL DASBOR PROFIL CUSTOMER ================= -->
-    <div class="activation-modal" id="profileModal" aria-hidden="true">
-      <div class="activation-backdrop" id="profileBackdrop"></div>
-      <div class="activation-box" role="dialog" aria-modal="true" aria-labelledby="profileTitle">
-        <div class="activation-head">
-          <div class="prof-head">
-            <span class="prof-avatar" id="profAvatar">?</span>
-            <div style="min-width:0">
-              <h2 id="profileTitle" data-i18n="profileDash">Dasbor Profil</h2>
-              <p class="prof-head-email" id="profHeadEmail"></p>
-            </div>
-          </div>
-          <button type="button" class="activation-close" id="profileClose" aria-label="Tutup">&times;</button>
-        </div>
-        <div class="prof-stats" role="group" aria-label="Ringkasan Akun">
-          <div class="prof-stat"><b id="profStatOrders">0</b><span data-i18n="profSumOrders">Jumlah Pesanan</span></div>
-          <div class="prof-stat"><b id="profStatPaid">0</b><span data-i18n="profSumPaid">Pesanan Lunas</span></div>
-          <div class="prof-stat"><b id="profStatSpent">Rp0</b><span data-i18n="profSumSpent">Total Belanja</span></div>
-        </div>
-        <div class="prof-tabs" role="tablist">
-          <button type="button" class="prof-tab on" data-ptab="info" data-i18n="profInfo">Info Akun</button>
-          <button type="button" class="prof-tab" data-ptab="orders" data-i18n="profOrders">Pesanan &amp; Pembayaran</button>
-          <button type="button" class="prof-tab" data-ptab="licenses" data-i18n="profLic">Lisensi Saya</button>
-          <button type="button" class="prof-tab" data-ptab="settings" data-i18n="profSettings">Pengaturan Akun</button>
-        </div>
-        <div class="activation-body">
-          <!-- Tab 1: Info Akun -->
-          <div class="prof-pane on" id="profPaneInfo">
-            <form id="profInfoForm" novalidate>
-              <div class="field"><label for="profName" data-i18n="nameL">Nama Lengkap *</label><input id="profName" autocomplete="name" /></div>
-              <div class="field"><label for="profEmail" data-i18n="emailL">Email *</label><input id="profEmail" type="email" readonly disabled /><div class="field-hint" data-i18n="profEmailNote">Email tidak bisa diubah — ini identitas akun kamu.</div></div>
-              <div class="field"><label for="profWa" data-i18n="waL">Nomor Telepon / WhatsApp *</label><input id="profWa" type="tel" inputmode="tel" autocomplete="tel" /></div>
-              <div class="auth-err" id="profInfoErr"></div>
-              <button class="btn btn-solid" type="submit" style="width:100%" id="profInfoSubmit" data-i18n="profSave">Simpan Perubahan</button>
-            </form>
-          </div>
-          <!-- Tab 2: Pesanan & Pembayaran -->
-          <div class="prof-pane" id="profPaneOrders">
-            <div id="profOrdersBody"><p class="info-intro" data-i18n="ordLoading">Memuat pesanan…</p></div>
-          </div>
-          <!-- Tab 3: Lisensi Saya -->
-          <div class="prof-pane" id="profPaneLicenses">
-            <div id="profLicBody"><p class="info-intro" data-i18n="ordLoading">Memuat pesanan…</p></div>
-          </div>
-          <!-- Tab 4: Pengaturan Akun -->
-          <div class="prof-pane" id="profPaneSettings">
-            <div class="prof-meta">
-              <div><div class="lbl" data-i18n="profEmailReg">Email terdaftar</div><div class="val" id="profRegEmail"></div></div>
-              <div><div class="lbl" data-i18n="profMemberSince">Member sejak</div><div class="val" id="profMemberSince"></div></div>
-            </div>
-            <form id="profPassForm" novalidate>
-              <div class="field"><label for="profOldPass" data-i18n="profOldPass">Kata Sandi Lama</label><input id="profOldPass" type="password" autocomplete="current-password" /></div>
-              <div class="field"><label for="profNewPass" data-i18n="profNewPass">Kata Sandi Baru</label><input id="profNewPass" type="password" autocomplete="new-password" placeholder="Minimal 8 karakter" data-i18n-ph="passPhMin" /></div>
-              <div class="field"><label for="profNewPass2" data-i18n="profNewPass2">Konfirmasi Kata Sandi Baru</label><input id="profNewPass2" type="password" autocomplete="new-password" /></div>
-              <div class="auth-err" id="profPassErr"></div>
-              <button class="btn btn-solid" type="submit" style="width:100%" data-i18n="profChangePass">Ganti Kata Sandi</button>
-            </form>
-            <div class="field" style="margin-top:18px"><label for="profLangSelect" data-i18n="profLang">Bahasa</label><select id="profLangSelect" class="lang-select" style="width:100%;min-height:44px"></select></div>
-            <button class="btn btn-outline" type="button" id="profLogoutBtn" style="width:100%;margin-top:6px" data-i18n="logoutW">Keluar</button>
-          </div>
-          <!-- Kartu bawah dasbor: selalu terlihat di semua tab -->
-          <div class="prof-cards">
-            <div class="prof-card">
-              <h3 data-i18n-html="copyTradeFreeHtml">Copy Trade <span class="free-pill">GRATIS</span></h3>
-              <p data-i18n="footerCopyTrade">Komunitas Telegram Kretek FX — Gratis</p>
-              <a class="btn btn-solid" href="https://t.me/KretekFX" target="_blank" rel="noopener" data-i18n="profCopyJoin" style="width:100%;text-align:center">Gabung Grup Gratis</a>
-            </div>
-            <div class="prof-card">
-              <h3 data-i18n="profHelpT">Bantuan &amp; Kontak</h3>
-              <p data-i18n="profHelpD">Butuh bantuan? Chat admin kami, kami bantu secepatnya.</p>
-              <div class="row">
-                <a class="btn" style="background:#128c4a;color:#fff;flex:1;min-width:130px;text-align:center" href="https://wa.me/6283811287467?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener" data-i18n="profWa1">Chat Admin 1</a>
-                <a class="btn" style="background:#128c4a;color:#fff;flex:1;min-width:130px;text-align:center" href="https://wa.me/6281220630086?text=Halo%20admin%2C%20saya%20mau%20bertanya%20tentang%20produk%20di%20Kretek%20FX." target="_blank" rel="noopener" data-i18n="profWa2">Chat Admin 2</a>
-              </div>
-              <div class="row" style="margin-top:10px">
-                <a href="faq/" data-i18n="help">Bantuan</a><span style="color:var(--text-2)">·</span><a href="hubungi-kami/" data-i18n="fContact">Hubungi Kami</a>
-              </div>
-            </div>
-          </div>
-        </div>
       </div>
     </div>
 
@@ -6146,8 +6034,6 @@
         el.addEventListener("click", function(){ document.getElementById("voucherInput").value=el.dataset.voucher; applyVoucher(el.dataset.voucher); });
       });
       var sel=document.getElementById("langSelect"); if(sel) sel.value=state.lang;
-      var pls2=document.getElementById("profLangSelect"); if(pls2) pls2.value=state.lang;
-      if(typeof profTab!=="undefined" && profTab==="orders" && document.getElementById("profileModal").classList.contains("open")) loadProfOrders();
       renderMenu(); renderGrid(); renderFeatured(); setHero(heroIdx); renderCart();
       if(state.cat!=="Semua") document.getElementById("recH").textContent = t("catPrefix")+catName(state.cat);
       if(state.detail && state.view==="detail") openDetail(state.detail.id);
@@ -6378,7 +6264,8 @@
       body.querySelectorAll("[data-prof]").forEach(function(el){
         el.addEventListener("click", function(){
           closeNavDrawer();
-          openProfileModal();
+          if(customer){ location.href = "profil/"; }
+          else openAuth("login");
         });
       });
       body.querySelectorAll("[data-msc]").forEach(function(el){
@@ -6907,81 +6794,6 @@
       try{ return d.toLocaleDateString(LOCALE_BY_LANG[state.lang] || "en-US", {day:"numeric", month:"short", year:"numeric"}); }catch(e){ return String(ds).slice(0, 10); }
     }
 
-    /* ==================== DASBOR PROFIL CUSTOMER ==================== */
-    var profTab = "info";
-    var profOrdersCache = null;
-    /* Ringkasan + daftar lisensi — satu fetch my-orders.php yang sama dipakai
-       tab Pesanan; dipanggil saat dasbor dibuka & setelah bukti bayar dikirim. */
-    function loadProfSummary(){
-      api("my-orders.php").then(function(r){
-        profOrdersCache = (r && r.ok && r.orders) ? r.orders : [];
-        renderProfSummary(profOrdersCache);
-        renderProfLicenses(profOrdersCache);
-      });
-    }
-    function renderProfSummary(orders){
-      var paid = orders.filter(function(o){ return o.status === "Lunas"; });
-      document.getElementById("profStatOrders").textContent = String(orders.length);
-      document.getElementById("profStatPaid").textContent = String(paid.length);
-      var sums = {}, counts = {};
-      paid.forEach(function(o){ var c = o.currency || "IDR"; sums[c] = (sums[c] || 0) + (o.total || 0); counts[c] = (counts[c] || 0) + 1; });
-      var bestCur = CUR_BY_LANG[state.lang] || "IDR", bestCount = -1;
-      Object.keys(sums).forEach(function(c){ if(counts[c] > bestCount){ bestCount = counts[c]; bestCur = c; } });
-      document.getElementById("profStatSpent").textContent = rpCur(sums[bestCur] || 0, bestCur);
-    }
-    function renderProfLicenses(orders){
-      var body = document.getElementById("profLicBody");
-      if(!body) return;
-      if(!orders.length){
-        body.innerHTML = '<div class="empty"><b>' + t("profLicEmptyT") + '</b><br>' + t("profLicEmptyD") + '</div>' +
-          '<button type="button" class="btn btn-solid" id="profLicShopBtn" style="width:100%;margin-top:10px">' + t("viewProducts") + '</button>';
-        var b = document.getElementById("profLicShopBtn");
-        if(b) b.addEventListener("click", function(){ closeProfileModal(); scrollRec(); });
-        return;
-      }
-      body.innerHTML = '<div class="prof-lic">' + orders.map(function(o){
-        var items = (o.items || []).map(function(it){ return esc(it.name || it.product || ""); }).join("; ");
-        var sent = !!o.delivered_at;
-        var dateHtml = sent ? '<div class="m">' + esc(fmt(t("profLicSentOn"), {date: fmtDate(o.delivered_at)})) + '</div>' : '';
-        return '<div class="prof-lic-item"><div class="t">' + esc(items || o.code) + '</div>' +
-          '<div class="m">' + esc(o.code) + ' · ' + esc(o.created_at || "") + '</div>' +
-          '<div style="margin-top:6px"><span class="prof-pill ' + (sent ? "ok" : "wait") + '">' + (sent ? t("profLicSent") : t("profLicSoon")) + '</span></div>' + dateHtml + '</div>';
-      }).join("") + '</div>';
-    }
-    function openProfileModal(){
-      if(!customer){ openAuth("login"); toast(t("profLoginFirst")); return; }
-      fillProfileForm();
-      showProfTab("info");
-      loadProfSummary();
-      document.getElementById("profileModal").classList.add("open");
-      document.getElementById("profileModal").setAttribute("aria-hidden","false");
-    }
-    function closeProfileModal(){
-      document.getElementById("profileModal").classList.remove("open");
-      document.getElementById("profileModal").setAttribute("aria-hidden","true");
-    }
-    function showProfTab(which){
-      profTab = which;
-      document.querySelectorAll(".prof-tab").forEach(function(b){ b.classList.toggle("on", b.dataset.ptab===which); });
-      document.querySelectorAll(".prof-pane").forEach(function(p){ p.classList.toggle("on", p.id==="profPane"+which.charAt(0).toUpperCase()+which.slice(1)); });
-      if(which==="orders") loadProfOrders();
-      if(which==="licenses" && profOrdersCache) renderProfLicenses(profOrdersCache);
-    }
-    function loadProfOrders(){
-      renderOrdersInto(document.getElementById("profOrdersBody"), {inProfile:true, onProofSent:function(){ loadProfOrders(); loadProfSummary(); }});
-    }
-    function fillProfileForm(){
-      if(!customer) return;
-      document.getElementById("profName").value = customer.name || "";
-      document.getElementById("profEmail").value = customer.email || "";
-      document.getElementById("profWa").value = customer.whatsapp || "";
-      document.getElementById("profAvatar").textContent = (customer.name||"?").trim().charAt(0).toUpperCase();
-      document.getElementById("profHeadEmail").textContent = customer.email || "";
-      var sel=document.getElementById("profLangSelect"); if(sel) sel.value=state.lang;
-      var re=document.getElementById("profRegEmail"); if(re) re.textContent = customer.email || "";
-      var ms=document.getElementById("profMemberSince"); if(ms) ms.textContent = customer.created_at ? fmtDate(customer.created_at) : "—";
-    }
-
     function renderCheckout(){
       var t=cartTotals();
       if(customer){
@@ -7287,51 +7099,7 @@
     document.getElementById("authBackdrop").addEventListener("click", closeAuth);
     document.getElementById("ordersClose").addEventListener("click", closeOrdersModal);
     document.getElementById("ordersBackdrop").addEventListener("click", closeOrdersModal);
-    document.getElementById("profileClose").addEventListener("click", closeProfileModal);
-    document.getElementById("profileBackdrop").addEventListener("click", closeProfileModal);
-    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ closeAuth(); closeOrdersModal(); closeProfileModal(); } });
-    document.querySelectorAll(".prof-tab").forEach(function(b){ b.addEventListener("click", function(){ showProfTab(b.dataset.ptab); }); });
-    document.getElementById("profInfoForm").addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var err = document.getElementById("profInfoErr"); err.textContent = "";
-      var btn = document.getElementById("profInfoSubmit"); btn.disabled = true; btn.textContent = t("authSending");
-      api("update-profile.php", {method:"POST", body:JSON.stringify({
-        name: document.getElementById("profName").value.trim(),
-        whatsapp: document.getElementById("profWa").value.trim()
-      })}).then(function(r){
-        btn.disabled = false; btn.textContent = t("profSave");
-        if(r && r.ok){
-          if(r.customer){ customer = r.customer; renderCustomer(); fillProfileForm(); }
-          toast(authMsg(r.message));
-        } else err.textContent = (r && r.message) ? authMsg(r.message) : t("eBadResp");
-      });
-    });
-    document.getElementById("profPassForm").addEventListener("submit", function(ev){
-      ev.preventDefault();
-      var err = document.getElementById("profPassErr"); err.textContent = "";
-      var np = document.getElementById("profNewPass").value;
-      var np2 = document.getElementById("profNewPass2").value;
-      if(np.length < 8){ err.textContent = t("profPassShort"); return; }
-      if(np !== np2){ err.textContent = t("profPassMismatch"); return; }
-      api("change-password.php", {method:"POST", body:JSON.stringify({
-        current_password: document.getElementById("profOldPass").value,
-        new_password: np,
-        confirm_password: np2
-      })}).then(function(r){
-        if(r && r.ok){
-          document.getElementById("profOldPass").value = "";
-          document.getElementById("profNewPass").value = "";
-          document.getElementById("profNewPass2").value = "";
-          toast(authMsg(r.message));
-        } else err.textContent = (r && r.message) ? authMsg(r.message) : t("eBadResp");
-      });
-    });
-    document.getElementById("profLangSelect").addEventListener("change", function(ev){ setLang(ev.target.value); });
-    document.getElementById("profLogoutBtn").addEventListener("click", function(){
-      api("logout.php", {method:"POST"}).then(function(){
-        customer = null; renderCustomer(); closeProfileModal(); toast(t("eLoggedOut"));
-      });
-    });
+    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ closeAuth(); closeOrdersModal(); } });
     document.getElementById("toLoginLink").addEventListener("click", function(){ showAuthPane("login"); });
     document.getElementById("toRegisterLink").addEventListener("click", function(){ showAuthPane("register"); });
     document.getElementById("otpBackLink").addEventListener("click", function(){ showAuthPane(otpState.returnTo || "login"); });
@@ -7474,7 +7242,6 @@
     document.getElementById("langSelect").innerHTML = LANGS.map(function(L){
       return '<option value="'+L.code+'"'+(L.code===state.lang?" selected":"")+'>'+L.name+'</option>';
     }).join("");
-    var pls=document.getElementById("profLangSelect"); if(pls){ pls.innerHTML = LANGS.map(function(L){ return '<option value="'+L.code+'">'+L.name+'</option>'; }).join(""); pls.value=state.lang; }
     if(!SHOW_SIDE_PRODUCTS){ var rs=document.getElementById("recSection"); if(rs) rs.style.display="none"; } /* sembunyikan seksi produk sampingan (judul + grid + toolbar) */
     if(!SHOW_PAYMENT_METHODS){ var fp=document.getElementById("footPayCol"); if(fp) fp.style.display="none"; } /* sembunyikan kolom Pembayaran di footer */
     applyLang(); /* terapkan bahasa default (en bila belum pernah memilih) ke semua teks statis */
