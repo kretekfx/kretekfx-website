@@ -44,6 +44,12 @@
   .muted{color:#9aa0b0;font-size:13px}
   .lic-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
   .lic-item:last-child{border-bottom:0}
+  .check-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9aa0b0;cursor:pointer;user-select:none;white-space:nowrap}
+  .check-wrap input{width:18px;height:18px;accent-color:#d4af37;cursor:pointer}
+  .send-recip{padding:6px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .send-recip:last-child{border-bottom:0}
+  .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .hist-item:last-child{border-bottom:0}
   .hidden{display:none}
   footer{text-align:center;color:#5c6376;font-size:12px;padding:20px}
   footer a{color:#d4af37}
@@ -86,6 +92,10 @@
       </div>
     </div>
     <div id="ordersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
+    <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
+      <label class="check-wrap"><input type="checkbox" id="selectAllChk"> Pilih semua pesanan yang tampil</label>
+      <span class="muted" id="selCount">0 pesanan dipilih</span>
+    </div>
   </section>
 
   <section class="card hidden" id="licenseCard">
@@ -102,6 +112,20 @@
     <div id="licenseList" style="margin-top:14px"></div>
   </section>
 
+  <section class="card hidden" id="fileCard">
+    <h2>4. Kirim File ke Pembeli</h2>
+    <p class="muted">Pilih file, centang pesanan penerimanya di daftar pesanan (bagian 2), lalu klik Kirim File — file yang sama dikirim sebagai lampiran email ke semua pembeli yang tercentang. Tipe yang diizinkan: ZIP, PDF, EXE, MSI, DMG, TXT, DOCX, XLSX, PNG, JPG — maks 10 MB.</p>
+    <label for="sendFileInput">File yang dikirim</label>
+    <input type="file" id="sendFileInput">
+    <label>Penerima yang dipilih (<span id="sendCount">0</span>)</label>
+    <div id="sendRecipients"><p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2.</p></div>
+    <div style="margin-top:12px">
+      <button class="btn" id="sendFileBtn" type="button">Kirim File</button>
+    </div>
+    <h2 style="margin-top:20px">Riwayat Pengiriman File</h2>
+    <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
+  </section>
+
   <footer><a href="https://kretekfx.com/">← Kembali ke toko</a> · Admin Pesanan Kretek FX</footer>
 </main>
 
@@ -111,6 +135,7 @@ var TOKEN_KEY = "kfx_admin_token";
 var token = sessionStorage.getItem(TOKEN_KEY) || "";
 var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
 var licensedMap = {};
+var selectedOrders = {}; // kode pesanan -> {code, name, email, member} (penerima file tercentang)
 
 function el(id){ return document.getElementById(id); }
 function showMsg(text, kind){
@@ -209,7 +234,7 @@ function renderOrders(orders, licensed){
         '</div>';
     }
     return '<div class="order' + (paid ? " paid" : "") + '">' +
-      '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
+      '<div class="order-top"><label class="check-wrap"><input type="checkbox" class="order-check" data-code="' + esc(o.code) + '" data-name="' + esc(o.name) + '" data-email="' + esc(o.email) + '" data-member="' + esc(o.customer_id ? memberIdFmt(o.customer_id) : "Tamu") + '"' + (selectedOrders[o.code] ? " checked" : "") + '> Pilih</label><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
       '<dl>' +
       '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
       '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
@@ -227,6 +252,90 @@ function renderOrders(orders, licensed){
   list.querySelectorAll("[data-resend]").forEach(function(btn){
     btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-resend"), true); });
   });
+  list.querySelectorAll(".order-check").forEach(function(cb){
+    cb.addEventListener("change", function(){
+      var code = cb.getAttribute("data-code");
+      if(cb.checked){
+        selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
+      } else {
+        delete selectedOrders[code];
+      }
+      updateSelectionUI();
+    });
+  });
+  updateSelectionUI();
+}
+
+/* Pilihan penerima file: penghitung + ringkasan di panel kirim + status
+   "pilih semua". Pilihan tersimpan di selectedOrders walau daftar pesanan
+   di-render ulang (ganti filter / muat ulang). */
+function updateSelectionUI(){
+  var codes = Object.keys(selectedOrders);
+  el("selCount").textContent = codes.length + " pesanan dipilih";
+  el("sendCount").textContent = codes.length;
+  var box = el("sendRecipients");
+  if(!codes.length){
+    box.innerHTML = '<p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2.</p>';
+  } else {
+    box.innerHTML = codes.map(function(c){
+      var s = selectedOrders[c];
+      return '<div class="send-recip"><b>' + esc(s.code) + '</b> — ' + esc(s.name) + ' (' + esc(s.email) + ') · ' + esc(s.member) + '</div>';
+    }).join("");
+  }
+  var boxes = Array.prototype.slice.call(el("ordersList").querySelectorAll(".order-check"));
+  var all = el("selectAllChk");
+  if(all){
+    all.checked = boxes.length > 0 && boxes.every(function(b){ return b.checked; });
+  }
+}
+
+async function loadSendHistory(){
+  var box = el("sendHistoryList");
+  try {
+    var data = await api("api/admin-send-file.php", {headers: headers()});
+    var rows = data.history || [];
+    if(!rows.length){ box.innerHTML = '<p class="muted">Belum ada file yang dikirim.</p>'; return; }
+    box.innerHTML = rows.map(function(r){
+      var size = r.size_bytes >= 1048576 ? (r.size_bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(r.size_bytes / 1024)) + " KB";
+      return '<div class="hist-item"><b>' + esc(r.original_name) + '</b> (' + size + ')<br><span class="muted">' + esc(r.order_code) + ' — ' + esc(r.buyer_name) + ' (' + esc(r.buyer_email) + ') · ' + esc(r.sent_at || "") + '</span></div>';
+    }).join("");
+  } catch(e){
+    box.innerHTML = '<p class="muted">Riwayat gagal dimuat: ' + esc(e.message) + '</p>';
+  }
+}
+
+async function sendFile(){
+  var input = el("sendFileInput");
+  var file = input.files && input.files[0];
+  if(!file){ showMsg("Pilih file dulu.", "err"); return; }
+  var codes = Object.keys(selectedOrders);
+  if(!codes.length){ showMsg("Belum ada pesanan yang dipilih. Centang dulu pesanan yang mau dikirimi file di bagian 2.", "err"); return; }
+  if(file.size > 10 * 1024 * 1024){ showMsg("Ukuran file maksimal 10 MB.", "err"); return; }
+  var fd = new FormData();
+  fd.append("file", file);
+  fd.append("codes", JSON.stringify(codes));
+  var btn = el("sendFileBtn");
+  btn.disabled = true;
+  try {
+    var res = await fetch("api/admin-send-file.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
+    var data;
+    try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP " + res.status + ")"}; }
+    if(!res.ok || !data.ok){ throw new Error(data.message || ("Gagal mengirim file (HTTP " + res.status + ")")); }
+    var extra = "";
+    if(data.failed && data.failed.length){
+      extra = "\n\nGagal terkirim ke: " + data.failed.map(function(f){ return f.code + " (" + (f.message || "") + ")"; }).join(", ");
+    }
+    showMsg((data.message || "File terkirim.") + extra, data.failed && data.failed.length ? "warn" : "ok");
+    input.value = "";
+    selectedOrders = {};
+    updateSelectionUI();
+    loadOrders();
+    loadSendHistory();
+  } catch(e){
+    showMsg("Gagal mengirim file: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
 }
 
 async function markPaid(code, resend){
@@ -287,11 +396,28 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("fileCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
+  loadSendHistory();
 });
 el("refreshBtn").addEventListener("click", loadOrders);
 el("statusFilter").addEventListener("change", loadOrders);
+el("selectAllChk").addEventListener("change", function(){
+  var boxes = el("ordersList").querySelectorAll(".order-check");
+  var on = el("selectAllChk").checked;
+  boxes.forEach(function(cb){
+    cb.checked = on;
+    var code = cb.getAttribute("data-code");
+    if(on){
+      selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
+    } else {
+      delete selectedOrders[code];
+    }
+  });
+  updateSelectionUI();
+});
+el("sendFileBtn").addEventListener("click", sendFile);
 el("saveLicBtn").addEventListener("click", saveLicense);
 el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
 el("licKey").addEventListener("change", function(){ el("licText").value = ""; });
@@ -300,8 +426,10 @@ if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("fileCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
+  loadSendHistory();
 }
 </script>
 </body>
