@@ -15,6 +15,8 @@ declare(strict_types=1);
 
 /**
  * @param array  $items    item pesanan (name/qty/price)
+ * @param string $email    email pembeli (tampil di notifikasi; kosong -> "-")
+ * @param string $whatsapp nomor WhatsApp pembeli (tampil; kosong -> "-")
  * @param string $apiBase  opsional, untuk tes lokal: ganti base URL API
  *                         Telegram (mis. http://127.0.0.1:PORT). Default:
  *                         https://api.telegram.org
@@ -27,6 +29,8 @@ function notify_telegram_new_order(
     string $currency,
     string $payment,
     array $config,
+    ?string $email = null,
+    ?string $whatsapp = null,
     ?string $apiBase = null
 ): bool {
     $token = trim((string) ($config['telegram_bot_token'] ?? ''));
@@ -41,8 +45,12 @@ function notify_telegram_new_order(
     }
     $time = (new DateTimeImmutable('now', new DateTimeZone('Asia/Jakarta')))
         ->format('d M Y H:i') . ' WIB';
+    $emailLine = trim((string) ($email ?? '')) !== '' ? trim((string) $email) : '-';
+    $waLine = trim((string) ($whatsapp ?? '')) !== '' ? trim((string) $whatsapp) : '-';
     $text = "🛒 Pesanan baru Kretek FX: $code\n"
         . "Pembeli: $name\n"
+        . "Email: $emailLine\n"
+        . "WhatsApp: $waLine\n"
         . "Item:\n" . implode("\n", $lines) . "\n"
         . 'Total: ' . number_format($total, 0, ',', '.') . " $currency\n"
         . "Pembayaran: $payment\n"
@@ -121,6 +129,7 @@ function notify_telegram_proof(
     string $currency,
     string $filePath,
     array $config,
+    ?string $email = null,
     ?string $apiBase = null
 ): bool {
     $token = trim((string) ($config['telegram_bot_token'] ?? ''));
@@ -133,6 +142,7 @@ function notify_telegram_proof(
     $url = $base . '/bot' . $token . '/sendPhoto';
     $caption = "📸 Bukti pembayaran masuk: $code\n"
         . "Pembeli: $name\n"
+        . (trim((string) ($email ?? '')) !== '' ? 'Email: ' . trim((string) $email) . "\n" : '')
         . 'Total: ' . number_format($total, 0, ',', '.') . " $currency\n"
         . "Cek bukti di atas, lalu tandai Lunas di halaman admin: https://kretekfx.com/admin-orders.html";
 
