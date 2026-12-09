@@ -304,12 +304,6 @@ function memberIdFmt(id){ var n = parseInt(id, 10); if(!n) return ""; var s = St
    tanggal dihapus. */
 function orderCardHtml(o, licensed, isTrash){
     var paid = o.status === "Lunas";
-    var itemsHtml = (o.items || []).map(function(it){
-      var has = !!licensed[it.product_key];
-      var cls = has ? "lic ok" : "lic miss";
-      var mark = has ? "✔ Lisensi tersedia" : "⚠ Lisensi BELUM tersimpan";
-      return '<div class="' + cls + '">' + esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1) + ' — ' + mark + '</div>';
-    }).join("");
     var itemsText = (o.items || []).map(function(it){
       return esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1);
     }).join('<br>') || '—';
@@ -359,7 +353,6 @@ function orderCardHtml(o, licensed, isTrash){
       '<dt>Pembayaran</dt><dd>' + payText + '</dd>' +
       trashRow +
       '</dl>' +
-      itemsHtml +
       proofHtml +
       '<div class="actions">' + actionsHtml + '</div>' +
       '</div>';
