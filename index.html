@@ -470,6 +470,10 @@
       .order-item .oi-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700}
       .order-item .oi-status{color:var(--gold-2)}
       .order-item .oi-meta{color:var(--text-2);font-size:13px;margin-top:4px;line-height:1.5}
+      /* Sub-menu filter daftar pesanan: Aktif / Dibatalkan. */
+      .ord-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+      .ord-filter-btn{flex:0 0 auto;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap;min-height:38px}
+      .ord-filter-btn.sel{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
       @media (max-width:640px){ .otp-boxes input{width:44px;height:52px;font-size:22px} }
 
       .info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
@@ -574,17 +578,25 @@
       .hero-banner{margin-top:12px;border-radius:10px;overflow:hidden;border:1px solid rgba(212,175,55,.5);background:#05060a;box-shadow:var(--shadow)}
       .hero-banner-media{position:relative}
       .hero-banner img{display:block;width:100%;height:auto}
-      .hero-banner-cap{padding:16px 24px 20px;background:linear-gradient(180deg,#0a0c14,#101527);border-top:1px solid rgba(212,175,55,.35)}
+      .hero-banner-cap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 24px 16px;background:linear-gradient(180deg,#0a0c14,#101527);border-top:1px solid rgba(212,175,55,.35)}
       .hero-banner-ctas{display:flex;gap:10px;flex-wrap:wrap;margin-top:0}
-      .hero-banner-cap{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:14px 24px 16px}
       .hb-info{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
       .hb-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid rgba(212,175,55,.45);border-radius:20px;background:rgba(212,175,55,.08);color:var(--gold-2);font-size:13px;font-weight:700;white-space:nowrap}
       .hb-chip b{color:#fff}
-      /* Potong ruang gelap kosong di bawah gambar banner (desktop): tagline berakhir
-         di baris ~735/912, jadi frame 2736/800 menampilkan gambar utuh sampai baris 800 */
-      @media (min-width:641px){
+      /* Gambar banner full-bleed (diukur dari banner.webp 2736x912): tagline + medali
+         berakhir di baris ~720/912, jadi 21% bawah gambar adalah ruang gelap kosong.
+         Pada layar lebar (min 1100px) ruang itu cukup untuk cap overlay (~62px) tanpa
+         menutupi teks; di bawah itu cap kembali jadi strip di bawah gambar. */
+      @media (min-width:641px) and (max-width:1099px){
         .hero-banner-media{aspect-ratio:2736/800;overflow:hidden}
         .hero-banner-media img{width:100%;height:100%;object-fit:cover;object-position:center top}
+      }
+      @media (min-width:1100px){
+        .hero-banner{position:relative}
+        .hero-banner-media{aspect-ratio:2736/940;overflow:hidden}
+        .hero-banner-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+        .hero-banner-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;border-top:0;padding:10px 24px 12px;background:linear-gradient(180deg,rgba(5,6,10,0) 0%,rgba(5,6,10,.55) 45%,rgba(5,6,10,.88) 100%)}
+        .hero-banner-cap .hb-btn{min-height:2.5rem}
       }
       .hb-btn{border-radius:6px;font-weight:800;padding:0 20px;min-height:2.8rem;display:inline-flex;align-items:center;gap:8px}
       .hb-gold{background:var(--gold);color:var(--ink-on-gold)}
@@ -1214,6 +1226,23 @@
       </div>
     </div>
 
+    <!-- ================= MODAL KONFIRMASI BATALKAN PESANAN ================= -->
+    <div class="activation-modal" id="cancelModal" aria-hidden="true">
+      <div class="activation-backdrop" id="cancelBackdrop"></div>
+      <div class="activation-box" role="dialog" aria-modal="true" aria-labelledby="cancelTitle" style="width:min(440px,100%)">
+        <div class="activation-head">
+          <div><h2 id="cancelTitle" data-i18n="ordCancel">Batalkan Pesanan</h2><p id="cancelMsg"></p></div>
+          <button type="button" class="activation-close" id="cancelClose" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="activation-body">
+          <div class="activation-actions" style="margin-top:0">
+            <button type="button" class="btn btn-solid" id="cancelNo" data-i18n="ordCancelNo">Tidak Jadi</button>
+            <button type="button" class="btn" id="cancelYes" data-i18n="ordCancelYes" style="background:transparent;color:#ff9d9d;border:1px solid #5a2e2e">Ya, Batalkan Pesanan</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -1484,6 +1513,10 @@
         ordCancelDone:"Pesanan ini sudah dibatalkan sebelumnya.",
         ordCancelNotFound:"Pesanan tidak ditemukan.",
         ordCancelFail:"Pesanan gagal dibatalkan. Coba lagi ya.",
+        ordFilterActive:"Pesanan Aktif",
+        ordEmptyCancelledD:"Belum ada pesanan yang dibatalkan.",
+        ordCancelYes:"Ya, Batalkan Pesanan",
+        ordCancelNo:"Tidak Jadi",
         ordSub:"Riwayat pesanan di akun ini (termasuk pesanan tamu dengan email yang sama).",
         otpLoginLink:"Masuk dengan kode OTP email",
         otpLoginNote:"Kami kirim kode 6 digit ke email kamu — tanpa password.",
@@ -1723,6 +1756,10 @@
         ordCancelDone:"This order has already been cancelled.",
         ordCancelNotFound:"Order not found.",
         ordCancelFail:"Failed to cancel the order. Please try again.",
+        ordFilterActive:"Active Orders",
+        ordEmptyCancelledD:"No cancelled orders yet.",
+        ordCancelYes:"Yes, Cancel Order",
+        ordCancelNo:"Don’t Cancel",
         ordSub:"Order history for this account (including guest orders with the same email).",
         otpLoginLink:"Log in with an email OTP code",
         otpLoginNote:"We send a 6-digit code to your email — no password needed.",
@@ -1963,6 +2000,10 @@
         ordCancelDone:"Pesanan ini sudah dibatalkan sebelum ini.",
         ordCancelNotFound:"Pesanan tidak dijumpai.",
         ordCancelFail:"Gagal membatalkan pesanan. Cuba lagi.",
+        ordFilterActive:"Pesanan Aktif",
+        ordEmptyCancelledD:"Belum ada pesanan yang dibatalkan.",
+        ordCancelYes:"Ya, Batalkan Pesanan",
+        ordCancelNo:"Tidak Jadi",
         ordSub:"Sejarah pesanan dalam akaun ini (termasuk pesanan tetamu dengan e-mel yang sama).",
         otpLoginLink:"Log masuk dengan kod OTP e-mel",
         otpLoginNote:"Kami hantar kod 6 digit ke e-mel anda — tanpa kata laluan.",
@@ -2202,6 +2243,10 @@
         ordCancelDone:"该订单已被取消。",
         ordCancelNotFound:"未找到订单。",
         ordCancelFail:"取消订单失败，请重试。",
+        ordFilterActive:"进行中的订单",
+        ordEmptyCancelledD:"暂无已取消的订单。",
+        ordCancelYes:"是，取消订单",
+        ordCancelNo:"不取消",
         ordSub:"此账户的订单记录（包括使用同一邮箱的访客订单）。",
         otpLoginLink:"使用邮箱 OTP 验证码登录",
         otpLoginNote:"我们会向您的邮箱发送 6 位验证码——无需密码。",
@@ -2441,6 +2486,10 @@
         ordCancelDone:"この注文はすでにキャンセルされています。",
         ordCancelNotFound:"注文が見つかりません。",
         ordCancelFail:"注文のキャンセルに失敗しました。もう一度お試しください。",
+        ordFilterActive:"アクティブな注文",
+        ordEmptyCancelledD:"キャンセルされた注文はまだありません。",
+        ordCancelYes:"はい、注文をキャンセル",
+        ordCancelNo:"キャンセルしない",
         ordSub:"このアカウントの注文履歴（同じメールアドレスのゲスト注文を含む）。",
         otpLoginLink:"メールOTPコードでログイン",
         otpLoginNote:"6桁のコードをメールに送信します——パスワードは不要です。",
@@ -2680,6 +2729,10 @@
         ordCancelDone:"이 주문은 이미 취소되었습니다.",
         ordCancelNotFound:"주문을 찾을 수 없습니다.",
         ordCancelFail:"주문 취소에 실패했습니다. 다시 시도해 주세요.",
+        ordFilterActive:"진행 중인 주문",
+        ordEmptyCancelledD:"취소된 주문이 아직 없습니다。",
+        ordCancelYes:"예, 주문 취소",
+        ordCancelNo:"취소하지 않기",
         ordSub:"이 계정의 주문 내역(동일 이메일의 비회원 주문 포함).",
         otpLoginLink:"이메일 OTP 코드로 로그인",
         otpLoginNote:"6자리 코드를 이메일로 보내드립니다 — 비밀번호가 필요 없습니다.",
@@ -2919,6 +2972,10 @@
         ordCancelDone:"Este pedido ya fue cancelado.",
         ordCancelNotFound:"Pedido no encontrado.",
         ordCancelFail:"No se pudo cancelar el pedido. Inténtalo de nuevo.",
+        ordFilterActive:"Pedidos activos",
+        ordEmptyCancelledD:"Aún no hay pedidos cancelados.",
+        ordCancelYes:"Sí, cancelar pedido",
+        ordCancelNo:"No cancelar",
         ordSub:"Historial de pedidos de esta cuenta (incluidos los pedidos de invitado con el mismo correo).",
         otpLoginLink:"Iniciar sesión con un código OTP por correo",
         otpLoginNote:"Te enviamos un código de 6 dígitos a tu correo, sin contraseña.",
@@ -3158,6 +3215,10 @@
         ordCancelDone:"Cette commande a déjà été annulée.",
         ordCancelNotFound:"Commande introuvable.",
         ordCancelFail:"Échec de l'annulation de la commande. Veuillez réessayer.",
+        ordFilterActive:"Commandes actives",
+        ordEmptyCancelledD:"Aucune commande annulée pour le moment.",
+        ordCancelYes:"Oui, annuler la commande",
+        ordCancelNo:"Ne pas annuler",
         ordSub:"Historique des commandes de ce compte (y compris les commandes invité avec le même e-mail).",
         otpLoginLink:"Se connecter avec un code OTP par e-mail",
         otpLoginNote:"Nous envoyons un code à 6 chiffres à votre e-mail — sans mot de passe.",
@@ -3397,6 +3458,10 @@
         ordCancelDone:"Diese Bestellung wurde bereits storniert.",
         ordCancelNotFound:"Bestellung nicht gefunden.",
         ordCancelFail:"Stornierung fehlgeschlagen. Bitte versuche es erneut.",
+        ordFilterActive:"Aktive Bestellungen",
+        ordEmptyCancelledD:"Noch keine stornierten Bestellungen.",
+        ordCancelYes:"Ja, Bestellung stornieren",
+        ordCancelNo:"Nicht stornieren",
         ordSub:"Bestellverlauf dieses Kontos (einschließlich Gastbestellungen mit derselben E-Mail).",
         otpLoginLink:"Mit einem OTP-Code per E-Mail anmelden",
         otpLoginNote:"Wir senden einen 6-stelligen Code an Ihre E-Mail — ganz ohne Passwort.",
@@ -3636,6 +3701,10 @@
         ordCancelDone:"Este pedido já foi cancelado.",
         ordCancelNotFound:"Pedido não encontrado.",
         ordCancelFail:"Falha ao cancelar o pedido. Tente novamente.",
+        ordFilterActive:"Pedidos ativos",
+        ordEmptyCancelledD:"Ainda não há pedidos cancelados.",
+        ordCancelYes:"Sim, cancelar pedido",
+        ordCancelNo:"Não cancelar",
         ordSub:"Histórico de pedidos desta conta (incluindo pedidos de convidado com o mesmo e-mail).",
         otpLoginLink:"Entrar com código OTP por e-mail",
         otpLoginNote:"Enviamos um código de 6 dígitos ao seu e-mail — sem senha.",
@@ -3875,6 +3944,10 @@
         ordCancelDone:"تم إلغاء هذا الطلب من قبل.",
         ordCancelNotFound:"الطلب غير موجود.",
         ordCancelFail:"تعذّر إلغاء الطلب. حاول مرة أخرى.",
+        ordFilterActive:"الطلبات النشطة",
+        ordEmptyCancelledD:"لا توجد طلبات ملغاة بعد.",
+        ordCancelYes:"نعم، إلغاء الطلب",
+        ordCancelNo:"لا تلغِ",
         ordSub:"سجل طلبات هذا الحساب (بما في ذلك طلبات الضيوف بنفس البريد الإلكتروني).",
         otpLoginLink:"تسجيل الدخول برمز OTP عبر البريد الإلكتروني",
         otpLoginNote:"نرسل رمزًا من 6 أرقام إلى بريدك الإلكتروني — دون الحاجة إلى كلمة مرور.",
@@ -4114,6 +4187,10 @@
         ordCancelDone:"यह ऑर्डर पहले ही रद्द किया जा चुका है।",
         ordCancelNotFound:"ऑर्डर नहीं मिला।",
         ordCancelFail:"ऑर्डर रद्द करने में विफल। कृपया पुनः प्रयास करें।",
+        ordFilterActive:"सक्रिय ऑर्डर",
+        ordEmptyCancelledD:"अभी तक कोई रद्द किया गया ऑर्डर नहीं है।",
+        ordCancelYes:"हाँ, ऑर्डर रद्द करें",
+        ordCancelNo:"रद्द न करें",
         ordSub:"इस खाते का ऑर्डर इतिहास (उसी ईमेल वाले अतिथि ऑर्डर सहित)।",
         otpLoginLink:"ईमेल OTP कोड से लॉग इन करें",
         otpLoginNote:"हम आपके ईमेल पर 6 अंकों का कोड भेजते हैं — बिना पासवर्ड के।",
@@ -4353,6 +4430,10 @@
         ordCancelDone:"Этот заказ уже был отменён.",
         ordCancelNotFound:"Заказ не найден.",
         ordCancelFail:"Не удалось отменить заказ. Попробуйте ещё раз.",
+        ordFilterActive:"Активные заказы",
+        ordEmptyCancelledD:"Отменённых заказов пока нет.",
+        ordCancelYes:"Да, отменить заказ",
+        ordCancelNo:"Не отменять",
         ordSub:"История заказов этого аккаунта (включая гостевые заказы с тем же e-mail).",
         otpLoginLink:"Войти по коду OTP из письма",
         otpLoginNote:"Мы отправляем 6-значный код на ваш e-mail — без пароля.",
@@ -4592,6 +4673,10 @@
         ordCancelDone:"คำสั่งซื้อนี้ถูกยกเลิกไปแล้ว",
         ordCancelNotFound:"ไม่พบคำสั่งซื้อ",
         ordCancelFail:"ยกเลิกคำสั่งซื้อไม่สำเร็จ โปรดลองอีกครั้ง",
+        ordFilterActive:"คำสั่งซื้อที่ใช้งานอยู่",
+        ordEmptyCancelledD:"ยังไม่มีคำสั่งซื้อที่ถูกยกเลิก",
+        ordCancelYes:"ใช่, ยกเลิกคำสั่งซื้อ",
+        ordCancelNo:"ไม่ยกเลิก",
         ordSub:"ประวัติคำสั่งซื้อของบัญชีนี้ (รวมถึงคำสั่งซื้อแบบแขกที่ใช้อีเมลเดียวกัน)",
         otpLoginLink:"เข้าสู่ระบบด้วยรหัส OTP ทางอีเมล",
         otpLoginNote:"เราจะส่งรหัส 6 หลักไปยังอีเมลของคุณ — ไม่ต้องใช้รหัสผ่าน",
@@ -4843,6 +4928,10 @@
         ordCancelDone:"Đơn hàng này đã được hủy trước đó.",
         ordCancelNotFound:"Không tìm thấy đơn hàng.",
         ordCancelFail:"Hủy đơn hàng thất bại. Vui lòng thử lại.",
+        ordFilterActive:"Đơn hàng đang hoạt động",
+        ordEmptyCancelledD:"Chưa có đơn hàng nào bị hủy.",
+        ordCancelYes:"Có, hủy đơn hàng",
+        ordCancelNo:"Không hủy",
         ordSub:"Lịch sử đơn hàng của tài khoản này (bao gồm đơn hàng khách vãng lai có cùng email).",
         otpLoginLink:"Đăng nhập bằng mã OTP qua email",
         otpLoginNote:"Chúng tôi gửi mã 6 chữ số đến email của bạn — không cần mật khẩu.",
@@ -5094,6 +5183,10 @@
         ordCancelDone:"Bu sipariş zaten iptal edilmiş.",
         ordCancelNotFound:"Sipariş bulunamadı.",
         ordCancelFail:"Sipariş iptal edilemedi. Lütfen tekrar dene.",
+        ordFilterActive:"Aktif Siparişler",
+        ordEmptyCancelledD:"Henüz iptal edilmiş sipariş yok.",
+        ordCancelYes:"Evet, Siparişi İptal Et",
+        ordCancelNo:"İptal Etme",
         ordSub:"Bu hesabın sipariş geçmişi (aynı e-postayla verilen misafir siparişleri dahil).",
         otpLoginLink:"E-posta OTP koduyla giriş yap",
         otpLoginNote:"E-postanıza 6 haneli bir kod gönderiyoruz — şifre gerekmez.",
@@ -5345,6 +5438,10 @@
         ordCancelDone:"Deze bestelling is al geannuleerd.",
         ordCancelNotFound:"Bestelling niet gevonden.",
         ordCancelFail:"Annuleren mislukt. Probeer het opnieuw.",
+        ordFilterActive:"Actieve bestellingen",
+        ordEmptyCancelledD:"Nog geen geannuleerde bestellingen.",
+        ordCancelYes:"Ja, bestelling annuleren",
+        ordCancelNo:"Niet annuleren",
         ordSub:"Bestelgeschiedenis van dit account (inclusief gastbestellingen met hetzelfde e-mailadres).",
         otpLoginLink:"Inloggen met een OTP-code per e-mail",
         otpLoginNote:"We sturen een 6-cijferige code naar je e-mail — zonder wachtwoord.",
@@ -5596,6 +5693,10 @@
         ordCancelDone:"Questo ordine è già stato annullato.",
         ordCancelNotFound:"Ordine non trovato.",
         ordCancelFail:"Annullamento dell'ordine non riuscito. Riprova.",
+        ordFilterActive:"Ordini attivi",
+        ordEmptyCancelledD:"Ancora nessun ordine annullato.",
+        ordCancelYes:"Sì, annulla l’ordine",
+        ordCancelNo:"Non annullare",
         ordSub:"Cronologia ordini di questo account (inclusi gli ordini ospite con la stessa email).",
         otpLoginLink:"Accedi con codice OTP via email",
         otpLoginNote:"Ti inviamo un codice di 6 cifre via email — senza password.",
@@ -5847,6 +5948,10 @@
         ordCancelDone:"Kinansela na ang order na ito noon pa.",
         ordCancelNotFound:"Hindi nahanap ang order.",
         ordCancelFail:"Hindi makansela ang order. Subukan ulit.",
+        ordFilterActive:"Mga Aktibong Order",
+        ordEmptyCancelledD:"Wala pang nakanselang order.",
+        ordCancelYes:"Oo, Ikansela ang Order",
+        ordCancelNo:"Huwag Ikansela",
         ordSub:"Kasaysayan ng order ng account na ito (kabilang ang mga guest order na may parehong email).",
         otpLoginLink:"Mag-log in gamit ang OTP code sa email",
         otpLoginNote:"Nagpapadala kami ng 6-digit na code sa iyong email — walang password na kailangan.",
@@ -6141,20 +6246,43 @@
       if(e==="unauthorized") return authMsg(r.message || "");
       return t("ordCancelFail");
     }
-    /* Batalkan satu pesanan: konfirmasi dulu, lalu panggil api/cancel-order.php.
-       Sukses -> daftar dimuat ulang (status jadi Dibatalkan, tombol bukti + batal hilang). */
-    function cancelOrder(code, btn, msgEl, body, opts){
-      if(!confirm(fmt(t("ordCancelConfirm"), {code: code}))) return;
-      btn.disabled = true;
-      api("cancel-order.php", {method:"POST", body:JSON.stringify({code: code})}).then(function(r){
+    /* Filter daftar pesanan: "active" (Menunggu Pembayaran + Lunas) atau "cancelled". */
+    var ordersFilter = "active";
+    /* Popup konfirmasi batal-pesanan (ganti confirm() bawaan browser):
+       modal hitam-emas seperti popup akun. ESC / klik backdrop / "Tidak Jadi"
+       hanya menutup popup tanpa membatalkan. */
+    var cancelPending = null;
+    function openCancelConfirm(code, btn, msgEl, body, opts){
+      cancelPending = {code:code, btn:btn, msgEl:msgEl, body:body, opts:opts};
+      document.getElementById("cancelMsg").textContent = fmt(t("ordCancelConfirm"), {code: code});
+      var m = document.getElementById("cancelModal");
+      m.classList.add("open"); m.setAttribute("aria-hidden","false");
+      document.getElementById("cancelNo").focus();
+    }
+    function closeCancelConfirm(){
+      var m = document.getElementById("cancelModal");
+      if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden","true"); }
+      cancelPending = null;
+    }
+    function confirmCancelYes(){
+      var p = cancelPending; if(!p) return;
+      closeCancelConfirm();
+      p.btn.disabled = true;
+      api("cancel-order.php", {method:"POST", body:JSON.stringify({code: p.code})}).then(function(r){
         if(r && r.ok){
-          toast(fmt(t("ordCancelOk"), {code: code}));
-          renderOrdersInto(body, opts);
+          toast(fmt(t("ordCancelOk"), {code: p.code}));
+          renderOrdersInto(p.body, p.opts);
         } else {
-          btn.disabled = false;
-          if(msgEl){ msgEl.textContent = cancelErrMsg(r); msgEl.style.color = "#ff9d9d"; }
+          p.btn.disabled = false;
+          if(p.msgEl){ p.msgEl.textContent = cancelErrMsg(r); p.msgEl.style.color = "#ff9d9d"; }
         }
       });
+    }
+    /* Batalkan satu pesanan: tampilkan popup konfirmasi dulu, lalu panggil
+       api/cancel-order.php. Sukses -> daftar dimuat ulang (pesanan pindah
+       ke menu "Dibatalkan", hilang dari "Pesanan Aktif"). */
+    function cancelOrder(code, btn, msgEl, body, opts){
+      openCancelConfirm(code, btn, msgEl, body, opts);
     }
     function authMsg(msg){
       if(!msg) return t("eBadResp");
@@ -6933,6 +7061,11 @@
         if(!(r && r.ok)) console.warn("Pesanan tidak tersimpan di server:", r && (r.message || r.error));
       });
     }
+    function wireOrdFilterBtns(body, opts){
+      body.querySelectorAll(".ord-filter-btn").forEach(function(b){
+        b.addEventListener("click", function(){ ordersFilter = b.getAttribute("data-f"); renderOrdersInto(body, opts); });
+      });
+    }
     /* Render daftar pesanan milik akun login ke satu wadah — dipakai modal
        "Pesanan Saya" DAN tab Pesanan di Dasbor Profil (satu kode, satu tampilan). */
     function renderOrdersInto(body, opts){
@@ -6941,8 +7074,19 @@
       api("my-orders.php").then(function(r){
         if(!(r && r.ok)){ body.innerHTML = '<p class="info-intro">' + esc(r.message ? authMsg(r.message) : t("ordLoadFail")) + '</p>'; return; }
         if(!r.orders.length){ body.innerHTML = '<div class="empty"><b>'+t("ordEmptyT")+'</b>'+t("ordEmptyD")+'</div>'; return; }
+        var activeOrders = r.orders.filter(function(o){ return o.status !== "Dibatalkan"; });
+        var cancelledOrders = r.orders.filter(function(o){ return o.status === "Dibatalkan"; });
+        var shownOrders = ordersFilter === "cancelled" ? cancelledOrders : activeOrders;
+        var tabsHtml = '<div class="ord-filter" role="tablist">' +
+          '<button type="button" class="ord-filter-btn' + (ordersFilter === "active" ? " sel" : "") + '" data-f="active">' + t("ordFilterActive") + ' (' + activeOrders.length + ')</button>' +
+          '<button type="button" class="ord-filter-btn' + (ordersFilter === "cancelled" ? " sel" : "") + '" data-f="cancelled">' + t("stCancelled") + ' (' + cancelledOrders.length + ')</button></div>';
         var PR=sub("proof");
-        body.innerHTML = r.orders.map(function(o){
+        if(!shownOrders.length){
+          body.innerHTML = tabsHtml + '<div class="empty"><b>'+t("ordEmptyT")+'</b>'+(ordersFilter === "cancelled" ? t("ordEmptyCancelledD") : t("ordEmptyD"))+'</div>';
+          wireOrdFilterBtns(body, opts);
+          return;
+        }
+        body.innerHTML = tabsHtml + shownOrders.map(function(o){
           var items = (o.items || []).map(function(it){ return esc(it.name || it.product || "") + " ×" + (it.qty || 1); }).join("; ");
           var licHtml="";
           if(o.status==="Lunas"){
@@ -6967,6 +7111,7 @@
           return '<div class="order-item"><div class="oi-top"><span>' + esc(o.code) + '</span><span>' + rpCur(o.total, o.currency||"IDR") + '</span></div>' +
             '<div class="oi-meta">' + esc(items) + '<br>' + t("ordPayLbl") + esc(SHOW_PAYMENT_METHODS ? (o.payment||"—") : t("payPending")) + ' · ' + esc(o.created_at) + '<br>' + t("ordStatusLbl") + '<span class="oi-status">' + esc(statusLabel(o.status)) + '</span></div>'+licHtml+proofHtml+cancelHtml+'</div>';
         }).join("");
+        wireOrdFilterBtns(body, opts);
         body.querySelectorAll(".proof-mini").forEach(function(mini){
           bindProofUpload(mini, mini.getAttribute("data-code"), !opts.inProfile, opts.onProofSent);
         });
@@ -7304,7 +7449,11 @@
     document.getElementById("authBackdrop").addEventListener("click", closeAuth);
     document.getElementById("ordersClose").addEventListener("click", closeOrdersModal);
     document.getElementById("ordersBackdrop").addEventListener("click", closeOrdersModal);
-    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ closeAuth(); closeOrdersModal(); } });
+    document.getElementById("cancelClose").addEventListener("click", closeCancelConfirm);
+    document.getElementById("cancelBackdrop").addEventListener("click", closeCancelConfirm);
+    document.getElementById("cancelNo").addEventListener("click", closeCancelConfirm);
+    document.getElementById("cancelYes").addEventListener("click", confirmCancelYes);
+    document.addEventListener("keydown", function(ev){ if(ev.key === "Escape"){ closeAuth(); closeOrdersModal(); closeCancelConfirm(); } });
     document.getElementById("toLoginLink").addEventListener("click", function(){ showAuthPane("login"); });
     document.getElementById("toRegisterLink").addEventListener("click", function(){ showAuthPane("register"); });
     document.getElementById("otpBackLink").addEventListener("click", function(){ showAuthPane(otpState.returnTo || "login"); });
