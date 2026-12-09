@@ -310,7 +310,15 @@ function orderCardHtml(o, licensed, isTrash){
       var mark = has ? "✔ Lisensi tersedia" : "⚠ Lisensi BELUM tersimpan";
       return '<div class="' + cls + '">' + esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1) + ' — ' + mark + '</div>';
     }).join("");
+    var itemsText = (o.items || []).map(function(it){
+      return esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1);
+    }).join('<br>') || '—';
     var cancelled = o.status === "Dibatalkan";
+    var payText = paid
+      ? '<span style="color:#b6f0c8;font-weight:700">Lunas</span>'
+      : (cancelled
+        ? '<span style="color:#c9c9d4;font-weight:700">Dibatalkan</span>'
+        : '<span style="color:#ffe1a1;font-weight:700">Belum Lunas</span>');
     var actionBtn = paid
       ? '<button class="btn btn-outline" data-resend="' + esc(o.code) + '" type="button">Kirim Ulang Email Lisensi</button>'
       : (cancelled
@@ -347,6 +355,8 @@ function orderCardHtml(o, licensed, isTrash){
       '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
       '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
       '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
+      '<dt>Jenis Barang</dt><dd>' + itemsText + '</dd>' +
+      '<dt>Pembayaran</dt><dd>' + payText + '</dd>' +
       trashRow +
       '</dl>' +
       itemsHtml +
