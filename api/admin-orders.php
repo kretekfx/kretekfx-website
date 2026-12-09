@@ -1,7 +1,9 @@
 <?php
 /**
- * GET ?status=Menunggu Pembayaran|Lunas|Semua -> daftar pesanan (terbaru dulu).
+ * GET ?status=Menunggu Pembayaran|Lunas|Semua|Sampah -> daftar pesanan (terbaru dulu).
  * Dilindungi token admin (lihat api/admin-auth.php).
+ * Listing default MENGECUALIKAN pesanan di Sampah (deleted_at terisi);
+ * status=Sampah hanya mengembalikan pesanan yang sedang di Sampah.
  * Mengembalikan juga daftar product_key yang sudah punya lisensi tersimpan,
  * supaya halaman admin bisa menandai tiap item pesanan.
  */
@@ -12,14 +14,19 @@ require __DIR__ . '/license-lib.php';
 require_method('GET');
 admin_require_token();
 
+ensure_orders_deleted_at_column($pdo);
+
 $status = trim((string) ($_GET['status'] ?? ''));
 $deliveredCol = orders_has_delivered_at($pdo) ? 'delivered_at' : 'NULL AS delivered_at';
 $proofCol = orders_has_proof_path($pdo) ? 'proof_path' : 'NULL AS proof_path';
-if ($status === '' || $status === 'Semua') {
-    $st = $pdo->query("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders ORDER BY created_at DESC, id DESC LIMIT 100");
+if ($status === 'Sampah') {
+    $st = $pdo->query("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, deleted_at, $deliveredCol, $proofCol FROM orders WHERE deleted_at IS NOT NULL ORDER BY deleted_at DESC, created_at DESC, id DESC LIMIT 100");
+    $orders = $st->fetchAll();
+} elseif ($status === '' || $status === 'Semua') {
+    $st = $pdo->query("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, deleted_at, $deliveredCol, $proofCol FROM orders WHERE deleted_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 100");
     $orders = $st->fetchAll();
 } else {
-    $st = $pdo->prepare("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, $deliveredCol, $proofCol FROM orders WHERE status = ? ORDER BY created_at DESC, id DESC LIMIT 100");
+    $st = $pdo->prepare("SELECT code, customer_id, name, email, whatsapp, items, total, currency, payment, status, created_at, deleted_at, $deliveredCol, $proofCol FROM orders WHERE status = ? AND deleted_at IS NULL ORDER BY created_at DESC, id DESC LIMIT 100");
     $st->execute([mb_substr($status, 0, 30)]);
     $orders = $st->fetchAll();
 }
