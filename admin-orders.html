@@ -33,6 +33,7 @@
   .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
   .badge.wait{background:#3d2f10;color:#ffe1a1}
   .badge.paid{background:#12351f;color:#b6f0c8}
+  .badge.cancelled{background:#2a2a33;color:#c9c9d4}
   .order dl{margin:10px 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
   .order dt{color:#9aa0b0}
   .order dd{margin:0;word-break:break-word}
@@ -76,6 +77,7 @@
           <option value="Semua">Semua</option>
           <option value="Menunggu Pembayaran">Menunggu Pembayaran</option>
           <option value="Lunas">Lunas</option>
+          <option value="Dibatalkan">Dibatalkan</option>
         </select>
       </div>
       <div>
@@ -184,9 +186,12 @@ function renderOrders(orders, licensed){
       var mark = has ? "✔ Lisensi tersedia" : "⚠ Lisensi BELUM tersimpan";
       return '<div class="' + cls + '">' + esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1) + ' — ' + mark + '</div>';
     }).join("");
+    var cancelled = o.status === "Dibatalkan";
     var actionBtn = paid
       ? '<button class="btn btn-outline" data-resend="' + esc(o.code) + '" type="button">Kirim Ulang Email Lisensi</button>'
-      : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>';
+      : (cancelled
+        ? '<span class="muted">Dibatalkan oleh pembeli — tidak bisa ditandai Lunas.</span>'
+        : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>');
     /* Bukti pembayaran: thumbnail BESAR langsung di dalam kartu (bukan
        teks/link kecil) — klik thumbnail atau tombol "Buka Bukti" untuk
        membuka gambar ukuran penuh di tab baru. */
@@ -203,7 +208,7 @@ function renderOrders(orders, licensed){
         '</div>';
     }
     return '<div class="order' + (paid ? " paid" : "") + '">' +
-      '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : "wait") + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
+      '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
       '<dl>' +
       '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
       '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
