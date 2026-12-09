@@ -179,13 +179,14 @@ function send_otp_mail(string $email, string $code, string $purpose): bool
 {
     global $config;
     $subject = $purpose === 'login'
-        ? 'Kode login Kretek FX: ' . $code
-        : 'Kode verifikasi Kretek FX: ' . $code;
-    $text = "Halo,\n\nKode OTP Kretek FX kamu: $code\n\n"
-        . "Kode ini berlaku 10 menit dan hanya bisa dipakai sekali. "
-        . "Jangan berikan kode ini ke siapa pun, termasuk yang mengaku admin Kretek FX.\n\n"
-        . "Kalau kamu tidak meminta kode ini, abaikan email ini.\n\n"
-        . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
+        ? 'Kretek FX login code: ' . $code
+        : 'Kretek FX verification code: ' . $code;
+    $codeLabel = $purpose === 'login' ? 'login code' : 'verification code';
+    $text = "Hello,\n\nYour Kretek FX $codeLabel: $code\n\n"
+        . "This code is valid for 10 minutes and can be used only once. "
+        . "For your security, please do not share this code with anyone, including anyone claiming to be a Kretek FX admin.\n\n"
+        . "If you did not request this code, you can safely ignore this email.\n\n"
+        . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com');
     return send_mail($email, $subject, $text, mail_otp_html($code, $purpose));
 }
 
@@ -219,7 +220,8 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
         . "Item:\n" . implode("\n", $lines) . "\n\n"
         . "Buka halaman admin pesanan untuk menandai Lunas dan mengirim lisensi:\n"
         . ($config['site_url'] ?? 'https://kretekfx.com') . "/admin-orders.html\n";
-    $html = mail_wrap_html('Pesanan Baru — ' . $code, mail_text_to_html($text));
+    $html = mail_wrap_html('Pesanan Baru — ' . $code, mail_text_to_html($text),
+        'Email ini dikirim otomatis, mohon tidak dibalas bila hanya berisi kode.');
     return send_mail($to, $subject, $text, $html);
 }
 
@@ -242,25 +244,43 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     }
     $pm = kfx_payment_for($payment);
     $rekening = $pm
-        ? "Transfer ke rekening berikut:\n" . kfx_payments_text($pm) . "\n"
-        : "Transfer ke salah satu rekening toko berikut:\n" . kfx_payments_text() . "\n";
+        ? "Please transfer the total amount to the following account:\n" . kfx_payments_text($pm) . "\n"
+        : "Please transfer the total amount to one of our accounts below:\n" . kfx_payments_text() . "\n";
     $totalFmt = number_format($total, 0, ',', '.') . ' ' . $currency;
-    $subject = 'Pesanan kamu diterima — Kretek FX ' . $code;
-    $text = "Halo $name,\n\n"
-        . "Terima kasih, pesanan kamu sudah kami terima.\n\n"
-        . "Kode pesanan: $code\n"
-        . "Pembayaran: $payment\n"
-        . "Total yang harus ditransfer: $totalFmt\n\n"
-        . "Item:\n" . implode("\n", $lines) . "\n\n"
+    // Subjek menyesuaikan produk yang dibeli (permintaan user 9 Des 2026):
+    // satu produk -> sebut nama dasarnya (bagian sebelum " — ", pemisah
+    // varian yang sama dipakai frontend saat mengirim item); beberapa
+    // produk / items kosong -> generik. Nama dasar diambil dari item,
+    // tanpa require license-lib.php di sini (bootstrap dipakai semua
+    // endpoint; license-lib di-require terpisah dengan `require` biasa di
+    // endpoint admin, jadi require_once dari sini bisa bentrok redeclare).
+    $distinctNames = [];
+    foreach ($items as $it) {
+        $base = trim(explode(' — ', (string) ($it['name'] ?? ''))[0]);
+        if ($base !== '' && !in_array($base, $distinctNames, true)) {
+            $distinctNames[] = $base;
+        }
+    }
+    $singleProduct = count($distinctNames) === 1 ? $distinctNames[0] : null;
+    $subject = $singleProduct !== null
+        ? 'Your ' . $singleProduct . ' order has been received — Kretek FX ' . $code
+        : 'Your order has been received — Kretek FX ' . $code;
+    $text = "Dear $name,\n\n"
+        . ($singleProduct !== null
+            ? "Thank you for ordering $singleProduct from Kretek FX. Your order has been received and is awaiting payment.\n\n"
+            : "Thank you for your order with Kretek FX. Your order has been received and is awaiting payment.\n\n")
+        . "Order code: $code\n"
+        . "Payment: $payment\n"
+        . "Total amount due: $totalFmt\n\n"
+        . "Order summary:\n" . implode("\n", $lines) . "\n\n"
         . $rekening . "\n"
-        . "Cara bayar:\n"
-        . "1. Transfer tepat $totalFmt ke rekening di atas.\n"
-        . "2. Tulis kode pesanan $code di berita/keterangan transfer.\n"
-        . "3. Batas waktu pembayaran: 1x24 jam sejak pesanan dibuat.\n\n"
-        . "Kami cek pembayaran kamu dan akan mengirim lisensi ke email ini "
-        . "setelah pembayaran terkonfirmasi. Ada pertanyaan? "
-        . "Chat admin WhatsApp 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
-        . "Kretek FX — " . ($config['site_url'] ?? 'https://kretekfx.com');
-    $html = mail_wrap_html('Pesanan Diterima — ' . $code, mail_text_to_html($text));
+        . "How to pay:\n"
+        . "1. Transfer exactly $totalFmt to the account above.\n"
+        . "2. Please include order code $code in the transfer note / description.\n"
+        . "3. Payment deadline: within 24 hours of placing the order.\n\n"
+        . "Once your payment is confirmed, we will send your license to this email address. "
+        . "If you have any questions, please contact us on WhatsApp at 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
+        . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com');
+    $html = mail_wrap_html($singleProduct !== null ? 'Your ' . $singleProduct . ' order has been received — ' . $code : 'Order Received — ' . $code, mail_text_to_html($text));
     return send_mail($email, $subject, $text, $html);
 }
