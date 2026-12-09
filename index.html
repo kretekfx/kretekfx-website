@@ -92,6 +92,8 @@
       .hero-main .cta{background:#fff;color:var(--accent-dark);font-weight:700;padding:0 18px;border-radius:4px;min-height:2.5rem}
       .hero-art{position:absolute;inset:0;z-index:0;overflow:hidden}
       .hero-ill{display:block;width:100%;height:100%}
+      .hero-shield{position:absolute;right:16px;top:44%;transform:translateY(-50%);height:min(78%,240px);aspect-ratio:1/1;z-index:0;pointer-events:none}
+      .hero-shield svg{display:block;width:100%;height:100%}
       .hero-veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(100deg,rgba(4,6,11,.94) 0%,rgba(4,6,11,.88) 40%,rgba(4,6,11,.62) 68%,rgba(4,6,11,.45) 100%)}
       .hero-badges{position:absolute;right:16px;bottom:14px;z-index:2;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
       .hero-badge{display:flex;align-items:center;gap:6px;background:rgba(8,10,18,.9);border:1px solid rgba(212,175,55,.65);color:#fff;font-size:11.5px;font-weight:700;white-space:nowrap;padding:6px 10px;border-radius:999px;box-shadow:0 6px 18px rgba(0,0,0,.5);animation:heroFloat 3.6s ease-in-out infinite}
@@ -759,24 +761,6 @@
           <div class="hero-main">
             <div class="hero-art" aria-hidden="true">
               <svg class="hero-ill" viewBox="0 0 640 360" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" fill="none" aria-hidden="true">
-                <defs>
-                  <radialGradient id="heroGlow" cx="75%" cy="48%" r="55%">
-                    <stop offset="0%" stop-color="#d4af37" stop-opacity=".30"/>
-                    <stop offset="60%" stop-color="#d4af37" stop-opacity=".09"/>
-                    <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
-                  </radialGradient>
-                  <linearGradient id="heroShieldStroke" x1="0" y1="0" x2="1" y2="1">
-                    <stop offset="0%" stop-color="#f0d47a"/>
-                    <stop offset="55%" stop-color="#d4af37"/>
-                    <stop offset="100%" stop-color="#9a7b1e"/>
-                  </linearGradient>
-                  <linearGradient id="heroShieldFill" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#1d2438"/>
-                    <stop offset="100%" stop-color="#0b0e18"/>
-                  </linearGradient>
-                </defs>
-                <circle cx="480" cy="172" r="210" fill="url(#heroGlow)"/>
-                <circle cx="480" cy="168" r="118" stroke="rgba(212,175,55,.18)" stroke-width="1.5"/>
                 <polyline points="16,268 90,228 160,244 235,196 310,208 385,160 460,172 540,124 624,136" stroke="rgba(212,175,55,.55)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                 <polyline points="16,292 100,262 180,272 260,232 340,242 420,200 500,210 580,172 632,182" stroke="rgba(255,255,255,.16)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 <g stroke="rgba(212,175,55,.55)" stroke-width="2" stroke-linecap="round">
@@ -789,9 +773,31 @@
                 <circle cx="180" cy="272" r="3" fill="rgba(255,255,255,.5)"/><circle cx="420" cy="200" r="3" fill="rgba(255,255,255,.5)"/>
                 <path d="M52 78v12M46 84h12" stroke="rgba(212,175,55,.6)" stroke-width="2" stroke-linecap="round"/>
                 <path d="M600 290v10M595 295h10" stroke="rgba(212,175,55,.5)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M480 62 L556 88 V158 C556 212 522 252 480 268 C438 252 404 212 404 158 V88 Z" fill="url(#heroShieldFill)" stroke="url(#heroShieldStroke)" stroke-width="5" stroke-linejoin="round"/>
-                <path d="M452 158 L474 180 L512 132" stroke="url(#heroShieldStroke)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
+              <div class="hero-shield" aria-hidden="true">
+                <svg viewBox="356 44 248 248" preserveAspectRatio="xMidYMid meet" fill="none" aria-hidden="true">
+                  <defs>
+                    <radialGradient id="heroGlowS" cx="50%" cy="50%" r="50%">
+                      <stop offset="0%" stop-color="#d4af37" stop-opacity=".30"/>
+                      <stop offset="60%" stop-color="#d4af37" stop-opacity=".09"/>
+                      <stop offset="100%" stop-color="#d4af37" stop-opacity="0"/>
+                    </radialGradient>
+                    <linearGradient id="heroShieldStrokeS" x1="0" y1="0" x2="1" y2="1">
+                      <stop offset="0%" stop-color="#f0d47a"/>
+                      <stop offset="55%" stop-color="#d4af37"/>
+                      <stop offset="100%" stop-color="#9a7b1e"/>
+                    </linearGradient>
+                    <linearGradient id="heroShieldFillS" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#1d2438"/>
+                      <stop offset="100%" stop-color="#0b0e18"/>
+                    </linearGradient>
+                  </defs>
+                  <circle cx="480" cy="168" r="122" fill="url(#heroGlowS)"/>
+                  <circle cx="480" cy="168" r="118" stroke="rgba(212,175,55,.18)" stroke-width="1.5"/>
+                  <path d="M480 62 L556 88 V158 C556 212 522 252 480 268 C438 252 404 212 404 158 V88 Z" fill="url(#heroShieldFillS)" stroke="url(#heroShieldStrokeS)" stroke-width="5" stroke-linejoin="round"/>
+                  <path d="M452 158 L474 180 L512 132" stroke="url(#heroShieldStrokeS)" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
             </div>
             <div class="hero-veil" aria-hidden="true"></div>
             <div class="txt">
