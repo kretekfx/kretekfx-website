@@ -8,15 +8,15 @@
   *{box-sizing:border-box}
   body{margin:0;background:#06070c;color:#e8e6df;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:0 0 60px}
   header{background:#10131d;border-bottom:2px solid #d4af37;padding:16px 20px;position:sticky;top:0;z-index:10}
-  header h1{margin:0;font-size:20px;color:#d4af37;letter-spacing:.5px}
-  header p{margin:4px 0 0;color:#9aa0b0;font-size:13px}
-  main{max-width:900px;margin:0 auto;padding:20px 14px}
-  .card{background:#10131d;border:1px solid #262c40;border-radius:12px;padding:16px;margin-bottom:16px}
-  h2{margin:0 0 12px;font-size:17px;color:#d4af37}
-  label{display:block;font-size:13px;color:#9aa0b0;margin:10px 0 4px}
-  input,select,textarea{width:100%;background:#06070c;border:1px solid #3a4157;color:#fff;border-radius:8px;padding:10px 12px;font-size:15px;font-family:inherit}
+  header h1{margin:0;font-size:24px;color:#d4af37;letter-spacing:.5px}
+  header p{margin:4px 0 0;color:#9aa0b0;font-size:15px}
+  main{max-width:1200px;margin:0 auto;padding:20px 14px}
+  .card{background:#10131d;border:1px solid #262c40;border-radius:12px;padding:20px;margin-bottom:16px}
+  h2{margin:0 0 12px;font-size:20px;color:#d4af37}
+  label{display:block;font-size:15px;color:#9aa0b0;margin:10px 0 4px}
+  input,select,textarea{width:100%;background:#06070c;border:1px solid #3a4157;color:#fff;border-radius:8px;padding:10px 12px;font-size:16px;font-family:inherit}
   textarea{min-height:120px;resize:vertical}
-  .btn{display:inline-block;background:#d4af37;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:700;font-size:15px;cursor:pointer;min-height:44px}
+  .btn{display:inline-block;background:#d4af37;color:#111;border:0;border-radius:8px;padding:11px 18px;font-weight:700;font-size:16px;cursor:pointer;min-height:44px}
   .btn:disabled{opacity:.45;cursor:not-allowed}
   .btn-outline{background:transparent;color:#d4af37;border:1px solid #d4af37}
   .btn-danger{background:#7a1f1f;color:#fff}
@@ -26,41 +26,59 @@
   .msg.ok{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
   .msg.err{background:#3d1414;color:#ffc9c9;border:1px solid #7a2b2b}
   .msg.warn{background:#3d2f10;color:#ffe1a1;border:1px solid #7a5c1d}
-  .order{border:1px solid #262c40;border-radius:12px;padding:14px;margin-bottom:12px;background:#10131d}
+  .order{border:1px solid #262c40;border-radius:12px;padding:18px;margin-bottom:12px;background:#10131d}
   .order.paid{border-color:#2a6b3f}
   .order-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-  .order code{color:#d4af37;font-size:16px;font-weight:700}
-  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+  .order code{color:#d4af37;font-size:19px;font-weight:700}
+  .badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:14px;font-weight:700}
   .badge.wait{background:#3d2f10;color:#ffe1a1}
   .badge.paid{background:#12351f;color:#b6f0c8}
   .badge.cancelled{background:#2a2a33;color:#c9c9d4}
-  .order dl{margin:10px 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:14px}
+  .order dl{margin:10px 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:16px}
   .order dt{color:#9aa0b0}
   .order dd{margin:0;word-break:break-word}
-  .lic{font-size:13px;margin:6px 0}
+  .lic{font-size:15px;margin:6px 0}
   .lic.ok{color:#b6f0c8}
   .lic.miss{color:#ffe1a1}
   .order .actions{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
-  .muted{color:#9aa0b0;font-size:13px}
-  .lic-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .muted{color:#9aa0b0;font-size:15px}
+  .lic-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .lic-item:last-child{border-bottom:0}
-  .check-wrap{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#9aa0b0;cursor:pointer;user-select:none;white-space:nowrap}
+  .check-wrap{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#9aa0b0;cursor:pointer;user-select:none;white-space:nowrap}
   .check-wrap input{width:18px;height:18px;accent-color:#d4af37;cursor:pointer}
   /* Bar filter status horizontal ala pill profil: sejajar kiri-kanan; di HP boleh di-scroll ke samping supaya label tidak terpotong. */
   .filter-pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-  .filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #3a4157;border-radius:10px;background:#10131d;color:#9aa0b0;font-weight:700;font-size:13.5px;white-space:nowrap;cursor:pointer;font-family:inherit}
+  .filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #3a4157;border-radius:10px;background:#10131d;color:#9aa0b0;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;font-family:inherit}
   .filter-pill.on{background:rgba(212,175,55,.14);color:#d4af37;border-color:#d4af37}
   /* Judul section 2 + tombol Muat Ulang di pojok kanan atas; bar pill jadi satu baris penuh di bawahnya. */
   .orders-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
   .orders-head h2{margin:0}
   .orders-head .btn{flex:0 0 auto;white-space:nowrap}
   @media (max-width:480px){.orders-head .btn{padding:9px 12px;font-size:13.5px;min-height:40px}}
-  .send-recip{padding:6px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .send-recip{padding:6px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .send-recip:last-child{border-bottom:0}
-  .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:14px}
+  .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .hist-item:last-child{border-bottom:0}
   .hidden{display:none}
-  footer{text-align:center;color:#5c6376;font-size:12px;padding:20px}
+  /* Atribut hidden harus menang atas .btn{display:inline-block} dkk —
+     tanpa ini, elemen ber-atribut hidden tetap tampil (aturan author
+     mengalahkan UA stylesheet). Dipakai untuk tombol diagnostik. */
+  [hidden]{display:none!important}
+  /* ---------- Popup konfirmasi hapus pesanan (modal hitam-emas,
+     seperti popup batal pesanan di toko) ---------- */
+  .del-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
+  .del-modal.open{display:flex}
+  .del-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.74)}
+  .del-box{position:relative;width:min(440px,100%);background:#10131d;border:1px solid rgba(212,175,55,.55);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+  .del-head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px;border-bottom:1px solid #262c40}
+  .del-head h2{margin:0;font-size:20px;line-height:1.3}
+  .del-head p{margin:4px 0 0;color:#9aa0b0;font-size:15px;line-height:1.45}
+  .del-close{margin-left:auto;flex:none;width:44px;height:44px;border-radius:50%;background:#06070c;border:1px solid #3a4157;color:#e8e6df;font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 0 3px}
+  .del-close:hover{border-color:#d4af37;color:#d4af37}
+  .del-body{padding:18px}
+  .del-actions{display:flex;gap:8px;flex-wrap:wrap}
+  @media (max-width:480px){.del-modal{padding:12px;align-items:flex-end}.del-box{border-radius:14px 14px 10px 10px}.del-actions .btn{flex:1;justify-content:center}}
+  footer{text-align:center;color:#5c6376;font-size:13px;padding:20px}
   footer a{color:#d4af37}
 </style>
 </head>
@@ -82,8 +100,9 @@
     </div>
     <p class="muted" id="tokenState">Belum ada token di tab ini.</p>
     <div style="margin-top:14px">
-      <button class="btn btn-outline" id="diagBtn" type="button">Tes Diagnostik Email</button>
-      <p class="muted">Mengirim satu email tes ke kretekfx@gmail.com dan menampilkan langkah SMTP-nya (connect / auth / kirim) — untuk mencari tahu kenapa email tidak sampai.</p>
+      <!-- Tes Diagnostik Email DISEMBUNYIKAN 2026-12-09 atas permintaan user — untuk menampilkan lagi, hapus atribut hidden pada tombol + paragraf di bawah ini. Fungsi JS + api/mail-diag.php tetap utuh. -->
+      <button class="btn btn-outline" id="diagBtn" type="button" hidden>Tes Diagnostik Email</button>
+      <p class="muted" hidden>Mengirim satu email tes ke kretekfx@gmail.com dan menampilkan langkah SMTP-nya (connect / auth / kirim) — untuk mencari tahu kenapa email tidak sampai.</p>
       <pre id="diagOut" class="hidden" style="background:#06070c;border:1px solid rgba(212,175,55,.35);border-radius:8px;padding:12px;overflow:auto;max-height:320px;white-space:pre-wrap;word-break:break-word;font-size:12.5px;line-height:1.5;margin:10px 0 0"></pre>
     </div>
   </section>
@@ -98,7 +117,6 @@
       <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
         <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
         <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
-        <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
         <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
       </div>
     </div>
@@ -109,8 +127,15 @@
     </div>
   </section>
 
+  <section class="card hidden" id="paidOrdersCard">
+    <div class="orders-head">
+      <h2 id="paidOrdersTitle">3. Pesanan Lunas (0)</h2>
+    </div>
+    <div id="paidOrdersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
+  </section>
+
   <section class="card hidden" id="licenseCard">
-    <h2>3. Lisensi Produk &amp; Kirim File</h2>
+    <h2>4. Lisensi Produk &amp; Kirim File</h2>
     <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan ditandai Lunas. <b>Jangan isi lisensi palsu atau contoh.</b></p>
     <label for="licKey">Produk</label>
     <select id="licKey"></select>
@@ -123,11 +148,11 @@
     <div id="licenseList" style="margin-top:14px"></div>
     <hr style="margin:24px 0 4px;border:0;border-top:1px solid rgba(212,175,55,.35)">
     <h3 style="margin:16px 0 12px;font-size:16px;color:#d4af37">Kirim File ke Pembeli</h3>
-    <p class="muted">Pilih file, centang pesanan penerimanya di daftar pesanan (bagian 2), lalu klik Kirim File — file yang sama dikirim sebagai lampiran email ke semua pembeli yang tercentang. Tipe yang diizinkan: ZIP, PDF, EXE, MSI, DMG, TXT, DOCX, XLSX, PNG, JPG — maks 10 MB.</p>
+    <p class="muted">Pilih file, centang pesanan penerimanya di daftar pesanan (bagian 2 atau 3), lalu klik Kirim File — file yang sama dikirim sebagai lampiran email ke semua pembeli yang tercentang. Tipe yang diizinkan: ZIP, PDF, EXE, MSI, DMG, TXT, DOCX, XLSX, PNG, JPG — maks 10 MB.</p>
     <label for="sendFileInput">File yang dikirim</label>
     <input type="file" id="sendFileInput">
     <label>Penerima yang dipilih (<span id="sendCount">0</span>)</label>
-    <div id="sendRecipients"><p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2.</p></div>
+    <div id="sendRecipients"><p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2 atau 3.</p></div>
     <div style="margin-top:12px">
       <button class="btn" id="sendFileBtn" type="button">Kirim File</button>
     </div>
@@ -137,6 +162,24 @@
 
   <footer><a href="https://kretekfx.com/">← Kembali ke toko</a> · Admin Pesanan Kretek FX</footer>
 </main>
+
+<!-- Popup konfirmasi hapus pesanan: dibuka dari tombol Hapus di tiap kartu. -->
+<div class="del-modal" id="delModal" aria-hidden="true">
+  <div class="del-backdrop" id="delBackdrop"></div>
+  <div class="del-box" role="dialog" aria-modal="true" aria-labelledby="delTitle">
+    <div class="del-head">
+      <div><h2 id="delTitle">Hapus pesanan</h2><p id="delMsg">Tindakan ini permanen dan tidak bisa dibatalkan.</p></div>
+      <button type="button" class="del-close" id="delClose" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="del-body">
+      <p class="muted" style="margin:0 0 16px">Pesanan, bukti pembayaran, dan riwayat kirim file untuk pesanan ini ikut terhapus selamanya.</p>
+      <div class="del-actions">
+        <button type="button" class="btn btn-outline" id="delNo">Tidak Jadi</button>
+        <button type="button" class="btn btn-danger" id="delYes">Ya, Hapus Pesanan</button>
+      </div>
+    </div>
+  </div>
+</div>
 
 <script>
 "use strict";
@@ -199,22 +242,27 @@ function fillLicKeyOptions(extraKeys){
 }
 
 async function loadOrders(){
+  /* Selalu ambil SEMUA pesanan (status=Semua) lalu pisah di client:
+     Lunas -> section 3, sisanya -> section 2 sesuai filter aktif.
+     (Filter API per status tidak dipakai lagi, supaya section 3 tetap
+     terisi walau filter section 2 bukan "Semua".) */
   el("ordersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
+  el("paidOrdersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
   try {
-    var status = currentStatus;
-    var data = await api("api/admin-orders.php?status=" + encodeURIComponent(status), {headers: headers()});
+    var data = await api("api/admin-orders.php?status=Semua", {headers: headers()});
     await loadLicenses();
     fillLicKeyOptions(data.product_keys_in_orders || []);
     renderOrders(data.orders || [], data.licensed || {});
   } catch(e){
     el("ordersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
+    el("paidOrdersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
   }
 }
 function memberIdFmt(id){ var n = parseInt(id, 10); if(!n) return ""; var s = String(n); while(s.length < 4) s = "0" + s; return "KFX-" + s; }
-function renderOrders(orders, licensed){
-  var list = el("ordersList");
-  if(!orders.length){ list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>'; return; }
-  list.innerHTML = orders.map(function(o){
+/* Satu kartu pesanan — dipakai section 2 (#ordersList) dan section 3
+   (#paidOrdersList). Isi lengkap: checkbox Pilih, badge/thumbnail bukti,
+   status lisensi, tombol Tandai Lunas / Kirim Ulang, dan tombol Hapus. */
+function orderCardHtml(o, licensed){
     var paid = o.status === "Lunas";
     var itemsHtml = (o.items || []).map(function(it){
       var has = !!licensed[it.product_key];
@@ -232,12 +280,12 @@ function renderOrders(orders, licensed){
        teks/link kecil) — klik thumbnail atau tombol "Buka Bukti" untuk
        membuka gambar ukuran penuh di tab baru. */
     var proofBadge = o.proof_path
-      ? ' <span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:13px;padding:4px 12px">📸 Bukti masuk</span>'
+      ? ' <span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:14px;padding:4px 12px">📸 Bukti masuk</span>'
       : '';
     var proofHtml = "";
     if(o.proof_path){
       proofHtml = '<div style="margin:12px 0;padding:12px;border:1px solid #d4af37;border-radius:10px;background:#06070c">' +
-        '<div style="margin-bottom:8px"><span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:13px;padding:4px 12px">📸 Bukti masuk</span></div>' +
+        '<div style="margin-bottom:8px"><span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:14px;padding:4px 12px">📸 Bukti masuk</span></div>' +
         '<a href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" title="Klik untuk membuka ukuran penuh">' +
         '<img src="' + esc(o.proof_path) + '" alt="Bukti pembayaran ' + esc(o.code) + '" style="display:block;width:100%;min-width:280px;max-width:520px;border-radius:8px;border:1px solid #3a4157;cursor:zoom-in"></a>' +
         '<div style="margin-top:10px"><a class="btn" href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" style="text-decoration:none">📸 Buka Bukti (ukuran penuh)</a></div>' +
@@ -253,28 +301,56 @@ function renderOrders(orders, licensed){
       '</dl>' +
       itemsHtml +
       proofHtml +
-      '<div class="actions">' + actionBtn + '</div>' +
+      '<div class="actions">' + actionBtn + '<button class="btn btn-danger" data-del="' + esc(o.code) + '" type="button">Hapus</button></div>' +
       '</div>';
-  }).join("");
-  list.querySelectorAll("[data-paid]").forEach(function(btn){
-    btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-paid"), false); });
-  });
-  list.querySelectorAll("[data-resend]").forEach(function(btn){
-    btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-resend"), true); });
-  });
-  list.querySelectorAll(".order-check").forEach(function(cb){
-    cb.addEventListener("change", function(){
-      var code = cb.getAttribute("data-code");
-      if(cb.checked){
-        selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
-      } else {
-        delete selectedOrders[code];
-      }
-      updateSelectionUI();
+  }
+  /* Ikat handler tombol/checkbox di dalam satu wadah daftar (section 2
+     atau section 3): Tandai Lunas, Kirim Ulang, Hapus, dan Pilih. */
+  function bindOrderList(listEl){
+    listEl.querySelectorAll("[data-paid]").forEach(function(btn){
+      btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-paid"), false); });
     });
-  });
-  updateSelectionUI();
-}
+    listEl.querySelectorAll("[data-resend]").forEach(function(btn){
+      btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-resend"), true); });
+    });
+    listEl.querySelectorAll("[data-del]").forEach(function(btn){
+      btn.addEventListener("click", function(){ openDeleteConfirm(btn.getAttribute("data-del")); });
+    });
+    listEl.querySelectorAll(".order-check").forEach(function(cb){
+      cb.addEventListener("change", function(){
+        var code = cb.getAttribute("data-code");
+        if(cb.checked){
+          selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
+        } else {
+          delete selectedOrders[code];
+        }
+        updateSelectionUI();
+      });
+    });
+  }
+  /* Pisah hasil fetch: Lunas selalu tampil SEMUA di section 3 (terbaru dulu);
+     sisanya di section 2 sesuai filter aktif ("Semua" = semua NON-Lunas). */
+  function renderOrders(orders, licensed){
+    var paid = orders.filter(function(o){ return o.status === "Lunas"; });
+    var rest = orders.filter(function(o){ return o.status !== "Lunas"; });
+    var paidList = el("paidOrdersList");
+    el("paidOrdersTitle").textContent = "3. Pesanan Lunas (" + paid.length + ")";
+    if(!paid.length){
+      paidList.innerHTML = '<p class="muted">Belum ada pesanan lunas.</p>';
+    } else {
+      paidList.innerHTML = paid.map(function(o){ return orderCardHtml(o, licensed); }).join("");
+      bindOrderList(paidList);
+    }
+    var list = el("ordersList");
+    var shown = rest.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
+    if(!shown.length){
+      list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
+    } else {
+      list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed); }).join("");
+      bindOrderList(list);
+    }
+    updateSelectionUI();
+  }
 
 /* Pilihan penerima file: penghitung + ringkasan di panel kirim + status
    "pilih semua". Pilihan tersimpan di selectedOrders walau daftar pesanan
@@ -285,7 +361,7 @@ function updateSelectionUI(){
   el("sendCount").textContent = codes.length;
   var box = el("sendRecipients");
   if(!codes.length){
-    box.innerHTML = '<p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2.</p>';
+    box.innerHTML = '<p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2 atau 3.</p>';
   } else {
     box.innerHTML = codes.map(function(c){
       var s = selectedOrders[c];
@@ -319,7 +395,7 @@ async function sendFile(){
   var file = input.files && input.files[0];
   if(!file){ showMsg("Pilih file dulu.", "err"); return; }
   var codes = Object.keys(selectedOrders);
-  if(!codes.length){ showMsg("Belum ada pesanan yang dipilih. Centang dulu pesanan yang mau dikirimi file di bagian 2.", "err"); return; }
+  if(!codes.length){ showMsg("Belum ada pesanan yang dipilih. Centang dulu pesanan yang mau dikirimi file di bagian 2 atau 3.", "err"); return; }
   if(file.size > 10 * 1024 * 1024){ showMsg("Ukuran file maksimal 10 MB.", "err"); return; }
   var fd = new FormData();
   fd.append("file", file);
@@ -357,7 +433,7 @@ async function markPaid(code, resend){
     var extra = "";
     if(data.missing_licenses && data.missing_licenses.length){
       extra = "\n\nPERHATIAN: lisensi belum tersimpan untuk: " + data.missing_licenses.join(", ") +
-        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 3, lalu klik Kirim Ulang.";
+        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 4, lalu klik Kirim Ulang.";
     }
     if(!data.email_sent && !data.already_paid){
       showMsg((data.message || "Pesanan ditandai Lunas.") + "\nEmail gagal dikirim — coba Kirim Ulang.", "warn");
@@ -426,6 +502,49 @@ async function runMailDiag(){
   }
 }
 
+/* Popup konfirmasi hapus pesanan (pengganti dialog bawaan browser):
+   modal hitam-emas seperti popup batal pesanan. ESC / klik backdrop /
+   "Tidak Jadi" / × hanya menutup popup tanpa menghapus. "Tidak Jadi"
+   dapat fokus awal. */
+var delPending = null;
+function openDeleteConfirm(code){
+  delPending = code;
+  el("delTitle").textContent = "Hapus pesanan " + code + "?";
+  var m = el("delModal");
+  m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+  el("delNo").focus();
+}
+function closeDeleteConfirm(){
+  var m = el("delModal");
+  if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+  delPending = null;
+}
+async function confirmDeleteYes(){
+  var code = delPending; if(!code) return;
+  var btn = el("delYes");
+  closeDeleteConfirm();
+  btn.disabled = true;
+  try {
+    await api("api/admin-delete-order.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({code: code})});
+    delete selectedOrders[code];
+    updateSelectionUI();
+    showMsg("Pesanan " + code + " sudah dihapus.", "ok");
+    loadOrders();
+  } catch(e){
+    showMsg("Gagal menghapus pesanan " + code + ": " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+  }
+}
+el("delClose").addEventListener("click", closeDeleteConfirm);
+el("delBackdrop").addEventListener("click", closeDeleteConfirm);
+el("delNo").addEventListener("click", closeDeleteConfirm);
+el("delYes").addEventListener("click", confirmDeleteYes);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && delPending){ closeDeleteConfirm(); }
+});
+
 el("saveTokenBtn").addEventListener("click", function(){
   var v = el("tokenInput").value.trim();
   if(!v){ showMsg("Tempel token admin dulu.", "err"); return; }
@@ -434,6 +553,7 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenState").textContent = "Token tersimpan di tab ini. Jangan bagikan token ini ke siapa pun.";
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
+  el("paidOrdersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
@@ -475,6 +595,7 @@ el("licKey").addEventListener("change", function(){
 if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
+  el("paidOrdersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
