@@ -241,6 +241,11 @@ var token = sessionStorage.getItem(TOKEN_KEY) || "";
 var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
 var licensedMap = {};
 var currentStatus = "Semua"; // filter status aktif (pill yang terpilih)
+var FILTER_KEY = "kfx_admin_filter";
+try{ /* pulihkan filter pill terakhir sebelum refresh (fallback: Semua) */
+  var _savedFilter = sessionStorage.getItem(FILTER_KEY);
+  if(["Semua","Lunas","Menunggu Pembayaran","Terkirim","Dibatalkan","Sampah"].indexOf(_savedFilter) !== -1) currentStatus = _savedFilter;
+}catch(e){}
 var trashOrders = []; // pesanan di Sampah (semua status), diambil terpisah
 
 function el(id){ return document.getElementById(id); }
@@ -744,6 +749,7 @@ el("refreshBtn").addEventListener("click", loadOrders);
 el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
   btn.addEventListener("click", function(){
     currentStatus = btn.getAttribute("data-status");
+    try{ sessionStorage.setItem(FILTER_KEY, currentStatus); }catch(e){} /* ingat filter supaya refresh tetap di pill ini */
     el("statusFilter").querySelectorAll(".filter-pill").forEach(function(b){ b.classList.toggle("on", b === btn); });
     loadOrders();
   });
@@ -757,6 +763,9 @@ el("licKey").addEventListener("change", function(){
   if(found){ el("licText").value = found.license_text; showMsg("Isi lisensi " + key + " dimuat ke form.", "ok"); }
   else { el("licText").value = ""; }
 });
+
+/* Tandai pill aktif sesuai filter tersimpan (bila ada) sebelum load pertama. */
+el("statusFilter").querySelectorAll(".filter-pill").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-status")===currentStatus); });
 
 if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
