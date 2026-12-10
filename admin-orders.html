@@ -155,7 +155,6 @@
       <label>Filter status</label>
       <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
         <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
-        <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
         <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
         <button type="button" class="filter-pill" data-status="Terkirim">Terkirim</button>
         <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
@@ -166,19 +165,8 @@
   </section>
 
   <section class="card hidden" id="licenseCard">
-    <h2>3. Isi Lisensi Produk</h2>
-    <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan diselesaikan. <b>Jangan isi lisensi palsu atau contoh.</b> Kirim file kini ada di tiap kartu pesanan (kotak kanan).</p>
-    <label for="licKey">Produk</label>
-    <select id="licKey"></select>
-    <label for="licText">Isi lisensi (kode lisensi / link download / panduan instalasi)</label>
-    <textarea id="licText" placeholder="Contoh:&#10;Kode lisensi: XXXX-XXXX-XXXX&#10;Download: https://...&#10;Panduan instalasi: ..."></textarea>
-    <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">
-      <button class="btn" id="saveLicBtn" type="button">Simpan Lisensi</button>
-      <button class="btn btn-outline" id="loadLicBtn" type="button">Lihat Isi Tersimpan</button>
-    </div>
-    <div id="licenseList" style="margin-top:14px"></div>
-    <hr style="margin:24px 0 4px;border:0;border-top:1px solid rgba(212,175,55,.35)">
-    <h3 style="margin:16px 0 12px;font-size:16px;color:#d4af37">Riwayat Pengiriman File</h3>
+    <h2>3. Riwayat Pengiriman File</h2>
+    <p class="muted">Semua pengiriman dari tombol "Selesaikan Pesanan" / "Kirim Ulang Lisensi &amp; File" tercatat di sini — termasuk pengiriman email lisensi tanpa lampiran file.</p>
     <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
   </section>
 
@@ -238,13 +226,11 @@
 "use strict";
 var TOKEN_KEY = "kfx_admin_token";
 var token = sessionStorage.getItem(TOKEN_KEY) || "";
-var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
-var licensedMap = {};
 var currentStatus = "Semua"; // filter status aktif (pill yang terpilih)
 var FILTER_KEY = "kfx_admin_filter";
 try{ /* pulihkan filter pill terakhir sebelum refresh (fallback: Semua) */
   var _savedFilter = sessionStorage.getItem(FILTER_KEY);
-  if(["Semua","Lunas","Menunggu Pembayaran","Terkirim","Dibatalkan","Sampah"].indexOf(_savedFilter) !== -1) currentStatus = _savedFilter;
+  if(["Semua","Menunggu Pembayaran","Terkirim","Dibatalkan","Sampah"].indexOf(_savedFilter) !== -1) currentStatus = _savedFilter;
 }catch(e){}
 var trashOrders = []; // pesanan di Sampah (semua status), diambil terpisah
 
@@ -275,30 +261,6 @@ function esc(s){
   return String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-async function loadLicenses(){
-  try {
-    var data = await api("api/admin-licenses.php", {headers: headers()});
-    licensedMap = {};
-    data.licenses.forEach(function(l){ licensedMap[l.product_key] = l; });
-    renderLicenseList();
-  } catch(e){ /* lisensi gagal dimuat — pesanan tetap bisa dilihat */ }
-}
-function renderLicenseList(){
-  var list = el("licenseList");
-  var keys = Object.keys(licensedMap).sort();
-  if(!keys.length){ list.innerHTML = '<p class="muted">Belum ada lisensi tersimpan untuk produk apa pun.</p>'; return; }
-  list.innerHTML = keys.map(function(k){
-    var l = licensedMap[k];
-    return '<div class="lic-item"><span><b>' + esc(k) + '</b> <span class="muted">— tersimpan ' + esc(l.updated_at || "") + '</span></span><span style="color:#b6f0c8">✔ ada</span></div>';
-  }).join("");
-}
-function fillLicKeyOptions(extraKeys){
-  var keys = knownKeys.slice();
-  (extraKeys || []).forEach(function(k){ if(keys.indexOf(k) === -1) keys.push(k); });
-  Object.keys(licensedMap).forEach(function(k){ if(keys.indexOf(k) === -1) keys.push(k); });
-  el("licKey").innerHTML = keys.map(function(k){ return '<option value="' + esc(k) + '">' + esc(k) + '</option>'; }).join("");
-}
-
 async function loadOrders(){
   /* Ambil pesanan aktif (status=Semua = semua NON-trash, termasuk Lunas)
      lalu filter di client sesuai pill aktif. Pesanan Sampah diambil
@@ -314,8 +276,6 @@ async function loadOrders(){
     }
     trashOrders = trashData.orders || [];
     el("trashCount").textContent = String(trashOrders.length);
-    await loadLicenses();
-    fillLicKeyOptions(data.product_keys_in_orders || []);
     var licensed = Object.assign({}, trashData.licensed || {}, data.licensed || {});
     renderOrders(data.orders || [], licensed);
   } catch(e){
@@ -486,13 +446,24 @@ function orderCardHtml(o, licensed, isTrash){
         if(currentStatus === "Semua") return true;
         /* "Terkirim" = delivered_at sudah terisi (pesanan sudah
            dipenuhi via Selesaikan Pesanan / Kirim Ulang), dan bukan
-           pesanan yang dibatalkan. "Lunas" tetap murni status Lunas. */
+           pesanan yang dibatalkan. (Pill "Lunas" sudah dihapus —
+           pesanan Lunas terlihat di "Semua" dan "Terkirim".) */
         if(currentStatus === "Terkirim") return o.status !== "Dibatalkan" && !!o.delivered_at;
         return o.status === currentStatus;
       });
       if(!shown.length){
         list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
       } else {
+        if(currentStatus === "Semua"){
+          /* "Semua": pesanan yang belum diklik (masih "Menunggu
+             Pembayaran") di atas; yang sudah dipenuhi/dibatalkan di
+             bawah. Tiap kelompok tetap terbaru dulu (urutan API sudah
+             created_at DESC), jadi pesanan yang baru diklik langsung
+             turun ke bawah. Filter lain tidak diurutkan ulang. */
+          var pending = shown.filter(function(o){ return o.status === "Menunggu Pembayaran"; });
+          var done = shown.filter(function(o){ return o.status !== "Menunggu Pembayaran"; });
+          shown = pending.concat(done);
+        }
         list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed, false); }).join("");
         bindOrderList(list);
       }
@@ -504,9 +475,11 @@ async function loadSendHistory(){
   try {
     var data = await api("api/admin-send-file.php", {headers: headers()});
     var rows = data.history || [];
-    if(!rows.length){ box.innerHTML = '<p class="muted">Belum ada file yang dikirim.</p>'; return; }
+    if(!rows.length){ box.innerHTML = '<p class="muted">Belum ada pengiriman.</p>'; return; }
     box.innerHTML = rows.map(function(r){
-      var size = r.size_bytes >= 1048576 ? (r.size_bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(r.size_bytes / 1024)) + " KB";
+      /* Baris tanpa file (email lisensi saja): stored_path kosong —
+         tampilkan "tanpa file", jangan ukuran "1 KB" yang menyesatkan. */
+      var size = r.stored_path ? (r.size_bytes >= 1048576 ? (r.size_bytes / 1048576).toFixed(1) + " MB" : Math.max(1, Math.round(r.size_bytes / 1024)) + " KB") : "tanpa file";
       return '<div class="hist-item"><b>' + esc(r.original_name) + '</b> (' + size + ')<br><span class="muted">' + esc(r.order_code) + ' — ' + esc(r.buyer_name) + ' (' + esc(r.buyer_email) + ') · ' + esc(r.sent_at || "") + '</span></div>';
     }).join("");
   } catch(e){
@@ -563,7 +536,7 @@ async function fulfillOrder(card){
     var extra = "";
     if(data.missing_licenses && data.missing_licenses.length){
       extra = "\n\nPERHATIAN: lisensi belum tersimpan untuk: " + data.missing_licenses.join(", ") +
-        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 3, lalu klik Kirim Ulang Lisensi & File.";
+        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Kirim lisensinya sebagai file lampiran dari kartu pesanan ini, lalu klik Kirim Ulang Lisensi & File.";
     }
     if(data.emailed === false){
       showMsg((data.message || "Pesanan selesai.") + "\nEmail gagal dikirim — coba Kirim Ulang Lisensi & File." + extra, "warn");
@@ -577,33 +550,6 @@ async function fulfillOrder(card){
   } finally {
     btn.disabled = false;
     if(t1) t1.textContent = oldLabel;
-  }
-}
-
-async function saveLicense(){
-  var key = el("licKey").value;
-  var text = el("licText").value.trim();
-  if(!text){ showMsg("Isi lisensi tidak boleh kosong.", "err"); return; }
-  try {
-    await api("api/admin-licenses.php", {method: "POST", headers: headers(),
-      body: JSON.stringify({product_key: key, license_text: text})});
-    showMsg("Lisensi untuk " + key + " tersimpan.", "ok");
-    el("licText").value = "";
-    loadLicenses();
-  } catch(e){
-    showMsg("Gagal menyimpan lisensi: " + e.message, "err");
-  }
-}
-async function loadLicenseIntoForm(){
-  var key = el("licKey").value;
-  try {
-    var data = await api("api/admin-licenses.php", {headers: headers()});
-    var found = null;
-    data.licenses.forEach(function(l){ if(l.product_key === key) found = l; });
-    if(found){ el("licText").value = found.license_text; showMsg("Isi lisensi " + key + " dimuat ke form.", "ok"); }
-    else { el("licText").value = ""; showMsg("Belum ada lisensi tersimpan untuk " + key + ".", "warn"); }
-  } catch(e){
-    showMsg("Gagal memuat lisensi: " + e.message, "err");
   }
 }
 
@@ -741,11 +687,10 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
-  fillLicKeyOptions([]);
   loadOrders();
   loadSendHistory();
 });
-el("refreshBtn").addEventListener("click", loadOrders);
+el("refreshBtn").addEventListener("click", function(){ loadOrders(); loadSendHistory(); });
 el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
   btn.addEventListener("click", function(){
     currentStatus = btn.getAttribute("data-status");
@@ -754,15 +699,7 @@ el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
     loadOrders();
   });
 });
-el("saveLicBtn").addEventListener("click", saveLicense);
-el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
 el("diagBtn").addEventListener("click", runMailDiag);
-el("licKey").addEventListener("change", function(){
-  var key = el("licKey").value;
-  var found = licensedMap[key];
-  if(found){ el("licText").value = found.license_text; showMsg("Isi lisensi " + key + " dimuat ke form.", "ok"); }
-  else { el("licText").value = ""; }
-});
 
 /* Tandai pill aktif sesuai filter tersimpan (bila ada) sebelum load pertama. */
 el("statusFilter").querySelectorAll(".filter-pill").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-status")===currentStatus); });
@@ -771,7 +708,6 @@ if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
-  fillLicKeyOptions([]);
   loadOrders();
   loadSendHistory();
 }
