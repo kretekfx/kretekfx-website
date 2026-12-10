@@ -226,9 +226,13 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
 }
 
 /** Email konfirmasi ke PEMBELI, langsung setelah pesanan dibuat.
- * Isinya: kode pesanan, item + total, rekening tujuan sesuai metode bayar
- * yang dipilih (atau ketiga rekening bila tidak cocok), langkah transfer,
- * dan info bahwa lisensi dikirim setelah pembayaran terkonfirmasi.
+ * Isinya: kode pesanan, metode bayar + bank yang dipilih (nama bank,
+ * nomor rekening, pemegang rekening), rincian item (nama + varian,
+ * jumlah, harga satuan, subtotal per baris) + total yang harus dibayar,
+ * langkah transfer, dan info bahwa lisensi dikirim setelah pembayaran
+ * terkonfirmasi. Bila metode bayar tidak cocok dengan rekening mana pun,
+ * ketiga rekening ditampilkan. Email ini TIDAK berisi lisensi, kode
+ * lisensi, link download, atau lampiran apa pun.
  * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
  * dengan try/catch dan mengabaikan hasil false. */
 function notify_buyer_order_received(string $code, string $name, string $email, array $items, int $total, string $currency, string $payment): bool
@@ -237,16 +241,25 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     if (!valid_email($email)) {
         return false;
     }
+    $fmtMoney = function (int $amount) use ($currency): string {
+        return number_format($amount, 0, ',', '.') . ' ' . $currency;
+    };
     $lines = [];
     foreach ($items as $it) {
-        $lines[] = '- ' . ($it['name'] ?? 'Produk') . ' ×' . (int) ($it['qty'] ?? 1)
-            . ' — ' . number_format((int) ($it['price'] ?? 0), 0, ',', '.') . ' ' . $currency;
+        $qty = max(1, (int) ($it['qty'] ?? 1));
+        $unit = (int) ($it['price'] ?? 0);
+        $lines[] = '- ' . ($it['name'] ?? 'Produk') . "\n"
+            . '  Qty: ' . $qty . ' · Unit price: ' . $fmtMoney($unit)
+            . ' · Subtotal: ' . $fmtMoney($unit * $qty);
     }
     $pm = kfx_payment_for($payment);
     $rekening = $pm
-        ? "Please transfer the total amount to the following account:\n" . kfx_payments_text($pm) . "\n"
-        : "Please transfer the total amount to one of our accounts below:\n" . kfx_payments_text() . "\n";
-    $totalFmt = number_format($total, 0, ',', '.') . ' ' . $currency;
+        ? "Please pay by bank transfer:\n"
+            . 'Bank: ' . $pm['bank'] . "\n"
+            . 'Account number: ' . $pm['account'] . "\n"
+            . 'Account holder: ' . $pm['holder'] . "\n"
+        : "Please pay by bank transfer to one of our accounts below:\n" . kfx_payments_text() . "\n";
+    $totalFmt = $fmtMoney($total);
     // Subjek menyesuaikan produk yang dibeli (permintaan user 9 Des 2026):
     // satu produk -> sebut nama dasarnya (bagian sebelum " — ", pemisah
     // varian yang sama dipakai frontend saat mengirim item); beberapa
@@ -270,17 +283,18 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
             ? "Thank you for ordering $singleProduct from Kretek FX. Your order has been received and is awaiting payment.\n\n"
             : "Thank you for your order with Kretek FX. Your order has been received and is awaiting payment.\n\n")
         . "Order code: $code\n"
-        . "Payment: $payment\n"
+        . "Payment method: $payment\n"
         . "Total amount due: $totalFmt\n\n"
         . "Order summary:\n" . implode("\n", $lines) . "\n\n"
         . $rekening . "\n"
         . "How to pay:\n"
-        . "1. Transfer exactly $totalFmt to the account above.\n"
+        . "1. Transfer exactly $totalFmt using the bank details above.\n"
         . "2. Please include order code $code in the transfer note / description.\n"
         . "3. Payment deadline: within 24 hours of placing the order.\n\n"
         . "Once your payment is confirmed, we will send your license to this email address. "
         . "If you have any questions, please contact us on WhatsApp at 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
-        . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com');
+        . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com')
+        . "\n\nIf you have already completed your payment, please ignore this email.";
     $html = mail_wrap_html($singleProduct !== null ? 'Your ' . $singleProduct . ' order has been received — ' . $code : 'Order Received — ' . $code, mail_text_to_html($text));
     return send_mail($email, $subject, $text, $html);
 }
