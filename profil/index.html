@@ -718,6 +718,7 @@
     }
     function showProfTab(which){
       profTab = which;
+      try{ sessionStorage.setItem("kfx_prof_tab", which); }catch(e){} /* ingat tab supaya refresh tetap di tab ini */
       document.querySelectorAll(".prof-tab").forEach(function(b){ b.classList.toggle("on", b.dataset.ptab===which); });
       document.querySelectorAll(".prof-pane").forEach(function(p){ p.classList.toggle("on", p.id==="profPane"+which.charAt(0).toUpperCase()+which.slice(1)); });
       if(which==="orders") loadProfOrders();
@@ -745,7 +746,8 @@
       document.getElementById("loginFirst").hidden = true;
       document.getElementById("profileContent").hidden = false;
       fillProfileForm();
-      showProfTab("info");
+      var _savedTab=null; try{ _savedTab=sessionStorage.getItem("kfx_prof_tab"); }catch(e){}
+      showProfTab(["info","orders","licenses","settings"].indexOf(_savedTab)!==-1 ? _savedTab : "info"); /* pulihkan tab terakhir (fallback: Info Akun) */
       loadProfSummary();
     }
     function showLoginFirst(){
