@@ -6944,6 +6944,30 @@
       if(!silent) toast(t("addedCart")+prodName(p).slice(0,42)+"…");
       return true;
     }
+    /* Beli Sekarang: checkout HANYA item yang sedang dibuka di detail
+       (qty sesuai pilihan detail, default 1) — keranjang lama DIGANTI,
+       bukan ditumpuk. Menumpuk qty adalah penyebab bug total 4x lipat
+       (TK-892119): klik Beli Sekarang berulang / sisa isi keranjang lama
+       menumpuk jadi qty 4 dan checkout men-total semuanya.
+       Alur normal "+ Keranjang -> Keranjang -> Checkout" tidak berubah
+       (tetap pakai addToCart yang menumpuk). Voucher ikut dibersihkan
+       supaya total Beli Sekarang selalu = qty x harga satuan.
+       renderCart() ikut menyimpan state (saveCartState), jadi refresh di
+       halaman checkout memulihkan item tunggal ini, bukan tumpukan lama. */
+    function buyNow(p, qty){
+      if(p.stock<=0){ toast(t("stockOutToast")); return false; }
+      var key=cartKey(p.id, state.selColor, state.selSize);
+      var q=Math.max(1, Math.min(p.stock, parseInt(qty,10)||1));
+      state.cart={};
+      state.selected={};
+      state.cart[key]={id:p.id, color:state.selColor, size:state.selSize, qty:q};
+      state.selected[key]=true;
+      state.voucher=null;
+      var vi=document.getElementById("voucherInput"); if(vi) vi.value="";
+      var vm=document.getElementById("voucherMsg"); if(vm) vm.textContent="";
+      updateCartBadge(); renderCart();
+      return true;
+    }
     function updateCartBadge(){
       var n=cartCountTotal();
       ["cartCount","cartCountM"].forEach(function(id){
@@ -7392,7 +7416,7 @@
       var orderItems = selectedEntries().map(function(e){
         return {name: prodName(e.p) + (e.color ? " — " + e.color : "") + (e.size ? " " + e.size : ""), qty: e.qty, price: unitPrice(e.p, e.size)};
       });
-      saveOrderToServer({code:code, name:name, email:email, whatsapp:wa, items:orderItems, total:totalBayar, payment:payName, currency:curCode()});
+      saveOrderToServer({code:code, name:name, email:email, whatsapp:wa, items:orderItems, total:totalBayar, discount:t.disc, payment:payName, currency:curCode()});
       selectedEntries().forEach(function(e){ delete state.cart[e.key]; delete state.selected[e.key]; });
       state.voucher=null; document.getElementById("voucherInput").value=""; document.getElementById("voucherMsg").textContent="";
       updateCartBadge(); renderCart();
@@ -7658,7 +7682,7 @@
     document.getElementById("qtyInput").addEventListener("change", function(ev){ var v=parseInt(ev.target.value,10); if(!isNaN(v)) state.qty=Math.max(1, Math.min(state.detail.stock||1, v)); renderQty(); });
     document.getElementById("btnAddCart").addEventListener("click", function(){ addToCart(state.detail, state.qty, false); });
     document.getElementById("btnBuyNow").addEventListener("click", function(){
-      if(addToCart(state.detail, state.qty, true)){ renderCheckout(); show("checkout"); }
+      if(buyNow(state.detail, state.qty)){ renderCheckout(); show("checkout"); }
     });
     document.getElementById("btnWa").addEventListener("click", function(){ toggleWa(true); });
     document.getElementById("selectAll").addEventListener("change", function(ev){
