@@ -157,6 +157,7 @@
         <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
         <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
         <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
+        <button type="button" class="filter-pill" data-status="Terkirim">Terkirim</button>
         <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
         <button type="button" class="filter-pill" data-status="Sampah">Sampah (<span id="trashCount">0</span>)</button>
       </div>
@@ -461,7 +462,9 @@ function orderCardHtml(o, licensed, isTrash){
     });
   }
   /* Satu daftar untuk semua pesanan non-Sampah, difilter pill aktif
-     ("Semua" = semua status; "Lunas" = hanya Lunas; dst.). */
+     ("Semua" = semua status; "Lunas" = hanya Lunas; "Terkirim" =
+     delivered_at sudah terisi (lisensi/file sudah terkirim), bukan
+     status; dst.). */
   function renderOrders(orders, licensed){
     var list = el("ordersList");
     if(currentStatus === "Sampah"){
@@ -474,7 +477,14 @@ function orderCardHtml(o, licensed, isTrash){
         bindOrderList(list);
       }
     } else {
-      var shown = orders.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
+      var shown = orders.filter(function(o){
+        if(currentStatus === "Semua") return true;
+        /* "Terkirim" = delivered_at sudah terisi (pesanan sudah
+           dipenuhi via Selesaikan Pesanan / Kirim Ulang), dan bukan
+           pesanan yang dibatalkan. "Lunas" tetap murni status Lunas. */
+        if(currentStatus === "Terkirim") return o.status !== "Dibatalkan" && !!o.delivered_at;
+        return o.status === currentStatus;
+      });
       if(!shown.length){
         list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
       } else {
