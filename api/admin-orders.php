@@ -36,6 +36,14 @@ foreach ($orders as &$o) {
     $o['customer_id'] = $o['customer_id'] !== null ? (int) $o['customer_id'] : null;
     $o['items'] = json_decode($o['items'] ?? '[]', true) ?: [];
     $o['total'] = (int) $o['total'];
+    // Ukuran file bukti (untuk baris ringkas "Bukti Pembayaran" di admin).
+    $o['proof_size'] = null;
+    if (!empty($o['proof_path'])) {
+        $abs = __DIR__ . '/../' . ltrim((string) $o['proof_path'], '/');
+        if (is_file($abs)) {
+            $o['proof_size'] = (int) filesize($abs);
+        }
+    }
     foreach ($o['items'] as &$it) {
         $it['product_key'] = product_key_for_item($it);
         $it['product_label'] = product_label($it['product_key']);
