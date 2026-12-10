@@ -841,7 +841,7 @@
         <div class="detail">
           <div>
             <div class="gal-main" id="galMain"></div>
-            <div class="gal-thumbs" id="galThumbs"></div>
+            <div class="gal-thumbs" id="galThumbs" style="display:none"></div>
           </div>
           <div>
             <h1 class="d-title" id="dTitle"></h1>
@@ -863,11 +863,11 @@
               <div class="k" data-i18n="platform">Platform</div>
               <div class="chips" id="colorChips"></div>
             </div>
-            <div class="d-row" id="rowSize">
+            <div class="d-row" id="rowSize" style="display:none">
               <div class="k" data-i18n="pkg">Paket Lisensi</div>
               <div class="chips" id="sizeChips"></div>
             </div>
-            <div class="d-row">
+            <div class="d-row" id="rowQty" style="display:none">
               <div class="k" data-i18n="qtyL">Kuantitas</div>
               <div>
                 <span class="qty">
@@ -903,7 +903,7 @@
           </section>
         </div>
 
-        <section class="block panel" aria-labelledby="relH">
+        <section class="block panel" id="relSection" aria-labelledby="relH">
           <div class="block-head"><h2 class="sec" id="relH" data-i18n="relH">Produk Terkait</h2></div>
           <div class="grid" id="relatedGrid"></div>
         </section>
@@ -6792,7 +6792,11 @@
         return '<div class="review"><span class="who">'+r[0]+'</span> <span class="stars">'+stars+'</span><br><small>'+t("varW")+r[1]+'</small><p>'+r[2]+'</p></div>';
       }).join("");
       var rel = PRODUCTS.filter(function(x){ return x.cat===p.cat && x.id!==p.id; })
-        .concat(PRODUCTS.filter(function(x){ return x.cat!==p.cat; })).slice(0,5);
+        .concat(PRODUCTS.filter(function(x){ return x.cat!==p.cat; }))
+        .filter(function(x){ return SHOW_SIDE_PRODUCTS || x.isMain; }) /* produk sampingan disembunyikan sementara bila SHOW_SIDE_PRODUCTS=false */
+        .slice(0,5);
+      var relSec = document.getElementById("relSection");
+      if(relSec) relSec.style.display = rel.length ? "" : "none"; /* sembunyikan seluruh section bila tidak ada produk terkait yang tampil */
       document.getElementById("relatedGrid").innerHTML = rel.map(function(x){return cardHTML(x,false);}).join("");
       bindCards(document.getElementById("relatedGrid"));
       show("detail");
@@ -6805,7 +6809,7 @@
       var p=state.detail, tints=galleryTints(p);
       var main=document.getElementById("galMain");
       main.style.background=tints[state.galIdx]; main.style.color=p.ink;
-      main.innerHTML = (p.img && state.galIdx===0 ? '<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />' : icon(p.icon,1.2)) + '<span class="gal-count">'+(state.galIdx+1)+' / '+tints.length+'</span>' +
+      main.innerHTML = (p.img && state.galIdx===0 ? '<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />' : icon(p.icon,1.2)) + '<span class="gal-count" style="display:none">'+(state.galIdx+1)+' / '+tints.length+'</span>' +
         (p.stock<=0 ? '<span class="disc-badge" style="background:var(--danger);color:#fff">'+t("stockOutW")+'</span>' : '');
       document.getElementById("galThumbs").innerHTML = tints.map(function(tint,i){
         return '<button data-gal="'+i+'" class="'+(i===state.galIdx?"on":"")+'" style="background:'+tint+';color:'+p.ink+'" aria-label="'+t("photoW")+' '+(i+1)+'">'+(p.img && i===0 ? '<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />' : icon(p.icon))+'</button>';
@@ -6831,7 +6835,7 @@
       });
       var rowSize=document.getElementById("rowSize");
       if(p.sizes){
-        rowSize.style.display="";
+        rowSize.style.display="none"; /* Paket Lisensi disembunyikan dari tampilan detail (10 Des 2026) — elemen tetap di DOM, selSize tetap paket pertama */
         document.getElementById("sizeChips").innerHTML = p.sizes.map(function(s){
           return '<button data-size="'+s+'" class="'+(s===state.selSize?"on":"")+'">'+sizeLabel(p,s)+'</button>';
         }).join("");
