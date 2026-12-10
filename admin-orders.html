@@ -44,8 +44,6 @@
   .muted{color:#9aa0b0;font-size:15px}
   .lic-item{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .lic-item:last-child{border-bottom:0}
-  .check-wrap{display:inline-flex;align-items:center;gap:6px;font-size:15px;color:#9aa0b0;cursor:pointer;user-select:none;white-space:nowrap}
-  .check-wrap input{width:18px;height:18px;accent-color:#d4af37;cursor:pointer}
   /* Bar filter status horizontal ala pill profil: sejajar kiri-kanan; di HP boleh di-scroll ke samping supaya label tidak terpotong. */
   .filter-pills{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:2px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
   .filter-pill{flex:0 0 auto;display:inline-flex;align-items:center;padding:9px 14px;border:1px solid #3a4157;border-radius:10px;background:#10131d;color:#9aa0b0;font-weight:700;font-size:15px;white-space:nowrap;cursor:pointer;font-family:inherit}
@@ -84,6 +82,41 @@
   .del-body{padding:18px}
   .del-actions{display:flex;gap:8px;flex-wrap:wrap}
   @media (max-width:480px){.del-modal{padding:12px;align-items:flex-end}.del-box{border-radius:14px 14px 10px 10px}.del-actions .btn{flex:1;justify-content:center}}
+  /* ---------- Kotak fulfilment di kanan tiap kartu pesanan ---------- */
+  .order-grid{display:block}
+  .fulfil{border:1px solid rgba(212,175,55,.5);border-radius:10px;padding:14px;background:#0b0d16;margin-top:14px}
+  .fulfil h3{margin:0 0 4px;font-size:16px;color:#d4af37}
+  .fulfil label{display:block;font-size:15px;line-height:1.45;margin:12px 0 5px}
+  .fulfil label:first-of-type{margin-top:10px}
+  .fulfil .file-note{font-size:13.5px;line-height:1.5;margin:6px 0 0}
+  .btn-main{display:block;width:100%;margin-top:14px;padding:13px 16px;border:0;border-radius:10px;background:#d4af37;color:#111;cursor:pointer;text-align:center;line-height:1.35}
+  .btn-main .t1{display:block;font-size:18px;font-weight:800}
+  .btn-main .t2{display:block;font-size:13px;font-weight:400;opacity:.85;margin-top:2px}
+  .btn-main:disabled{opacity:.5;cursor:not-allowed}
+  .btn-sm{padding:8px 14px;font-size:14px;min-height:36px}
+  .lic-status{font-size:15px;margin:8px 0}
+  .lic-status .ok{color:#b6f0c8;font-weight:700}
+  .lic-status .miss{color:#ffe1a1;font-weight:700}
+  .file-name{font-size:14px;margin:6px 0 0}
+  /* ---------- Bukti pembayaran ringkas (satu baris file di dl kartu) ---------- */
+  .proof-file{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+  .proof-file .fname{font-weight:700;word-break:break-all}
+  .proof-file .fsize{color:#9aa0b0;font-size:14px;white-space:nowrap}
+  .proof-view{flex:0 0 auto;padding:6px 12px;font-size:13.5px;min-height:32px;border-radius:7px;background:transparent;color:#d4af37;border:1px solid #d4af37;cursor:pointer;font-weight:700;font-family:inherit}
+  .proof-view:hover{background:rgba(212,175,55,.14)}
+  /* ---------- Lightbox bukti pembayaran ---------- */
+  .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;z-index:130;padding:20px}
+  .lightbox.open{display:flex}
+  .lightbox-box{background:#10131d;border:1px solid rgba(212,175,55,.5);border-radius:12px;max-width:640px;width:100%;max-height:90vh;overflow:auto;padding:18px}
+  .lightbox-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+  .lightbox-head h3{margin:0;font-size:16px;color:#d4af37;word-break:break-all}
+  .lightbox-close{background:transparent;border:1px solid #3a4157;color:#e8e6df;border-radius:8px;width:36px;height:36px;font-size:18px;cursor:pointer;flex:0 0 auto}
+  .lightbox img{width:100%;border-radius:8px;display:block}
+  .lightbox .full-link{display:inline-block;margin-top:12px;color:#d4af37;font-weight:700;font-size:15px}
+  @media (min-width:1100px){
+    .order-grid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
+    .fulfil{margin-top:0}
+  }
   footer{text-align:center;color:#5c6376;font-size:13px;padding:20px}
   footer a{color:#d4af37}
 </style>
@@ -122,28 +155,18 @@
       <label>Filter status</label>
       <div class="filter-pills" id="statusFilter" role="tablist" aria-label="Filter status pesanan">
         <button type="button" class="filter-pill on" data-status="Semua">Semua</button>
+        <button type="button" class="filter-pill" data-status="Lunas">Lunas</button>
         <button type="button" class="filter-pill" data-status="Menunggu Pembayaran">Menunggu Pembayaran</button>
         <button type="button" class="filter-pill" data-status="Dibatalkan">Dibatalkan</button>
         <button type="button" class="filter-pill" data-status="Sampah">Sampah (<span id="trashCount">0</span>)</button>
       </div>
     </div>
     <div id="ordersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
-    <div style="display:flex;gap:12px;align-items:center;margin-top:12px;flex-wrap:wrap">
-      <label class="check-wrap"><input type="checkbox" id="selectAllChk"> Pilih semua pesanan yang tampil</label>
-      <span class="muted" id="selCount">0 pesanan dipilih</span>
-    </div>
-  </section>
-
-  <section class="card hidden" id="paidOrdersCard">
-    <div class="orders-head">
-      <h2 id="paidOrdersTitle">3. Pesanan Lunas (0)</h2>
-    </div>
-    <div id="paidOrdersList" style="margin-top:16px"><p class="muted">Memuat pesanan…</p></div>
   </section>
 
   <section class="card hidden" id="licenseCard">
-    <h2>4. Lisensi Produk &amp; Kirim File</h2>
-    <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan ditandai Lunas. <b>Jangan isi lisensi palsu atau contoh.</b></p>
+    <h2>3. Isi Lisensi Produk</h2>
+    <p class="muted">Isi lisensi / link download / panduan instalasi untuk tiap produk. Isi ini yang dikirim otomatis ke email pembeli saat pesanan diselesaikan. <b>Jangan isi lisensi palsu atau contoh.</b> Kirim file kini ada di tiap kartu pesanan (kotak kanan).</p>
     <label for="licKey">Produk</label>
     <select id="licKey"></select>
     <label for="licText">Isi lisensi (kode lisensi / link download / panduan instalasi)</label>
@@ -154,16 +177,7 @@
     </div>
     <div id="licenseList" style="margin-top:14px"></div>
     <hr style="margin:24px 0 4px;border:0;border-top:1px solid rgba(212,175,55,.35)">
-    <h3 style="margin:16px 0 12px;font-size:16px;color:#d4af37">Kirim File ke Pembeli</h3>
-    <p class="muted">Pilih file, centang pesanan penerimanya di daftar pesanan (bagian 2 atau 3), lalu klik Kirim File — file yang sama dikirim sebagai lampiran email ke semua pembeli yang tercentang. Tipe yang diizinkan: ZIP, PDF, EXE, MSI, DMG, TXT, DOCX, XLSX, PNG, JPG — maks 10 MB.</p>
-    <label for="sendFileInput">File yang dikirim</label>
-    <input type="file" id="sendFileInput">
-    <label>Penerima yang dipilih (<span id="sendCount">0</span>)</label>
-    <div id="sendRecipients"><p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2 atau 3.</p></div>
-    <div style="margin-top:12px">
-      <button class="btn" id="sendFileBtn" type="button">Kirim File</button>
-    </div>
-    <h3 style="margin:20px 0 12px;font-size:16px;color:#d4af37">Riwayat Pengiriman File</h3>
+    <h3 style="margin:16px 0 12px;font-size:16px;color:#d4af37">Riwayat Pengiriman File</h3>
     <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
   </section>
 
@@ -206,13 +220,25 @@
   </div>
 </div>
 
+<!-- Lightbox bukti pembayaran (satu modal global; isi ikut kartu yang diklik "Lihat") -->
+<div class="lightbox" id="proofLightbox" role="dialog" aria-modal="true" aria-labelledby="proofLightboxTitle">
+  <div class="lightbox-box">
+    <div class="lightbox-head">
+      <h3 id="proofLightboxTitle">Bukti pembayaran</h3>
+      <button class="lightbox-close" id="proofLightboxClose" type="button" aria-label="Tutup">&times;</button>
+    </div>
+    <img id="proofLightboxImg" alt="Bukti pembayaran">
+    <a class="full-link" id="proofLightboxFull" href="#" target="_blank" rel="noopener">Buka ukuran penuh ↗</a>
+    <p class="muted" id="proofLightboxMeta" style="margin:8px 0 0"></p>
+  </div>
+</div>
+
 <script>
 "use strict";
 var TOKEN_KEY = "kfx_admin_token";
 var token = sessionStorage.getItem(TOKEN_KEY) || "";
 var knownKeys = ["phantomtrading", "shieldguard", "clipforge", "pixelcraft", "codeide"];
 var licensedMap = {};
-var selectedOrders = {}; // kode pesanan -> {code, name, email, member} (penerima file tercentang)
 var currentStatus = "Semua"; // filter status aktif (pill yang terpilih)
 var trashOrders = []; // pesanan di Sampah (semua status), diambil terpisah
 
@@ -268,14 +294,10 @@ function fillLicKeyOptions(extraKeys){
 }
 
 async function loadOrders(){
-  /* Ambil pesanan aktif (status=Semua = semua NON-trash) lalu pisah di
-     client: Lunas -> section 3, sisanya -> section 2 sesuai filter.
-     Pesanan Sampah diambil terpisah (status=Sampah) untuk pill Sampah
-     dan jumlahnya — section 3 Lunas tidak pernah menampilkan trash.
-     (Filter API per status tidak dipakai lagi, supaya section 3 tetap
-     terisi walau filter section 2 bukan "Semua".) */
+  /* Ambil pesanan aktif (status=Semua = semua NON-trash, termasuk Lunas)
+     lalu filter di client sesuai pill aktif. Pesanan Sampah diambil
+     terpisah (status=Sampah) untuk pill Sampah dan jumlahnya. */
   el("ordersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
-  el("paidOrdersList").innerHTML = '<p class="muted">Memuat pesanan…</p>';
   try {
     var data = await api("api/admin-orders.php?status=Semua", {headers: headers()});
     var trashData;
@@ -292,79 +314,141 @@ async function loadOrders(){
     renderOrders(data.orders || [], licensed);
   } catch(e){
     el("ordersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
-    el("paidOrdersList").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
   }
 }
 function memberIdFmt(id){ var n = parseInt(id, 10); if(!n) return ""; var s = String(n); while(s.length < 4) s = "0" + s; return "KFX-" + s; }
-/* Satu kartu pesanan — dipakai section 2 (#ordersList) dan section 3
-   (#paidOrdersList). Isi lengkap: checkbox Pilih, badge/thumbnail bukti,
-   status lisensi, tombol Tandai Lunas / Kirim Ulang, dan tombol Hapus.
-   Mode Sampah (isTrash=true): TANPA checkbox Pilih dan TANPA tombol
-   Tandai Lunas — gantinya tombol Pulihkan + Hapus Permanen, plus baris
-   tanggal dihapus. */
+function fmtSize(bytes){
+  var n = Number(bytes) || 0;
+  if(n >= 1048576) return (n / 1048576).toFixed(1) + " MB";
+  return Math.max(1, Math.round(n / 1024)) + " KB";
+}
+/* Satu kartu pesanan — satu daftar #ordersList, difilter pill status.
+   Isi: info pesanan (kiri) + kotak fulfilment "Kirim ke Pembeli Ini"
+   (kanan, desktop ≥1100px): dropdown barang, status lisensi, file
+   lampiran opsional, dan SATU tombol utama (Selesaikan Pesanan /
+   Kirim Ulang Lisensi & File). Tombol Hapus kecil terpisah di bawah
+   info pesanan. Bukti pembayaran tampil ringkas sebagai baris file
+   di bawah "Pembayaran" (klik Lihat -> lightbox).
+   Mode Sampah (isTrash=true): TANPA kotak fulfilment — gantinya tombol
+   Pulihkan + Hapus Permanen, plus baris tanggal dihapus. */
 function orderCardHtml(o, licensed, isTrash){
-    var paid = o.status === "Lunas";
-    var itemsText = (o.items || []).map(function(it){
-      return esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1);
-    }).join('<br>') || '—';
-    var cancelled = o.status === "Dibatalkan";
-    var payText = paid
-      ? '<span style="color:#b6f0c8;font-weight:700">Lunas</span>'
-      : (cancelled
-        ? '<span style="color:#c9c9d4;font-weight:700">Dibatalkan</span>'
-        : '<span style="color:#ffe1a1;font-weight:700">Belum Lunas</span>');
-    var actionBtn = paid
-      ? '<button class="btn btn-outline" data-resend="' + esc(o.code) + '" type="button">Kirim Ulang Email Lisensi</button>'
-      : (cancelled
-        ? '<span class="muted">Dibatalkan oleh pembeli — tidak bisa ditandai Lunas.</span>'
-        : '<button class="btn" data-paid="' + esc(o.code) + '" type="button">Tandai Lunas &amp; Kirim Lisensi</button>');
-    var actionsHtml = isTrash
-      ? '<button class="btn" data-restore="' + esc(o.code) + '" type="button">Pulihkan</button><button class="btn btn-danger" data-delperm="' + esc(o.code) + '" type="button">Hapus Permanen</button>'
-      : actionBtn + '<button class="btn btn-danger" data-del="' + esc(o.code) + '" type="button">Hapus</button>';
-    var checkHtml = isTrash
-      ? ''
-      : '<label class="check-wrap"><input type="checkbox" class="order-check" data-code="' + esc(o.code) + '" data-name="' + esc(o.name) + '" data-email="' + esc(o.email) + '" data-member="' + esc(o.customer_id ? memberIdFmt(o.customer_id) : "Tamu") + '"' + (selectedOrders[o.code] ? " checked" : "") + '> Pilih</label>';
-    var trashRow = isTrash
-      ? '<dt>Dihapus</dt><dd>' + esc(o.deleted_at || "") + '</dd>'
-      : '';
-    /* Bukti pembayaran: thumbnail BESAR langsung di dalam kartu (bukan
-       teks/link kecil) — klik thumbnail atau tombol "Buka Bukti" untuk
-       membuka gambar ukuran penuh di tab baru. */
-    var proofBadge = o.proof_path
-      ? ' <span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:14px;padding:4px 12px">📸 Bukti masuk</span>'
-      : '';
-    var proofHtml = "";
-    if(o.proof_path){
-      proofHtml = '<div style="margin:12px 0;padding:12px;border:1px solid #d4af37;border-radius:10px;background:#06070c">' +
-        '<div style="margin-bottom:8px"><span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:14px;padding:4px 12px">📸 Bukti masuk</span></div>' +
-        '<a href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" title="Klik untuk membuka ukuran penuh">' +
-        '<img src="' + esc(o.proof_path) + '" alt="Bukti pembayaran ' + esc(o.code) + '" style="display:block;width:100%;min-width:280px;max-width:520px;border-radius:8px;border:1px solid #3a4157;cursor:zoom-in"></a>' +
-        '<div style="margin-top:10px"><a class="btn" href="' + esc(o.proof_path) + '" target="_blank" rel="noopener" style="text-decoration:none">📸 Buka Bukti (ukuran penuh)</a></div>' +
-        '</div>';
-    }
-    return '<div class="order' + (paid ? " paid" : "") + '">' +
-      '<div class="order-top">' + checkHtml + '<code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>' +
-      '<dl>' +
-      '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
-      '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
-      '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
-      '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
-      '<dt>Jenis Barang</dt><dd>' + itemsText + '</dd>' +
-      '<dt>Pembayaran</dt><dd>' + payText + '</dd>' +
-      trashRow +
-      '</dl>' +
-      proofHtml +
-      '<div class="actions">' + actionsHtml + '</div>' +
+  var paid = o.status === "Lunas";
+  var cancelled = o.status === "Dibatalkan";
+  var itemsText = (o.items || []).map(function(it){
+    return esc(it.name || it.product_label || it.product_key) + ' ×' + (it.qty || 1);
+  }).join('<br>') || '—';
+  var payText = paid
+    ? '<span style="color:#b6f0c8;font-weight:700">Lunas</span>'
+    : (cancelled
+      ? '<span style="color:#c9c9d4;font-weight:700">Dibatalkan</span>'
+      : '<span style="color:#ffe1a1;font-weight:700">Belum Lunas</span>');
+  var trashRow = isTrash
+    ? '<dt>Dihapus</dt><dd>' + esc(o.deleted_at || "") + '</dd>'
+    : '';
+  /* Bukti pembayaran: SATU baris file ringkas di dalam dl, tepat di
+     bawah "Pembayaran" — bukan thumbnail besar. Klik Lihat membuka
+     lightbox (gambar ukuran penuh). */
+  var proofBadge = o.proof_path
+    ? ' <span class="badge" style="background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f;font-size:14px;padding:4px 12px">📸 Bukti masuk</span>'
+    : '';
+  var proofRow = "";
+  if(o.proof_path){
+    var proofName = String(o.proof_path).split("/").pop();
+    var proofSize = o.proof_size ? fmtSize(o.proof_size) : "";
+    proofRow = '<dt>Bukti Pembayaran</dt><dd><span class="proof-file"><span aria-hidden="true">📎</span><span class="fname">' + esc(proofName) + '</span>' +
+      (proofSize ? '<span class="fsize">' + esc(proofSize) + '</span>' : "") +
+      '<button class="proof-view" type="button" data-proof-url="' + esc(o.proof_path) + '" data-proof-file="' + esc(proofName) + '" data-proof-size="' + esc(proofSize) + '">Lihat</button></span></dd>';
+  }
+  var topHtml = '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>';
+  var dlHtml = '<dl>' +
+    '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
+    '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
+    '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
+    '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
+    '<dt>Jenis Barang</dt><dd>' + itemsText + '</dd>' +
+    '<dt>Pembayaran</dt><dd>' + payText + '</dd>' +
+    proofRow +
+    trashRow +
+    '</dl>';
+  if(isTrash){
+    return '<div class="order' + (paid ? " paid" : "") + '" data-code="' + esc(o.code) + '" data-status="' + esc(o.status) + '">' +
+      topHtml + dlHtml +
+      '<div class="actions"><button class="btn" data-restore="' + esc(o.code) + '" type="button">Pulihkan</button><button class="btn btn-danger" data-delperm="' + esc(o.code) + '" type="button">Hapus Permanen</button></div>' +
       '</div>';
   }
-  /* Ikat handler tombol/checkbox di dalam satu wadah daftar (section 2
-     atau section 3): Tandai Lunas, Kirim Ulang, Hapus, dan Pilih. */
+  /* Kotak fulfilment: dropdown barang (product_key + label sudah
+     dihitung server di api/admin-orders.php), status lisensi produk
+     terpilih (dari map licensed), file lampiran opsional, dan SATU
+     tombol utama. */
+  var optsHtml = (o.items || []).map(function(it){
+    var key = it.product_key || "";
+    var saved = licensed && Object.prototype.hasOwnProperty.call(licensed, key);
+    return '<option value="' + esc(key) + '" data-lic="' + (saved ? "saved" : "missing") + '">' + esc(it.name || it.product_label || key) + ' ×' + (it.qty || 1) + '</option>';
+  }).join("");
+  var firstKey = (o.items && o.items[0]) ? (o.items[0].product_key || "") : "";
+  var firstSaved = licensed && Object.prototype.hasOwnProperty.call(licensed, firstKey);
+  var licStatusHtml = 'Lisensi: ' + (firstSaved
+    ? '<span class="ok">✔ Tersimpan</span>'
+    : '<span class="miss">⚠ Belum tersimpan</span>');
+  var mainBtn = paid
+    ? '<button class="btn-main" data-fulfill="' + esc(o.code) + '" type="button"><span class="t1">Kirim Ulang Lisensi &amp; File</span><span class="t2">Kirim ulang email lisensi &amp; file ke pembeli ini</span></button>'
+    : (cancelled
+      ? '<button class="btn-main" type="button" disabled><span class="t1">Pesanan Dibatalkan</span><span class="t2">Tidak bisa diselesaikan</span></button>'
+      : '<button class="btn-main" data-fulfill="' + esc(o.code) + '" type="button"><span class="t1">Selesaikan Pesanan</span><span class="t2">Lunas + kirim lisensi &amp; file via email</span></button>');
+  var leftActions = '<div class="actions">' +
+    (cancelled ? '<span class="muted">Dibatalkan oleh pembeli — tidak bisa ditandai Lunas.</span>' : "") +
+    '<button class="btn btn-danger btn-sm" data-del="' + esc(o.code) + '" type="button">Hapus</button></div>';
+  var fulfilHtml = '<div class="fulfil"><h3>Kirim ke Pembeli Ini</h3>' +
+    '<label for="item-' + esc(o.code) + '">Barang yang dipilih customer:</label>' +
+    '<select class="item-select" id="item-' + esc(o.code) + '" name="item-' + esc(o.code) + '">' + optsHtml + '</select>' +
+    '<p class="lic-status">' + licStatusHtml + '</p>' +
+    '<label for="file-' + esc(o.code) + '">File lampiran (opsional):</label>' +
+    '<input type="file" class="fulfil-file" id="file-' + esc(o.code) + '" name="file-' + esc(o.code) + '">' +
+    '<p class="muted file-name">Belum ada file dipilih.</p>' +
+    '<p class="muted file-note">' + (cancelled ? 'Pesanan ini dibatalkan — tidak bisa diselesaikan.' : 'File yang dipilih akan ikut terkirim sebagai lampiran dalam email yang sama.') + '</p>' +
+    mainBtn +
+    '</div>';
+  return '<div class="order' + (paid ? " paid" : "") + '" id="order-' + esc(o.code) + '" data-code="' + esc(o.code) + '" data-status="' + esc(o.status) + '">' +
+    '<div class="order-grid"><div class="order-info">' + topHtml + dlHtml + leftActions + '</div>' +
+    fulfilHtml + '</div></div>';
+}
+  /* Ikat handler di dalam satu wadah daftar — SATU KARTU = SATU CHECKOUT
+     YANG BERDIRI SENDIRI: semua handler di-scope per kartu lewat
+     card.querySelector; interaksi satu kartu tidak mempengaruhi kartu
+     lain. */
   function bindOrderList(listEl){
-    listEl.querySelectorAll("[data-paid]").forEach(function(btn){
-      btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-paid"), false); });
-    });
-    listEl.querySelectorAll("[data-resend]").forEach(function(btn){
-      btn.addEventListener("click", function(){ markPaid(btn.getAttribute("data-resend"), true); });
+    listEl.querySelectorAll(".order").forEach(function(card){
+      var sel = card.querySelector(".item-select");
+      var licBox = card.querySelector(".lic-status");
+      if(sel && licBox){
+        sel.addEventListener("change", function(){
+          var opt = sel.options[sel.selectedIndex];
+          var lic = opt ? opt.getAttribute("data-lic") : "missing";
+          licBox.innerHTML = lic === "saved"
+            ? 'Lisensi: <span class="ok">✔ Tersimpan</span>'
+            : 'Lisensi: <span class="miss">⚠ Belum tersimpan</span>';
+        });
+      }
+      var fileInp = card.querySelector(".fulfil-file");
+      var fileLine = card.querySelector(".file-name");
+      if(fileInp && fileLine){
+        fileInp.addEventListener("change", function(){
+          var f = fileInp.files && fileInp.files[0];
+          fileLine.textContent = f
+            ? ("Dipilih: " + f.name + " (" + fmtSize(f.size) + ")")
+            : "Belum ada file dipilih.";
+        });
+      }
+      var mainBtn = card.querySelector("[data-fulfill]");
+      if(mainBtn){
+        mainBtn.addEventListener("click", function(){ fulfillOrder(card); });
+      }
+      var viewBtn = card.querySelector(".proof-view");
+      if(viewBtn){
+        viewBtn.addEventListener("click", function(){
+          openProof(viewBtn.getAttribute("data-proof-url"), viewBtn.getAttribute("data-proof-file"), viewBtn.getAttribute("data-proof-size") || "", card.getAttribute("data-code"));
+        });
+      }
     });
     listEl.querySelectorAll("[data-del]").forEach(function(btn){
       btn.addEventListener("click", function(){ openDeleteConfirm(btn.getAttribute("data-del")); });
@@ -375,31 +459,10 @@ function orderCardHtml(o, licensed, isTrash){
     listEl.querySelectorAll("[data-delperm]").forEach(function(btn){
       btn.addEventListener("click", function(){ openDeletePermanentConfirm(btn.getAttribute("data-delperm")); });
     });
-    listEl.querySelectorAll(".order-check").forEach(function(cb){
-      cb.addEventListener("change", function(){
-        var code = cb.getAttribute("data-code");
-        if(cb.checked){
-          selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
-        } else {
-          delete selectedOrders[code];
-        }
-        updateSelectionUI();
-      });
-    });
   }
-  /* Pisah hasil fetch: Lunas selalu tampil SEMUA di section 3 (terbaru dulu);
-     sisanya di section 2 sesuai filter aktif ("Semua" = semua NON-Lunas). */
+  /* Satu daftar untuk semua pesanan non-Sampah, difilter pill aktif
+     ("Semua" = semua status; "Lunas" = hanya Lunas; dst.). */
   function renderOrders(orders, licensed){
-    var paid = orders.filter(function(o){ return o.status === "Lunas"; });
-    var rest = orders.filter(function(o){ return o.status !== "Lunas"; });
-    var paidList = el("paidOrdersList");
-    el("paidOrdersTitle").textContent = "3. Pesanan Lunas (" + paid.length + ")";
-    if(!paid.length){
-      paidList.innerHTML = '<p class="muted">Belum ada pesanan lunas.</p>';
-    } else {
-      paidList.innerHTML = paid.map(function(o){ return orderCardHtml(o, licensed); }).join("");
-      bindOrderList(paidList);
-    }
     var list = el("ordersList");
     if(currentStatus === "Sampah"){
       /* Filter Sampah: tampilkan pesanan ter-trash (semua status) dari
@@ -411,41 +474,15 @@ function orderCardHtml(o, licensed, isTrash){
         bindOrderList(list);
       }
     } else {
-      var shown = rest.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
+      var shown = orders.filter(function(o){ return currentStatus === "Semua" || o.status === currentStatus; });
       if(!shown.length){
         list.innerHTML = '<p class="muted">Tidak ada pesanan dengan status ini.</p>';
       } else {
-        list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed); }).join("");
+        list.innerHTML = shown.map(function(o){ return orderCardHtml(o, licensed, false); }).join("");
         bindOrderList(list);
       }
     }
-    /* "Pilih semua" hanya relevan bila ada checkbox (bukan di Sampah). */
-    el("selectAllChk").disabled = (currentStatus === "Sampah");
-    updateSelectionUI();
   }
-
-/* Pilihan penerima file: penghitung + ringkasan di panel kirim + status
-   "pilih semua". Pilihan tersimpan di selectedOrders walau daftar pesanan
-   di-render ulang (ganti filter / muat ulang). */
-function updateSelectionUI(){
-  var codes = Object.keys(selectedOrders);
-  el("selCount").textContent = codes.length + " pesanan dipilih";
-  el("sendCount").textContent = codes.length;
-  var box = el("sendRecipients");
-  if(!codes.length){
-    box.innerHTML = '<p class="muted">Belum ada pesanan yang dipilih. Centang pesanan di bagian 2 atau 3.</p>';
-  } else {
-    box.innerHTML = codes.map(function(c){
-      var s = selectedOrders[c];
-      return '<div class="send-recip"><b>' + esc(s.code) + '</b> — ' + esc(s.name) + ' (' + esc(s.email) + ') · ' + esc(s.member) + '</div>';
-    }).join("");
-  }
-  var boxes = Array.prototype.slice.call(el("ordersList").querySelectorAll(".order-check"));
-  var all = el("selectAllChk");
-  if(all){
-    all.checked = boxes.length > 0 && boxes.every(function(b){ return b.checked; });
-  }
-}
 
 async function loadSendHistory(){
   var box = el("sendHistoryList");
@@ -462,59 +499,69 @@ async function loadSendHistory(){
   }
 }
 
-async function sendFile(){
-  var input = el("sendFileInput");
-  var file = input.files && input.files[0];
-  if(!file){ showMsg("Pilih file dulu.", "err"); return; }
-  var codes = Object.keys(selectedOrders);
-  if(!codes.length){ showMsg("Belum ada pesanan yang dipilih. Centang dulu pesanan yang mau dikirimi file di bagian 2 atau 3.", "err"); return; }
-  if(file.size > 10 * 1024 * 1024){ showMsg("Ukuran file maksimal 10 MB.", "err"); return; }
+/* Lightbox bukti pembayaran (satu modal global; isi ikut kartu yang
+   diklik "Lihat"). */
+function openProof(url, file, size, code){
+  el("proofLightboxTitle").textContent = "Bukti pembayaran — " + code;
+  var img = el("proofLightboxImg");
+  img.src = url;
+  img.alt = "Bukti pembayaran " + file;
+  el("proofLightboxFull").href = url;
+  el("proofLightboxMeta").textContent = file + (size ? " · " + size : "");
+  el("proofLightbox").classList.add("open");
+}
+function closeProof(){
+  el("proofLightbox").classList.remove("open");
+}
+el("proofLightboxClose").addEventListener("click", closeProof);
+el("proofLightbox").addEventListener("click", function(e){
+  if(e.target === el("proofLightbox")) closeProof();
+});
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape") closeProof();
+});
+
+/* SATU tombol utama per kartu: Lunas + kirim lisensi & file via satu
+   email (api/admin-fulfill-order.php). Tanpa dialog konfirmasi.
+   Di-scope per kartu: hanya kartu ini yang dibaca/diubah. */
+async function fulfillOrder(card){
+  var code = card.getAttribute("data-code");
+  var btn = card.querySelector("[data-fulfill]");
+  var sel = card.querySelector(".item-select");
+  var fileInp = card.querySelector(".fulfil-file");
+  var productKey = sel ? sel.value : "";
+  var file = fileInp && fileInp.files ? fileInp.files[0] : null;
+  if(file && file.size > 10 * 1024 * 1024){ showMsg("Ukuran file maksimal 10 MB.", "err"); return; }
   var fd = new FormData();
-  fd.append("file", file);
-  fd.append("codes", JSON.stringify(codes));
-  var btn = el("sendFileBtn");
+  fd.append("code", code);
+  fd.append("product_key", productKey);
+  if(file) fd.append("file", file);
+  var t1 = btn.querySelector(".t1");
+  var oldLabel = t1 ? t1.textContent : "";
   btn.disabled = true;
+  if(t1) t1.textContent = "Memproses…";
   try {
-    var res = await fetch("api/admin-send-file.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
+    var res = await fetch("api/admin-fulfill-order.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
     var data;
     try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP " + res.status + ")"}; }
-    if(!res.ok || !data.ok){ throw new Error(data.message || ("Gagal mengirim file (HTTP " + res.status + ")")); }
-    var extra = "";
-    if(data.failed && data.failed.length){
-      extra = "\n\nGagal terkirim ke: " + data.failed.map(function(f){ return f.code + " (" + (f.message || "") + ")"; }).join(", ");
-    }
-    showMsg((data.message || "File terkirim.") + extra, data.failed && data.failed.length ? "warn" : "ok");
-    input.value = "";
-    selectedOrders = {};
-    updateSelectionUI();
-    loadOrders();
-    loadSendHistory();
-  } catch(e){
-    showMsg("Gagal mengirim file: " + e.message, "err");
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-async function markPaid(code, resend){
-  var verb = resend ? "kirim ulang email lisensi untuk" : "tandai LUNAS dan kirim lisensi untuk";
-  if(!confirm("Yakin " + verb + " pesanan " + code + "?\n\nPembeli akan menerima email berisi lisensi produknya.")) return;
-  try {
-    var data = await api("api/admin-mark-paid.php", {method: "POST", headers: headers(),
-      body: JSON.stringify({code: code, resend: resend})});
+    if(!res.ok || !data.ok){ throw new Error(data.message || ("Gagal menyelesaikan pesanan (HTTP " + res.status + ")")); }
     var extra = "";
     if(data.missing_licenses && data.missing_licenses.length){
       extra = "\n\nPERHATIAN: lisensi belum tersimpan untuk: " + data.missing_licenses.join(", ") +
-        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 4, lalu klik Kirim Ulang.";
+        ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Isi lisensinya di bagian 3, lalu klik Kirim Ulang Lisensi & File.";
     }
-    if(!data.email_sent && !data.already_paid){
-      showMsg((data.message || "Pesanan ditandai Lunas.") + "\nEmail gagal dikirim — coba Kirim Ulang.", "warn");
+    if(data.emailed === false){
+      showMsg((data.message || "Pesanan selesai.") + "\nEmail gagal dikirim — coba Kirim Ulang Lisensi & File." + extra, "warn");
     } else {
       showMsg((data.message || "Berhasil.") + extra, data.missing_licenses && data.missing_licenses.length ? "warn" : "ok");
     }
     loadOrders();
+    loadSendHistory();
   } catch(e){
     showMsg("Gagal: " + e.message, "err");
+  } finally {
+    btn.disabled = false;
+    if(t1) t1.textContent = oldLabel;
   }
 }
 
@@ -602,8 +649,6 @@ async function confirmDeleteYes(){
   try {
     await api("api/admin-delete-order.php", {method: "POST", headers: headers(),
       body: JSON.stringify({code: code})});
-    delete selectedOrders[code];
-    updateSelectionUI();
     showMsg("Pesanan " + code + " dipindahkan ke Sampah.", "ok");
     loadOrders();
   } catch(e){
@@ -656,8 +701,6 @@ async function confirmDeletePermanentYes(){
   try {
     await api("api/admin-delete-permanent.php", {method: "POST", headers: headers(),
       body: JSON.stringify({code: code})});
-    delete selectedOrders[code];
-    updateSelectionUI();
     showMsg("Pesanan " + code + " dihapus permanen.", "ok");
     loadOrders();
   } catch(e){
@@ -682,7 +725,6 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenState").textContent = "Token tersimpan di tab ini. Jangan bagikan token ini ke siapa pun.";
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
-  el("paidOrdersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
@@ -696,21 +738,6 @@ el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
     loadOrders();
   });
 });
-el("selectAllChk").addEventListener("change", function(){
-  var boxes = el("ordersList").querySelectorAll(".order-check");
-  var on = el("selectAllChk").checked;
-  boxes.forEach(function(cb){
-    cb.checked = on;
-    var code = cb.getAttribute("data-code");
-    if(on){
-      selectedOrders[code] = {code: code, name: cb.getAttribute("data-name"), email: cb.getAttribute("data-email"), member: cb.getAttribute("data-member")};
-    } else {
-      delete selectedOrders[code];
-    }
-  });
-  updateSelectionUI();
-});
-el("sendFileBtn").addEventListener("click", sendFile);
 el("saveLicBtn").addEventListener("click", saveLicense);
 el("loadLicBtn").addEventListener("click", loadLicenseIntoForm);
 el("diagBtn").addEventListener("click", runMailDiag);
@@ -724,7 +751,6 @@ el("licKey").addEventListener("change", function(){
 if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
-  el("paidOrdersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
   fillLicKeyOptions([]);
   loadOrders();
