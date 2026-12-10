@@ -230,12 +230,14 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
  * nomor rekening, pemegang rekening), rincian item (nama + varian,
  * jumlah, harga satuan, subtotal per baris) + total yang harus dibayar,
  * langkah transfer, dan info bahwa lisensi dikirim setelah pembayaran
- * terkonfirmasi. Info pesanan + rekening digabung dalam SATU baris
- * (kode + metode + total + bank + nomor rekening + pemegang — permintaan
- * user 10 Des 2026); bila metode bayar tidak cocok, baris pesanan tetap
- * satu baris dan ketiga rekening ditampilkan satu baris per rekening di
- * bawah satu baris pengantar. Email ini TIDAK berisi lisensi, kode
- * lisensi, link download, atau lampiran apa pun.
+ * terkonfirmasi. Info pesanan + rekening tampil MENURUN (vertikal, satu
+ * info per baris — permintaan user 10 Des 2026): Order / Payment /
+ * Total due / Pay to; bila metode bayar tidak cocok, info pesanan tetap
+ * vertikal lalu tiap rekening tampil sebagai bank (pemegang) + nomor
+ * rekening di baris sendiri. Di versi HTML, nama bank, nomor rekening,
+ * dan nama pemegang ditebalkan (<strong>); nomor rekening tetap satu
+ * string utuh di baris sendiri supaya mudah disalin. Email ini TIDAK
+ * berisi lisensi, kode lisensi, link download, atau lampiran apa pun.
  * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
  * dengan try/catch dan mengabaikan hasil false. */
 function notify_buyer_order_received(string $code, string $name, string $email, array $items, int $total, string $currency, string $payment): bool
@@ -257,15 +259,27 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     }
     $totalFmt = $fmtMoney($total);
     $pm = kfx_payment_for($payment);
-    // SATU baris gabungan (permintaan user 10 Des 2026): kode pesanan +
-    // metode bayar + total + bank + nomor rekening + pemegang. Bila
-    // metode bayar tidak cocok dengan rekening mana pun, baris pesanan
-    // tetap satu baris dan ketiga rekening tampil satu baris per
-    // rekening di bawah satu baris pengantar.
-    $orderLine = "Order $code · $payment · Total due: $totalFmt";
-    $rekening = $pm
-        ? $orderLine . ' — pay to ' . $pm['bank'] . ', account ' . $pm['account'] . ' (' . $pm['holder'] . ").\n"
-        : $orderLine . "\n\nPlease pay by bank transfer to one of our accounts below:\n" . kfx_payments_text() . "\n";
+    // MENURUN / vertikal (permintaan user 10 Des 2026): satu info per
+    // baris, tiap baris pendek — JANGAN ada baris panjang yang
+    // menggabungkan kode + total + rekening sekaligus. Nomor rekening
+    // ditaruh di barisnya sendiri yang bersih supaya mudah disalin di
+    // teks biasa; bank + pemegang tetap sebaris dengan "Pay to:" supaya
+    // susunannya rapih. Bila metode bayar tidak cocok dengan rekening
+    // mana pun, info pesanan tetap vertikal lalu tiap rekening tampil
+    // sebagai bank (pemegang) + nomor di baris sendiri, dipisah baris
+    // kosong antar rekening.
+    $orderBlock = "Order $code\n"
+        . "Payment: $payment\n"
+        . "Total due: $totalFmt\n";
+    if ($pm) {
+        $rekening = $orderBlock . 'Pay to: ' . $pm['bank'] . ' (' . $pm['holder'] . ")\n" . $pm['account'] . "\n";
+    } else {
+        $fbAccounts = [];
+        foreach (kfx_payments() as $a) {
+            $fbAccounts[] = $a['bank'] . ' (' . $a['holder'] . ")\n" . $a['account'];
+        }
+        $rekening = $orderBlock . "Please pay by bank transfer to one of our accounts below:\n\n" . implode("\n\n", $fbAccounts) . "\n";
+    }
     // Subjek menyesuaikan produk yang dibeli (permintaan user 9 Des 2026):
     // satu produk -> sebut nama dasarnya (bagian sebelum " — ", pemisah
     // varian yang sama dipakai frontend saat mengirim item); beberapa
@@ -298,6 +312,22 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
         . "If you have any questions, please contact us on WhatsApp at 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
         . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com')
         . "\n\nIf you have already completed your payment, please ignore this email.";
-    $html = mail_wrap_html($singleProduct !== null ? 'Your ' . $singleProduct . ' order has been received — ' . $code : 'Order Received — ' . $code, mail_text_to_html($text));
+    $htmlBody = mail_text_to_html($text);
+    // Bank, nomor rekening, dan nama pemegang dibuat MENONJOL di versi
+    // HTML (permintaan user 10 Des 2026): ketiganya dibungkus <strong>.
+    // Dilakukan SETELAH escape (jadi tag tidak ikut di-escape), dengan
+    // mencari nilai dalam bentuk escape-nya. Nomor rekening tetap satu
+    // string utuh tanpa tag di dalamnya sehingga mudah di-select/copy.
+    // Berlaku untuk rekening yang cocok maupun ketiga rekening di
+    // fallback; nilai yang tidak muncul di email ini tidak berpengaruh.
+    foreach (kfx_payments() as $a) {
+        foreach (['bank', 'account', 'holder'] as $k) {
+            $e = mail_escape((string) ($a[$k] ?? ''));
+            if ($e !== '') {
+                $htmlBody = str_replace($e, '<strong>' . $e . '</strong>', $htmlBody);
+            }
+        }
+    }
+    $html = mail_wrap_html($singleProduct !== null ? 'Your ' . $singleProduct . ' order has been received — ' . $code : 'Order Received — ' . $code, $htmlBody);
     return send_mail($email, $subject, $text, $html);
 }
