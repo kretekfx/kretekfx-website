@@ -230,8 +230,11 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
  * nomor rekening, pemegang rekening), rincian item (nama + varian,
  * jumlah, harga satuan, subtotal per baris) + total yang harus dibayar,
  * langkah transfer, dan info bahwa lisensi dikirim setelah pembayaran
- * terkonfirmasi. Bila metode bayar tidak cocok dengan rekening mana pun,
- * ketiga rekening ditampilkan. Email ini TIDAK berisi lisensi, kode
+ * terkonfirmasi. Info pesanan + rekening digabung dalam SATU baris
+ * (kode + metode + total + bank + nomor rekening + pemegang — permintaan
+ * user 10 Des 2026); bila metode bayar tidak cocok, baris pesanan tetap
+ * satu baris dan ketiga rekening ditampilkan satu baris per rekening di
+ * bawah satu baris pengantar. Email ini TIDAK berisi lisensi, kode
  * lisensi, link download, atau lampiran apa pun.
  * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
  * dengan try/catch dan mengabaikan hasil false. */
@@ -252,14 +255,17 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
             . '  Qty: ' . $qty . ' · Unit price: ' . $fmtMoney($unit)
             . ' · Subtotal: ' . $fmtMoney($unit * $qty);
     }
-    $pm = kfx_payment_for($payment);
-    $rekening = $pm
-        ? "Please pay by bank transfer:\n"
-            . 'Bank: ' . $pm['bank'] . "\n"
-            . 'Account number: ' . $pm['account'] . "\n"
-            . 'Account holder: ' . $pm['holder'] . "\n"
-        : "Please pay by bank transfer to one of our accounts below:\n" . kfx_payments_text() . "\n";
     $totalFmt = $fmtMoney($total);
+    $pm = kfx_payment_for($payment);
+    // SATU baris gabungan (permintaan user 10 Des 2026): kode pesanan +
+    // metode bayar + total + bank + nomor rekening + pemegang. Bila
+    // metode bayar tidak cocok dengan rekening mana pun, baris pesanan
+    // tetap satu baris dan ketiga rekening tampil satu baris per
+    // rekening di bawah satu baris pengantar.
+    $orderLine = "Order $code · $payment · Total due: $totalFmt";
+    $rekening = $pm
+        ? $orderLine . ' — pay to ' . $pm['bank'] . ', account ' . $pm['account'] . ' (' . $pm['holder'] . ").\n"
+        : $orderLine . "\n\nPlease pay by bank transfer to one of our accounts below:\n" . kfx_payments_text() . "\n";
     // Subjek menyesuaikan produk yang dibeli (permintaan user 9 Des 2026):
     // satu produk -> sebut nama dasarnya (bagian sebelum " — ", pemisah
     // varian yang sama dipakai frontend saat mengirim item); beberapa
@@ -282,11 +288,8 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
         . ($singleProduct !== null
             ? "Thank you for ordering $singleProduct from Kretek FX. Your order has been received and is awaiting payment.\n\n"
             : "Thank you for your order with Kretek FX. Your order has been received and is awaiting payment.\n\n")
-        . "Order code: $code\n"
-        . "Payment method: $payment\n"
-        . "Total amount due: $totalFmt\n\n"
-        . "Order summary:\n" . implode("\n", $lines) . "\n\n"
         . $rekening . "\n"
+        . "Order summary:\n" . implode("\n", $lines) . "\n\n"
         . "How to pay:\n"
         . "1. Transfer exactly $totalFmt using the bank details above.\n"
         . "2. Please include order code $code in the transfer note / description.\n"
