@@ -22,8 +22,10 @@
  *    belum tersimpan + notifikasi owner), tapi dibatasi ke produk yang
  *    dipilih admin di kartu (bila cocok dengan item pesanan); bila
  *    product_key kosong/tidak cocok, semua item pesanan dipakai.
- *  - File dicatat ke license_file_sends HANYA bila email terkirim
- *    (seperti admin-send-file.php).
+ *  - Setiap email yang BERHASIL terkirim dicatat ke license_file_sends
+ *    (riwayat admin): bila ada file, dicatat nama/path/ukurannya;
+ *    bila tanpa file, dicatat sebagai "email lisensi, tanpa file".
+ *    Email yang GAGAL tidak dicatat.
  *  - Gagal kirim email TIDAK membatalkan status Lunas — respons
  *    mengembalikan emailed=false supaya admin bisa klik kirim ulang.
  * Endpoint ini tidak mengubah api/admin-mark-paid.php dan
@@ -230,12 +232,27 @@ try {
     $emailSent = false;
 }
 
-// Catat file ke riwayat HANYA bila email terkirim (seperti admin-send-file.php).
+// Catat ke riwayat bila email BERHASIL terkirim — termasuk kiriman
+// tanpa file (riwayat admin harus mencatat SEMUA pengiriman, bukan
+// cuma yang ada lampiran). Email yang gagal tidak dicatat. Penulisan
+// riwayat dibungkus try/catch: ini hanya log — kegagalannya tidak
+// boleh menggagalkan fulfil yang emailnya sudah terkirim.
 $fileAttached = false;
-if ($attachment && $emailSent) {
-    $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
-    $ins->execute([$code, $order['email'], $order['name'], $attachment['name'], $attachment['rel'], $attachment['size'], $attachment['mime']]);
-    $fileAttached = true;
+if ($emailSent) {
+    try {
+        if ($attachment) {
+            $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
+            $ins->execute([$code, $order['email'], $order['name'], $attachment['name'], $attachment['rel'], $attachment['size'], $attachment['mime']]);
+            $fileAttached = true;
+        } else {
+            $noFileName = count($distinctLabels) ? implode(', ', $distinctLabels) . ' (email lisensi, tanpa file)' : 'Email lisensi (tanpa file)';
+            $noFileName = mb_substr($noFileName, 0, 255);
+            $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
+            $ins->execute([$code, $order['email'], $order['name'], $noFileName, '', 0, '']);
+        }
+    } catch (Throwable $e) {
+        error_log('KretekFX fulfill-order history insert failed for ' . $code . ': ' . $e->getMessage());
+    }
 }
 
 // Bila ada lisensi yang belum tersimpan, kabari owner supaya tidak terlewat.
@@ -248,7 +265,7 @@ if ($missing) {
             . "TAPI lisensi untuk produk berikut BELUM tersimpan di tabel product_licenses:\n"
             . '- ' . implode("\n- ", $missingLabels) . "\n\n"
             . "Pembeli sudah diberitahu di emailnya bahwa lisensi akan dikirim menyusul.\n"
-            . "Segera isi lisensinya di halaman admin-orders.html (bagian 3. Isi Lisensi Produk), lalu klik \"Kirim Ulang Lisensi & File\" pada pesanan $code.\n";
+            . "Kirim lisensinya sebagai file lampiran dari kartu pesanan $code di halaman admin-orders.html, lalu klik \"Kirim Ulang Lisensi & File\".\n";
         try {
             send_mail($to, $subject, $text,
                 mail_wrap_html('Perhatian: lisensi belum ada — pesanan ' . $code, mail_text_to_html($text),
