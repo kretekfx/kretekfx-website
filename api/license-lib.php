@@ -113,6 +113,208 @@ function ensure_license_file_sends_table(PDO $pdo): void
     }
 }
 
+/** Kunci produk yang dikenal untuk testimoni (sama dengan
+ * product_key di product_key_for_item). Dipakai validasi filter
+ * ?product= dan pilihan produk di form admin. */
+function testi_product_keys(): array
+{
+    return ['phantomtrading', 'shieldguard', 'clipforge', 'pixelcraft', 'codeide'];
+}
+
+/** Apakah kolom tertentu sudah ada di tabel testimonials? */
+function testimonials_has_column(PDO $pdo, string $col): bool
+{
+    try {
+        $st = $pdo->prepare("SHOW COLUMNS FROM testimonials LIKE ?");
+        $st->execute([$col]);
+        return $st->fetch() !== false;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/** Tambah kolom baru tabel testimonials bila belum ada (idempotent,
+ * untuk database yang tabelnya dibuat dari skema lama). Tanpa AFTER
+ * supaya tetap jalan walau urutan kolom berbeda. */
+function ensure_testimonials_columns(PDO $pdo): void
+{
+    $adds = [
+        'product' => "ALTER TABLE testimonials ADD COLUMN product VARCHAR(60) NOT NULL DEFAULT 'phantomtrading'",
+        'product_type' => "ALTER TABLE testimonials ADD COLUMN product_type VARCHAR(120) NULL",
+        'helpful_count' => "ALTER TABLE testimonials ADD COLUMN helpful_count INT UNSIGNED NOT NULL DEFAULT 0",
+    ];
+    foreach ($adds as $col => $sql) {
+        if (testimonials_has_column($pdo, $col)) {
+            continue;
+        }
+        try {
+            $pdo->exec($sql);
+        } catch (Throwable $e) {
+            if (!testimonials_has_column($pdo, $col)) {
+                throw $e;
+            }
+        }
+    }
+}
+
+/** Buat tabel screenshot testimoni (testimonial_images) bila belum
+ * ada (idempotent). Satu testimoni boleh punya BANYAK screenshot
+ * (maks 5 saat tambah, divalidasi endpoint admin). File disimpan di
+ * uploads/testimonials/ dengan nama buatan server. */
+function ensure_testimonial_images_table(PDO $pdo): void
+{
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS testimonial_images (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            testimonial_id BIGINT UNSIGNED NOT NULL,
+            path VARCHAR(255) NOT NULL,
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            INDEX idx_ti_testimonial (testimonial_id),
+            FOREIGN KEY (testimonial_id) REFERENCES testimonials(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (Throwable $e) {
+        error_log('KretekFX ensure testimonial_images failed: ' . $e->getMessage());
+        throw $e;
+    }
+}
+
+/** Buat tabel komentar customer pada testimoni
+ * (testimonial_comments) bila belum ada (idempotent). Komentar
+ * dari customer TIDAK langsung tampil: status awal 'pending',
+ * baru tampil di homepage setelah disetujui admin. */
+function ensure_testimonial_comments_table(PDO $pdo): void
+{
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS testimonial_comments (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            testimonial_id BIGINT UNSIGNED NOT NULL,
+            name VARCHAR(50) NOT NULL,
+            text TEXT NOT NULL,
+            status ENUM('pending','approved') NOT NULL DEFAULT 'pending',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            INDEX idx_tc_testimonial (testimonial_id, status, created_at),
+            FOREIGN KEY (testimonial_id) REFERENCES testimonials(id) ON DELETE CASCADE
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (Throwable $e) {
+        error_log('KretekFX ensure testimonial_comments failed: ' . $e->getMessage());
+        throw $e;
+    }
+}
+
+/** Daftar screenshot satu testimoni (urut tambah). $withId false =
+ *  daftar path saja (dipakai endpoint publik); true = daftar
+ *  {id, path} (dipakai admin, supaya tiap gambar bisa dihapus
+ *  satu-satu lewat tombol ×). */
+function testimonial_images_for(PDO $pdo, int $testimonialId, bool $withId = false): array
+{
+    try {
+        $st = $pdo->prepare('SELECT id, path FROM testimonial_images WHERE testimonial_id = ? ORDER BY id ASC');
+        $st->execute([$testimonialId]);
+        $out = [];
+        foreach ($st->fetchAll() as $row) {
+            $out[] = $withId
+                ? ['id' => (int) $row['id'], 'path' => (string) $row['path']]
+                : (string) $row['path'];
+        }
+        return $out;
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+/** Daftar komentar satu testimoni. $status null = semua status
+ * (untuk admin); 'approved' = hanya yang tampil di homepage. */
+function testimonial_comments_for(PDO $pdo, int $testimonialId, ?string $status = null): array
+{
+    try {
+        if ($status === null) {
+            $st = $pdo->prepare('SELECT id, name, text, status, created_at FROM testimonial_comments WHERE testimonial_id = ? ORDER BY created_at ASC, id ASC');
+            $st->execute([$testimonialId]);
+        } else {
+            $st = $pdo->prepare("SELECT id, name, text, status, created_at FROM testimonial_comments WHERE testimonial_id = ? AND status = ? ORDER BY created_at ASC, id ASC");
+            $st->execute([$testimonialId, $status]);
+        }
+        $rows = $st->fetchAll();
+        foreach ($rows as &$r) {
+            $r['id'] = (int) $r['id'];
+        }
+        unset($r);
+        return $rows;
+    } catch (Throwable $e) {
+        return [];
+    }
+}
+
+/** Buat tabel testimoni (testimonials) bila belum ada (idempotent).
+ * Dipanggil endpoint testimoni (list / admin) supaya tidak
+ * perlu langkah phpMyAdmin di server. Lihat
+ * db/migrate_testimonials.sql untuk referensi SQL-nya.
+ * TABEL SELALU MULAI KOSONG — tidak pernah diisi testimoni contoh
+ * atau karangan; hanya testimoni yang ditulis admin dari kata-kata
+ * asli pembeli yang masuk, dan hanya yang berstatus 'approved'
+ * yang tampil di homepage. order_code BOLEH NULL (testimoni tanpa
+ * kode pesanan); bila diisi, UNIQUE menjamin satu testimoni per order.
+ * Kolom product/product_type memilih produk + jenis produk yang
+ * dinilai; helpful_count untuk angka "Membantu" (mulai 0, belum ada
+ * tombol like). Tabel pendamping (screenshot + komentar) ikut
+ * dibuat di sini supaya satu panggilan cukup. */
+function ensure_testimonials_table(PDO $pdo): void
+{
+    try {
+        $pdo->exec("CREATE TABLE IF NOT EXISTS testimonials (
+            id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+            order_code VARCHAR(20) NULL DEFAULT NULL UNIQUE,
+            customer_name VARCHAR(120) NOT NULL,
+            rating TINYINT UNSIGNED NOT NULL,
+            text TEXT NOT NULL,
+            product VARCHAR(60) NOT NULL DEFAULT 'phantomtrading',
+            product_type VARCHAR(120) NULL,
+            helpful_count INT UNSIGNED NOT NULL DEFAULT 0,
+            status ENUM('pending','approved','rejected') NOT NULL DEFAULT 'pending',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            INDEX idx_testimonials_status_created (status, created_at),
+            INDEX idx_testimonials_product (product, status, created_at)
+        ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci");
+    } catch (Throwable $e) {
+        error_log('KretekFX ensure testimonials failed: ' . $e->getMessage());
+        throw $e;
+    }
+    ensure_testimonials_columns($pdo);
+    ensure_testimonial_images_table($pdo);
+    ensure_testimonial_comments_table($pdo);
+}
+
+/** Samarkan nama pembeli untuk tampilan publik: nama depan + inisial
+ * nama belakang ("Devi Alpian" -> "Devi A."). Nama lengkap, email,
+ * dan nomor WA TIDAK PERNAH tampil di homepage. */
+function testi_mask_name(string $name): string
+{
+    $parts = preg_split('/\s+/', trim($name));
+    $parts = array_values(array_filter($parts, function ($p) { return $p !== ''; }));
+    if (!$parts) {
+        return 'Pembeli';
+    }
+    $first = $parts[0];
+    if (count($parts) < 2) {
+        return $first;
+    }
+    $lastInitial = mb_substr($parts[count($parts) - 1], 0, 1);
+    return $first . ' ' . $lastInitial . '.';
+}
+
+/** Samarkan kode pesanan untuk tampilan publik: hanya 2 digit
+ * terakhir yang tampil ("TK-655009" -> "TK-••••09"). */
+function testi_mask_code(string $code): string
+{
+    $code = trim($code);
+    if (mb_strlen($code) <= 2) {
+        return 'TK-••••••';
+    }
+    $prefix = mb_substr($code, 0, 2);
+    $tail = mb_substr($code, -2);
+    return $prefix . '-••••' . $tail;
+}
+
 /** Tambah kolom proof_path ke tabel orders bila belum ada (idempotent).
  * Dipanggil upload-proof.php supaya tidak perlu langkah phpMyAdmin di
  * server. Tanpa AFTER supaya tetap jalan walau kolom delivered_at belum
@@ -128,6 +330,62 @@ function ensure_orders_proof_column(PDO $pdo): void
         // Kolom mungkin dibuat bersamaan oleh request lain — lanjut bila
         // sekarang sudah ada, baru lempar bila benar-benar gagal.
         if (!orders_has_proof_path($pdo)) {
+            throw $e;
+        }
+    }
+}
+
+/** Apakah tabel orders sudah punya kolom tx_hash (hash transaksi crypto)? */
+function orders_has_tx_hash(PDO $pdo): bool
+{
+    try {
+        $st = $pdo->query("SHOW COLUMNS FROM orders LIKE 'tx_hash'");
+        return $st->fetch() !== false;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/** Tambah kolom tx_hash ke tabel orders bila belum ada (idempotent).
+ * Dipanggil upload-proof.php saat pembeli mengirim hash transaksi
+ * USDT (BEP20). Hash 0x + 64 hex = 66 karakter. */
+function ensure_orders_tx_hash_column(PDO $pdo): void
+{
+    if (orders_has_tx_hash($pdo)) {
+        return;
+    }
+    try {
+        $pdo->exec('ALTER TABLE orders ADD COLUMN tx_hash VARCHAR(66) NULL');
+    } catch (Throwable $e) {
+        if (!orders_has_tx_hash($pdo)) {
+            throw $e;
+        }
+    }
+}
+
+/** Apakah tabel orders sudah punya kolom usdt_amount (jumlah USDT pesanan crypto)? */
+function orders_has_usdt_amount(PDO $pdo): bool
+{
+    try {
+        $st = $pdo->query("SHOW COLUMNS FROM orders LIKE 'usdt_amount'");
+        return $st->fetch() !== false;
+    } catch (Throwable $e) {
+        return false;
+    }
+}
+
+/** Tambah kolom usdt_amount ke tabel orders bila belum ada (idempotent).
+ * Dipanggil create-order.php untuk pesanan USDT (BEP20): jumlah USDT
+ * yang harus dikirim pembeli (total USD, 1 USDT ≈ 1 USD). */
+function ensure_orders_usdt_amount_column(PDO $pdo): void
+{
+    if (orders_has_usdt_amount($pdo)) {
+        return;
+    }
+    try {
+        $pdo->exec('ALTER TABLE orders ADD COLUMN usdt_amount DECIMAL(12,2) NULL');
+    } catch (Throwable $e) {
+        if (!orders_has_usdt_amount($pdo)) {
             throw $e;
         }
     }
