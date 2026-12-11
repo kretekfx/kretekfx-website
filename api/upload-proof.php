@@ -22,9 +22,17 @@ if (!preg_match('/^TK-\d{6}$/', $code)) {
     json(['ok' => false, 'error' => 'code', 'message' => 'Kode pesanan tidak valid.'], 422);
 }
 
+// Hash transaksi crypto (opsional, hanya untuk pesanan USDT BEP20):
+// 0x + 64 karakter heksadesimal. Format salah -> tolak.
+$txHash = trim((string) ($_POST['tx_hash'] ?? ''));
+if ($txHash !== '' && !preg_match('/^0x[0-9a-fA-F]{64}$/', $txHash)) {
+    json(['ok' => false, 'error' => 'tx_hash', 'message' => 'Hash transaksi tidak valid.'], 422);
+}
+
 // Kolom proof_path dibuat otomatis bila belum ada — tidak perlu langkah
 // phpMyAdmin di server (lihat db/migrate_proof.sql untuk referensi).
 ensure_orders_proof_column($pdo);
+ensure_orders_tx_hash_column($pdo);
 
 // Cari pesanan. Beri jeda singkat bila pesanan baru saja dibuat dari
 // halaman sukses (create-order.php dipanggil async dari browser, jadi
@@ -44,6 +52,12 @@ if (!$order) {
 }
 
 if (empty($_FILES['proof']) || !is_array($_FILES['proof'])) {
+    // Hash saja tanpa file (pesanan crypto): simpan hash-nya saja.
+    if ($txHash !== '') {
+        $st = $pdo->prepare('UPDATE orders SET tx_hash = ? WHERE code = ?');
+        $st->execute([$txHash, $code]);
+        json(['ok' => true, 'hash_saved' => true]);
+    }
     json(['ok' => false, 'error' => 'no_file', 'message' => 'Tidak ada file yang diunggah.'], 422);
 }
 $f = $_FILES['proof'];
@@ -86,8 +100,13 @@ if (!move_uploaded_file((string) $f['tmp_name'], $dest)) {
 }
 @chmod($dest, 0644);
 $rel = 'uploads/proofs/' . $filename;
-$st = $pdo->prepare('UPDATE orders SET proof_path = ? WHERE code = ?');
-$st->execute([$rel, $code]);
+if ($txHash !== '') {
+    $st = $pdo->prepare('UPDATE orders SET proof_path = ?, tx_hash = ? WHERE code = ?');
+    $st->execute([$rel, $txHash, $code]);
+} else {
+    $st = $pdo->prepare('UPDATE orders SET proof_path = ? WHERE code = ?');
+    $st->execute([$rel, $code]);
+}
 
 // Kirim foto bukti ke owner lewat Telegram. Gagal kirim hanya dicatat —
 // pembeli tetap mendapat jawaban sukses.
@@ -98,4 +117,4 @@ try {
     error_log('KretekFX notify proof telegram failed for ' . $code . ': ' . $e->getMessage());
 }
 
-json(['ok' => true, 'proof_url' => $rel]);
+json(['ok' => true, 'proof_url' => $rel, 'hash_saved' => $txHash !== '']);
