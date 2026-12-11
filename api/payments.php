@@ -47,3 +47,26 @@ function kfx_payments_text(?array $only = null): string
     }
     return implode("\n", $lines);
 }
+
+/** Data pembayaran crypto USDT (BEP20) di BNB Chain — satu-satunya
+ * metode crypto toko (11 Des 2026). Alamat terima + QR milik user.
+ * Kontrak token terverifikasi di BscScan: 0x55d398326f99059fF775485246999027B3197955
+ * (Binance-Peg BSC-USD / Tether USD, 18 desimal). */
+function kfx_crypto_usdt(): array
+{
+    return [
+        'id' => 'usdt',
+        'name' => 'USDT (BEP20)',
+        'network' => 'BNB Chain (BEP20)',
+        'token' => 'USDT',
+        'address' => '0xb405ef6ce3c2d87b874972653b7efe952ecf8d5e',
+        'contract' => '0x55d398326f99059fF775485246999027B3197955',
+        'qr_url' => 'https://kretekfx.com/assets/usdt-bep20-qr.png',
+    ];
+}
+
+/** Apakah label metode bayar pesanan adalah crypto USDT (BEP20)? */
+function kfx_is_crypto_payment(string $payment): bool
+{
+    return stripos($payment, 'USDT') !== false;
+}
