@@ -168,6 +168,12 @@
     <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
   </section>
 
+  <section class="card hidden" id="testiCard">
+    <h2>4. Testimoni Menunggu Persetujuan</h2>
+    <p class="muted">Testimoni asli dari pembeli (hanya order Lunas yang bisa mengirim). Yang disetujui baru tampil di homepage; yang ditolak tidak tampil. Nama + kode di bawah ini ASLI (untuk verifikasi) — di homepage keduanya disamarkan.</p>
+    <div id="testiPendingList"><p class="muted">Memuat testimoni…</p></div>
+  </section>
+
   <footer><a href="https://kretekfx.com/">← Kembali ke toko</a> · Admin Pesanan Kretek FX</footer>
 </main>
 
@@ -523,6 +529,50 @@ async function loadSendHistory(){
   }
 }
 
+/* Testimoni menunggu persetujuan: daftar pending dari
+   api/admin-testimonials.php, tombol Setujui / Tolak per item.
+   Yang disetujui baru tampil di homepage. Nama + kode di sini ASLI
+   (untuk verifikasi admin); di homepage keduanya disamarkan. */
+async function loadTestimonials(){
+  var box = el("testiPendingList");
+  try {
+    var data = await api("api/admin-testimonials.php?status=pending", {headers: headers()});
+    var rows = data.testimonials || [];
+    var counts = data.counts || {};
+    if(!rows.length){
+      box.innerHTML = '<p class="muted">Tidak ada testimoni menunggu persetujuan.' + (counts.approved ? ' Sudah disetujui: ' + counts.approved + '.' : '') + '</p>';
+      return;
+    }
+    box.innerHTML = rows.map(function(r){
+      var stars = "";
+      for(var i = 0; i < 5; i++) stars += (i < r.rating) ? "★" : "☆";
+      return '<div class="hist-item"><div style="color:#d4af37;letter-spacing:2px">' + stars + '</div>'
+        + '<div style="margin:4px 0">“' + esc(r.text) + '”</div>'
+        + '<span class="muted">' + esc(r.customer_name) + ' · ' + esc(r.order_code) + ' · ' + esc(r.created_at || "") + '</span>'
+        + '<div class="actions" style="margin-top:8px"><button class="btn btn-sm" data-testi-approve="' + r.id + '" type="button">Setujui</button>'
+        + '<button class="btn btn-outline btn-sm" data-testi-reject="' + r.id + '" type="button">Tolak</button></div></div>';
+    }).join("");
+    box.querySelectorAll("[data-testi-approve]").forEach(function(btn){
+      btn.addEventListener("click", function(){ reviewTestimonial(btn.getAttribute("data-testi-approve"), "approve"); });
+    });
+    box.querySelectorAll("[data-testi-reject]").forEach(function(btn){
+      btn.addEventListener("click", function(){ reviewTestimonial(btn.getAttribute("data-testi-reject"), "reject"); });
+    });
+  } catch(e){
+    box.innerHTML = '<p class="muted">Testimoni gagal dimuat: ' + esc(e.message) + '</p>';
+  }
+}
+async function reviewTestimonial(id, action){
+  try {
+    var data = await api("api/admin-testimonials.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({id: parseInt(id, 10), action: action})});
+    showMsg(data.message || "Berhasil.", "ok");
+    loadTestimonials();
+  } catch(e){
+    showMsg("Gagal: " + e.message, "err");
+  }
+}
+
 /* Lightbox bukti pembayaran (satu modal global; isi ikut kartu yang
    diklik "Lihat"). */
 function openProof(url, file, size, code){
@@ -783,10 +833,12 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("testiCard").classList.remove("hidden");
   loadOrders();
   loadSendHistory();
+  loadTestimonials();
 });
-el("refreshBtn").addEventListener("click", function(){ loadOrders(); loadSendHistory(); });
+el("refreshBtn").addEventListener("click", function(){ loadOrders(); loadSendHistory(); loadTestimonials(); });
 el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
   btn.addEventListener("click", function(){
     currentStatus = btn.getAttribute("data-status");
@@ -804,8 +856,10 @@ if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("testiCard").classList.remove("hidden");
   loadOrders();
   loadSendHistory();
+  loadTestimonials();
 }
 </script>
 </body>
