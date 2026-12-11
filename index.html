@@ -170,6 +170,17 @@
         padding:2px 7px;border-radius:3px;letter-spacing:.03em}
       .empty{padding:38px 16px;text-align:center;color:var(--text-2)}
       .empty b{display:block;font-size:16px;color:var(--text);margin-bottom:4px}
+      /* ---------- Testimoni pelanggan (hanya yang approved) ---------- */
+      [hidden]{display:none!important}
+      .testi-write-row{display:flex;justify-content:flex-end;padding:0 2px 14px}
+      .testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:4px 16px 18px}
+      .testi-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
+      .testi-stars{color:#d4af37;font-size:17px;letter-spacing:2px}
+      .testi-text{margin:0;font-size:14.5px;line-height:1.55;color:var(--text)}
+      .testi-meta{display:flex;flex-direction:column;gap:1px;font-size:13px;color:var(--text-2)}
+      .testi-meta b{color:var(--text);font-size:14px}
+      @media (max-width:900px){.testi-grid{grid-template-columns:repeat(2,1fr)}}
+      @media (max-width:560px){.testi-grid{grid-template-columns:1fr;padding:4px 10px 16px}}
 
       /* ---------- Detail ---------- */
       .view{display:none}
@@ -754,6 +765,14 @@
           <div style="padding:14px 16px 16px"><div id="featuredWrap"></div></div>
         </section>
 
+        <!-- TESTIMONI PELANGGAN — hanya testimoni ASLI pembeli yang sudah disetujui admin;
+             section daftar tersembunyi bila belum ada yang approved. Tombol tulis selalu tampil. -->
+        <div class="testi-write-row"><button class="btn btn-outline" id="testiWriteBtn" type="button" data-i18n="testiWrite">✍ Tulis Testimoni</button></div>
+        <section class="block panel" id="testiSection" aria-labelledby="testiH" hidden>
+          <div class="block-head"><h2 class="sec" id="testiH" data-i18n="testiH">💬 Testimoni Pelanggan</h2></div>
+          <div class="testi-grid" id="testiList"></div>
+        </section>
+
         <!-- PRODUK SAMPINGAN — grid 4 produk di bawah produk utama -->
         <section class="block panel" id="recSection" aria-labelledby="recH">
           <div class="block-head"><h2 class="sec" id="recH" data-i18n="recH">Produk Sampingan</h2><span style="color:var(--text-2);font-size:13px" data-i18n="recSub">4 software pendamping</span></div>
@@ -1225,6 +1244,35 @@
       </div>
     </div>
 
+    <!-- ================= MODAL TULIS TESTIMONI ================= -->
+    <div class="activation-modal" id="testiModal" aria-hidden="true">
+      <div class="activation-backdrop" id="testiBackdrop"></div>
+      <div class="activation-box" role="dialog" aria-modal="true" aria-labelledby="testiFormTitle" style="width:min(480px,100%)">
+        <div class="activation-head">
+          <div><h2 id="testiFormTitle" data-i18n="testiFormTitle">Tulis Testimoni</h2><p data-i18n="testiNote">Hanya pesanan yang sudah Lunas yang bisa memberi testimoni.</p></div>
+          <button type="button" class="activation-close" id="testiClose" aria-label="Tutup">&times;</button>
+        </div>
+        <div class="activation-body">
+          <form id="testiForm" novalidate>
+            <div class="field"><label for="testiCode" data-i18n="testiCodeL">Kode Pesanan *</label><input id="testiCode" autocomplete="off" placeholder="cth. TK-123456" data-i18n-ph="testiCodePh" /></div>
+            <div class="field"><label for="testiName" data-i18n="testiNameL">Nama *</label><input id="testiName" autocomplete="name" placeholder="Nama kamu" data-i18n-ph="testiNamePh" /></div>
+            <div class="field"><label for="testiRating" data-i18n="testiRatingL">Rating *</label>
+              <select id="testiRating">
+                <option value="5" selected>★★★★★ (5)</option>
+                <option value="4">★★★★☆ (4)</option>
+                <option value="3">★★★☆☆ (3)</option>
+                <option value="2">★★☆☆☆ (2)</option>
+                <option value="1">★☆☆☆☆ (1)</option>
+              </select>
+            </div>
+            <div class="field"><label for="testiText" data-i18n="testiTextL">Testimoni *</label><textarea id="testiText" rows="4" maxlength="500" placeholder="Ceritakan pengalaman kamu memakai produk ini…" data-i18n-ph="testiTextPh"></textarea></div>
+            <div class="auth-err" id="testiErr"></div>
+            <button class="btn btn-solid" type="submit" style="width:100%" id="testiSubmitBtn" data-i18n="testiSubmit">Kirim Testimoni</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -1599,6 +1647,21 @@
         waStatus:"Online — biasanya balas dalam beberapa menit",
         waBubble:"Halo kak 👋 Selamat datang di Kretek FX. Tanya aja langsung di sini — soal produk, harga, cara bayar, rekening, atau lisensi, saya jawab otomatis. Mau nomor WhatsApp admin? Ketik 'WhatsApp admin' di sini.<small>Admin • baru saja</small>",
         waContact:"Chat langsung ke admin bisa lewat WhatsApp atau email di bawah — biasanya dibalas dalam beberapa menit.",
+        testiH:"💬 Testimoni Pelanggan",
+        testiWrite:"✍ Tulis Testimoni",
+        testiFormTitle:"Tulis Testimoni",
+        testiCodeL:"Kode Pesanan *",
+        testiCodePh:"cth. TK-123456",
+        testiNameL:"Nama *",
+        testiNamePh:"Nama kamu",
+        testiRatingL:"Rating *",
+        testiTextL:"Testimoni *",
+        testiTextPh:"Ceritakan pengalaman kamu memakai produk ini…",
+        testiSubmit:"Kirim Testimoni",
+        testiThanks:"Terima kasih, testimoni kamu akan tampil setelah disetujui admin.",
+        testiNote:"Hanya pesanan yang sudah Lunas yang bisa memberi testimoni.",
+        testiErr:"Gagal mengirim testimoni. Periksa kode pesanan, nama, rating, dan isi testimoni (10-500 karakter), lalu coba lagi.",
+        testiVerified:"Pembeli terverifikasi",
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email Toko",
         waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lisensi", waQ4:"Harga produk utama", waQ5:"Garansi",
         waPh:"Tulis pesan ke admin…", waDirect:"Atau chat langsung ke salah satu admin:",
@@ -1844,6 +1907,21 @@
         waStatus:"Online — usually replies within minutes",
         waBubble:"Hello 👋 Welcome to Kretek FX. Just ask right here — about products, prices, how to pay, bank accounts, or licenses, and I'll answer automatically. Want the admin's WhatsApp number? Just type 'WhatsApp admin' here.<small>Admin • just now</small>",
         waContact:"You can reach an admin directly via WhatsApp or email below — usually answered within a few minutes.",
+        testiH:"💬 Customer Testimonials",
+        testiWrite:"✍ Write a Testimonial",
+        testiFormTitle:"Write a Testimonial",
+        testiCodeL:"Order Code *",
+        testiCodePh:"e.g. TK-123456",
+        testiNameL:"Name *",
+        testiNamePh:"Your name",
+        testiRatingL:"Rating *",
+        testiTextL:"Testimonial *",
+        testiTextPh:"Tell us about your experience with this product…",
+        testiSubmit:"Submit Testimonial",
+        testiThanks:"Thank you! Your testimonial will appear after admin approval.",
+        testiNote:"Only paid (completed) orders can leave a testimonial.",
+        testiErr:"Failed to submit your testimonial. Check the order code, name, rating, and text (10-500 characters), then try again.",
+        testiVerified:"Verified buyer",
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Store Email",
         waQ1:"How to buy", waQ2:"How to pay", waQ3:"How do I get the license?", waQ4:"Main product price", waQ5:"Warranty",
         waPh:"Type a message to admin…", waDirect:"Or chat directly with an admin:",
@@ -2089,6 +2167,21 @@
       waStatus:"Dalam talian — biasanya balas dalam beberapa minit",
       waBubble:"Hai 👋 Selamat datang ke Kretek FX. Nak tanya pasal lesen perisian, cara pengaktifan, atau stok produk? Tulis di bawah, saya jawab automatik. Nak nombor WhatsApp admin? Tulis 'WhatsApp admin' di sini.<small>Admin • baru sahaja</small>",
       waContact:"Chat terus dengan admin melalui WhatsApp atau e-mel di bawah — biasanya dibalas dalam beberapa minit.",
+      testiH:"💬 Testimoni Pelanggan",
+      testiWrite:"✍ Tulis Testimoni",
+      testiFormTitle:"Tulis Testimoni",
+      testiCodeL:"Kod Pesanan *",
+      testiCodePh:"cth. TK-123456",
+      testiNameL:"Nama *",
+      testiNamePh:"Nama anda",
+      testiRatingL:"Penilaian *",
+      testiTextL:"Testimoni *",
+      testiTextPh:"Ceritakan pengalaman anda menggunakan produk ini…",
+      testiSubmit:"Hantar Testimoni",
+      testiThanks:"Terima kasih, testimoni anda akan dipaparkan selepas diluluskan admin.",
+      testiNote:"Hanya pesanan yang sudah Lunas boleh memberi testimoni.",
+      testiErr:"Gagal menghantar testimoni. Semak kod pesanan, nama, penilaian, dan teks (10-500 aksara), kemudian cuba lagi.",
+      testiVerified:"Pembeli disahkan",
       waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"E-mel Kedai",
       waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lesen", waQ4:"Harga produk utama", waQ5:"Waranti",
       waPh:"Tulis mesej kepada admin…", waDirect:"Atau chat terus dengan admin:",
@@ -2334,6 +2427,21 @@
       waStatus:"在线 — 通常几分钟内回复",
       waBubble:"您好 👋 欢迎来到 Kretek FX。对软件许可证、激活或产品库存有疑问？在下方输入，我会自动回复。想要管理员的 WhatsApp 号码？输入“WhatsApp admin”即可。<small>管理员 • 刚刚</small>",
       waContact:"可通过下方的 WhatsApp 或邮件直接联系管理员——通常几分钟内回复。",
+      testiH:"💬 客户评价",
+      testiWrite:"✍ 写评价",
+      testiFormTitle:"写评价",
+      testiCodeL:"订单号 *",
+      testiCodePh:"例如 TK-123456",
+      testiNameL:"姓名 *",
+      testiNamePh:"您的姓名",
+      testiRatingL:"评分 *",
+      testiTextL:"评价 *",
+      testiTextPh:"分享您使用本产品的体验…",
+      testiSubmit:"提交评价",
+      testiThanks:"谢谢！您的评价将在管理员审核后显示。",
+      testiNote:"只有已付款（已完成）的订单可以留评价。",
+      testiErr:"提交评价失败，请检查订单号、姓名、评分和内容（10-500 个字符），然后重试。",
+      testiVerified:"已验证买家",
       waBtnA1:"联系管理员 1", waBtnA2:"联系管理员 2", waBtnEmail:"商店邮箱",
       waQ1:"如何购买", waQ2:"如何付款", waQ3:"如何获取许可证", waQ4:"主打产品价格", waQ5:"保修",
       waPh:"给管理员留言…", waDirect:"或直接与管理员聊天：",
@@ -2579,6 +2687,21 @@
       waStatus:"オンライン — 通常数分以内に返信",
       waBubble:"こんにちは 👋 Kretek FXへようこそ。ソフトウェアライセンス、アクティベーション、在庫について質問はありますか？下に入力すると自動で回答します。管理者のWhatsApp番号が知りたい場合は「WhatsApp admin」と入力してください。<small>管理者 • たった今</small>",
       waContact:"下の WhatsApp またはメールで管理者に直接連絡できます。通常数分以内に返信します。",
+      testiH:"💬 お客様の声",
+      testiWrite:"✍ レビューを書く",
+      testiFormTitle:"レビューを書く",
+      testiCodeL:"注文番号 *",
+      testiCodePh:"例：TK-123456",
+      testiNameL:"お名前 *",
+      testiNamePh:"お名前",
+      testiRatingL:"評価 *",
+      testiTextL:"レビュー *",
+      testiTextPh:"この製品のご感想をお聞かせください…",
+      testiSubmit:"レビューを送信",
+      testiThanks:"ありがとうございます！レビューは管理者の承認後に表示されます。",
+      testiNote:"お支払い済み（完了）の注文のみレビューできます。",
+      testiErr:"レビューの送信に失敗しました。注文番号・お名前・評価・内容（10〜500文字）を確認して、もう一度お試しください。",
+      testiVerified:"認証済み購入者",
       waBtnA1:"管理者 1 に連絡", waBtnA2:"管理者 2 に連絡", waBtnEmail:"ストアメール",
       waQ1:"購入方法", waQ2:"支払い方法", waQ3:"ライセンスの受け取り方", waQ4:"メイン商品の価格", waQ5:"保証",
       waPh:"管理者へのメッセージ…", waDirect:"または管理者に直接チャット：",
@@ -2824,6 +2947,21 @@
       waStatus:"온라인 — 보통 몇 분 안에 답변",
       waBubble:"안녕하세요 👋 Kretek FX에 오신 것을 환영합니다. 소프트웨어 라이선스, 활성화, 상품 재고에 대해 궁금하신가요? 아래에 입력하시면 자동으로 답변해 드립니다. 관리자 WhatsApp 번호가 필요하시면 'WhatsApp admin'이라고 입력하세요.<small>관리자 • 방금</small>",
       waContact:"아래 WhatsApp 또는 이메일로 관리자에게 직접 연락하세요. 보통 몇 분 안에 답변합니다.",
+      testiH:"💬 고객 후기",
+      testiWrite:"✍ 후기 작성",
+      testiFormTitle:"후기 작성",
+      testiCodeL:"주문 번호 *",
+      testiCodePh:"예: TK-123456",
+      testiNameL:"이름 *",
+      testiNamePh:"이름",
+      testiRatingL:"평점 *",
+      testiTextL:"후기 *",
+      testiTextPh:"이 제품 사용 경험을 알려주세요…",
+      testiSubmit:"후기 제출",
+      testiThanks:"감사합니다! 후기는 관리자 승인 후 표시됩니다.",
+      testiNote:"결제 완료된 주문만 후기를 남길 수 있습니다.",
+      testiErr:"후기 제출에 실패했습니다. 주문 번호, 이름, 평점, 내용(10-500자)을 확인한 뒤 다시 시도해 주세요.",
+      testiVerified:"인증된 구매자",
       waBtnA1:"관리자 1에게 연락", waBtnA2:"관리자 2에게 연락", waBtnEmail:"스토어 이메일",
       waQ1:"구매 방법", waQ2:"결제 방법", waQ3:"라이선스 받는 법", waQ4:"메인 상품 가격", waQ5:"보증",
       waPh:"관리자에게 메시지…", waDirect:"또는 관리자와 직접 채팅:",
@@ -3069,6 +3207,21 @@
       waStatus:"En línea — suele responder en pocos minutos",
       waBubble:"Hola 👋 Bienvenido a Kretek FX. ¿Preguntas sobre licencias de software, activación o stock de productos? Escribe abajo y te responderé automáticamente. ¿Quieres el número de WhatsApp del administrador? Escribe «WhatsApp admin» aquí.<small>Admin • ahora mismo</small>",
       waContact:"Puedes contactar directamente con un administrador por WhatsApp o por correo abajo. Normalmente respondemos en unos minutos.",
+      testiH:"💬 Testimonios de clientes",
+      testiWrite:"✍ Escribir un testimonio",
+      testiFormTitle:"Escribir un testimonio",
+      testiCodeL:"Código de pedido *",
+      testiCodePh:"ej. TK-123456",
+      testiNameL:"Nombre *",
+      testiNamePh:"Tu nombre",
+      testiRatingL:"Valoración *",
+      testiTextL:"Testimonio *",
+      testiTextPh:"Cuéntanos tu experiencia con este producto…",
+      testiSubmit:"Enviar testimonio",
+      testiThanks:"¡Gracias! Tu testimonio aparecerá tras la aprobación del administrador.",
+      testiNote:"Solo los pedidos pagados (completados) pueden dejar un testimonio.",
+      testiErr:"No se pudo enviar el testimonio. Revisa el código de pedido, el nombre, la valoración y el texto (10-500 caracteres) e inténtalo de nuevo.",
+      testiVerified:"Comprador verificado",
       waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Correo de la tienda",
       waQ1:"Cómo comprar", waQ2:"Cómo pagar", waQ3:"Cómo recibo la licencia", waQ4:"Precio del producto principal", waQ5:"Garantía",
       waPh:"Escribe un mensaje al admin…", waDirect:"O chatea directamente con un admin:",
@@ -3314,6 +3467,21 @@
       waStatus:"En ligne — répond généralement en quelques minutes",
       waBubble:"Bonjour 👋 Bienvenue chez Kretek FX. Des questions sur les licences logicielles, l'activation ou le stock ? Écrivez ci-dessous et je répondrai automatiquement. Vous voulez le numéro WhatsApp de l'administrateur ? Écrivez « WhatsApp admin » ici.<small>Admin • à l'instant</small>",
       waContact:"Vous pouvez joindre un administrateur directement via WhatsApp ou par e-mail ci-dessous — réponse généralement en quelques minutes.",
+      testiH:"💬 Témoignages clients",
+      testiWrite:"✍ Écrire un témoignage",
+      testiFormTitle:"Écrire un témoignage",
+      testiCodeL:"Code de commande *",
+      testiCodePh:"ex. TK-123456",
+      testiNameL:"Nom *",
+      testiNamePh:"Votre nom",
+      testiRatingL:"Note *",
+      testiTextL:"Témoignage *",
+      testiTextPh:"Racontez votre expérience avec ce produit…",
+      testiSubmit:"Envoyer le témoignage",
+      testiThanks:"Merci ! Votre témoignage apparaîtra après approbation par l'administrateur.",
+      testiNote:"Seules les commandes payées (terminées) peuvent laisser un témoignage.",
+      testiErr:"Échec de l'envoi du témoignage. Vérifiez le code de commande, le nom, la note et le texte (10-500 caractères), puis réessayez.",
+      testiVerified:"Acheteur vérifié",
       waBtnA1:"Contacter l'admin 1", waBtnA2:"Contacter l'admin 2", waBtnEmail:"E-mail de la boutique",
       waQ1:"Comment acheter", waQ2:"Comment payer", waQ3:"Comment recevoir la licence", waQ4:"Prix du produit principal", waQ5:"Garantie",
       waPh:"Écrivez un message à l'admin…", waDirect:"Ou discutez directement avec un admin :",
@@ -3559,6 +3727,21 @@
       waStatus:"Online — antwortet meist innerhalb weniger Minuten",
       waBubble:"Hallo 👋 Willkommen bei Kretek FX. Fragen zu Software-Lizenzen, Aktivierung oder Produktbestand? Schreiben Sie unten, ich antworte automatisch. Möchten Sie die WhatsApp-Nummer des Admins? Schreiben Sie einfach „WhatsApp admin“ hier.<small>Admin • gerade eben</small>",
       waContact:"Sie erreichen einen Admin direkt per WhatsApp oder E-Mail unten — in der Regel antworten wir innerhalb weniger Minuten.",
+      testiH:"💬 Kundenbewertungen",
+      testiWrite:"✍ Bewertung schreiben",
+      testiFormTitle:"Bewertung schreiben",
+      testiCodeL:"Bestellnummer *",
+      testiCodePh:"z. B. TK-123456",
+      testiNameL:"Name *",
+      testiNamePh:"Ihr Name",
+      testiRatingL:"Bewertung *",
+      testiTextL:"Bewertung *",
+      testiTextPh:"Erzählen Sie uns von Ihren Erfahrungen mit diesem Produkt…",
+      testiSubmit:"Bewertung absenden",
+      testiThanks:"Vielen Dank! Ihre Bewertung erscheint nach der Freigabe durch den Admin.",
+      testiNote:"Nur bezahlte (abgeschlossene) Bestellungen können eine Bewertung hinterlassen.",
+      testiErr:"Bewertung konnte nicht gesendet werden. Prüfen Sie Bestellnummer, Name, Bewertung und Text (10-500 Zeichen) und versuchen Sie es erneut.",
+      testiVerified:"Verifizierter Käufer",
       waBtnA1:"Admin 1 kontaktieren", waBtnA2:"Admin 2 kontaktieren", waBtnEmail:"Shop-E-Mail",
       waQ1:"Wie kaufe ich?", waQ2:"Wie zahle ich?", waQ3:"Wie erhalte ich die Lizenz?", waQ4:"Preis des Hauptprodukts", waQ5:"Garantie",
       waPh:"Nachricht an den Admin…", waDirect:"Oder direkt mit einem Admin chatten:",
@@ -3804,6 +3987,21 @@
       waStatus:"Online — geralmente responde em poucos minutos",
       waBubble:"Olá 👋 Bem-vindo à Kretek FX. Dúvidas sobre licenças de software, ativação ou estoque de produtos? Escreva abaixo e eu responderei automaticamente. Quer o número de WhatsApp do administrador? Digite «WhatsApp admin» aqui.<small>Admin • agora mesmo</small>",
       waContact:"Você pode falar diretamente com um administrador pelo WhatsApp ou pelo e-mail abaixo — geralmente respondemos em poucos minutos.",
+      testiH:"💬 Depoimentos de clientes",
+      testiWrite:"✍ Escrever um depoimento",
+      testiFormTitle:"Escrever um depoimento",
+      testiCodeL:"Código do pedido *",
+      testiCodePh:"ex.: TK-123456",
+      testiNameL:"Nome *",
+      testiNamePh:"Seu nome",
+      testiRatingL:"Avaliação *",
+      testiTextL:"Depoimento *",
+      testiTextPh:"Conte-nos sua experiência com este produto…",
+      testiSubmit:"Enviar depoimento",
+      testiThanks:"Obrigado! Seu depoimento aparecerá após a aprovação do administrador.",
+      testiNote:"Apenas pedidos pagos (concluídos) podem deixar um depoimento.",
+      testiErr:"Falha ao enviar o depoimento. Verifique o código do pedido, o nome, a avaliação e o texto (10-500 caracteres) e tente novamente.",
+      testiVerified:"Comprador verificado",
       waBtnA1:"Falar com Admin 1", waBtnA2:"Falar com Admin 2", waBtnEmail:"E-mail da loja",
       waQ1:"Como comprar", waQ2:"Como pagar", waQ3:"Como recebo a licença", waQ4:"Preço do produto principal", waQ5:"Garantia",
       waPh:"Escreva uma mensagem ao admin…", waDirect:"Ou fale diretamente com um admin:",
@@ -4049,6 +4247,21 @@
       waStatus:"متصل — يرد عادة خلال بضع دقائق",
       waBubble:"مرحبًا 👋 أهلًا بك في Kretek FX. هل لديك أسئلة حول تراخيص البرامج أو التفعيل أو مخزون المنتجات؟ اكتب أدناه وسأرد تلقائيًا. هل تريد رقم واتساب المشرف؟ اكتب «WhatsApp admin» هنا.<small>المشرف • الآن</small>",
       waContact:"يمكنك التواصل مع المشرف مباشرة عبر واتساب أو البريد الإلكتروني أدناه — نرد عادة خلال دقائق.",
+      testiH:"💬 آراء العملاء",
+      testiWrite:"✍ اكتب رأيك",
+      testiFormTitle:"اكتب رأيك",
+      testiCodeL:"رمز الطلب *",
+      testiCodePh:"مثال: TK-123456",
+      testiNameL:"الاسم *",
+      testiNamePh:"اسمك",
+      testiRatingL:"التقييم *",
+      testiTextL:"الرأي *",
+      testiTextPh:"أخبرنا عن تجربتك مع هذا المنتج…",
+      testiSubmit:"إرسال الرأي",
+      testiThanks:"شكرًا لك! سيظهر رأيك بعد موافقة المشرف.",
+      testiNote:"يمكن فقط للطلبات المدفوعة (المكتملة) ترك رأي.",
+      testiErr:"تعذّر إرسال الرأي. تحقق من رمز الطلب والاسم والتقييم والنص (10-500 حرف)، ثم حاول مرة أخرى.",
+      testiVerified:"مشترٍ موثّق",
       waBtnA1:"مراسلة المشرف 1", waBtnA2:"مراسلة المشرف 2", waBtnEmail:"بريد المتجر",
       waQ1:"كيفية الشراء", waQ2:"كيفية الدفع", waQ3:"كيف أحصل على الترخيص", waQ4:"سعر المنتج الرئيسي", waQ5:"الضمان",
       waPh:"اكتب رسالة إلى المشرف…", waDirect:"أو تحدث مباشرة مع أحد المشرفين:",
@@ -4294,6 +4507,21 @@
       waStatus:"ऑनलाइन — आमतौर पर कुछ मिनटों में जवाब देता है",
       waBubble:"नमस्ते 👋 Kretek FX में आपका स्वागत है। सॉफ़्टवेयर लाइसेंस, सक्रियण या उत्पाद स्टॉक के बारे में प्रश्न? नीचे लिखें, मैं अपने आप जवाब दूँगा। एडमिन का WhatsApp नंबर चाहिए? यहाँ 'WhatsApp admin' लिखें।<small>एडमिन • अभी</small>",
       waContact:"आप एडमिन से सीधे WhatsApp या नीचे दिए ईमेल से संपर्क कर सकते हैं — आमतौर पर कुछ ही मिनटों में जवाब मिलता है।",
+      testiH:"💬 ग्राहक प्रशंसापत्र",
+      testiWrite:"✍ प्रशंसापत्र लिखें",
+      testiFormTitle:"प्रशंसापत्र लिखें",
+      testiCodeL:"ऑर्डर कोड *",
+      testiCodePh:"जैसे TK-123456",
+      testiNameL:"नाम *",
+      testiNamePh:"आपका नाम",
+      testiRatingL:"रेटिंग *",
+      testiTextL:"प्रशंसापत्र *",
+      testiTextPh:"इस उत्पाद के साथ अपना अनुभव बताएं…",
+      testiSubmit:"प्रशंसापत्र भेजें",
+      testiThanks:"धन्यवाद! आपका प्रशंसापत्र व्यवस्थापक की स्वीकृति के बाद दिखेगा।",
+      testiNote:"केवल भुगतान किए गए (पूर्ण) ऑर्डर ही प्रशंसापत्र दे सकते हैं।",
+      testiErr:"प्रशंसापत्र भेजने में विफल। ऑर्डर कोड, नाम, रेटिंग और टेक्स्ट (10-500 अक्षर) जांचें, फिर पुनः प्रयास करें।",
+      testiVerified:"सत्यापित खरीदार",
       waBtnA1:"एडमिन 1 से चैट करें", waBtnA2:"एडमिन 2 से चैट करें", waBtnEmail:"स्टोर ईमेल",
       waQ1:"कैसे खरीदें", waQ2:"कैसे भुगतान करें", waQ3:"लाइसेंस कैसे मिलेगा", waQ4:"मुख्य उत्पाद की कीमत", waQ5:"वारंटी",
       waPh:"एडमिन को संदेश लिखें…", waDirect:"या सीधे एडमिन से चैट करें:",
@@ -4539,6 +4767,21 @@
       waStatus:"Онлайн — обычно отвечает в течение нескольких минут",
       waBubble:"Здравствуйте 👋 Добро пожаловать в Kretek FX. Вопросы о лицензиях, активации или наличии товаров? Напишите ниже, я отвечу автоматически. Нужен номер WhatsApp администратора? Напишите здесь «WhatsApp admin».<small>Администратор • только что</small>",
       waContact:"Связаться с администратором можно напрямую в WhatsApp или по почте ниже — обычно отвечаем в течение нескольких минут.",
+      testiH:"💬 Отзывы покупателей",
+      testiWrite:"✍ Написать отзыв",
+      testiFormTitle:"Написать отзыв",
+      testiCodeL:"Код заказа *",
+      testiCodePh:"напр. TK-123456",
+      testiNameL:"Имя *",
+      testiNamePh:"Ваше имя",
+      testiRatingL:"Оценка *",
+      testiTextL:"Отзыв *",
+      testiTextPh:"Расскажите о вашем опыте использования этого продукта…",
+      testiSubmit:"Отправить отзыв",
+      testiThanks:"Спасибо! Ваш отзыв появится после одобрения администратором.",
+      testiNote:"Оставить отзыв могут только оплаченные (завершённые) заказы.",
+      testiErr:"Не удалось отправить отзыв. Проверьте код заказа, имя, оценку и текст (10-500 символов) и попробуйте ещё раз.",
+      testiVerified:"Проверенный покупатель",
       waBtnA1:"Написать админу 1", waBtnA2:"Написать админу 2", waBtnEmail:"Почта магазина",
       waQ1:"Как купить", waQ2:"Как оплатить", waQ3:"Как получить лицензию", waQ4:"Цена главного продукта", waQ5:"Гарантия",
       waPh:"Сообщение администратору…", waDirect:"Или напишите напрямую администратору:",
@@ -4799,6 +5042,21 @@
         voucherChip:"VOUCHER TOKO — ใช้รหัส <b>HEMAT10</b> ในตะกร้า",
         waBubble:"สวัสดีครับ 👋 ยินดีต้อนรับสู่ Kretek FX ถามได้เลยนะครับ — เรื่องสินค้า ราคา วิธีชำระเงิน บัญชี หรือลิขสิทธิ์ ผมตอบอัตโนมัติครับ อยากได้เบอร์ WhatsApp แอดมินใช่ไหมครับ พิมพ์ 'WhatsApp admin' ที่นี่ได้เลยครับ<small>แอดมิน • เมื่อสักครู่</small>",
         waContact:"แชตกับแอดมินโดยตรงได้ทาง WhatsApp หรืออีเมลด้านล่าง — โดยปกติตอบภายในไม่กี่นาทีครับ",
+        testiH:"💬 รีวิวจากลูกค้า",
+        testiWrite:"✍ เขียนรีวิว",
+        testiFormTitle:"เขียนรีวิว",
+        testiCodeL:"รหัสคำสั่งซื้อ *",
+        testiCodePh:"เช่น TK-123456",
+        testiNameL:"ชื่อ *",
+        testiNamePh:"ชื่อของคุณ",
+        testiRatingL:"คะแนน *",
+        testiTextL:"รีวิว *",
+        testiTextPh:"เล่าประสบการณ์การใช้ผลิตภัณฑ์นี้…",
+        testiSubmit:"ส่งรีวิว",
+        testiThanks:"ขอบคุณ! รีวิวของคุณจะแสดงหลังผู้ดูแลอนุมัติ",
+        testiNote:"เฉพาะคำสั่งซื้อที่ชำระเงินแล้วเท่านั้นที่รีวิวได้",
+        testiErr:"ส่งรีวิวไม่สำเร็จ ตรวจสอบรหัสคำสั่งซื้อ ชื่อ คะแนน และข้อความ (10-500 ตัวอักษร) แล้วลองอีกครั้ง",
+        testiVerified:"ผู้ซื้อที่ยืนยันแล้ว",
         waBtnA1:"แชตแอดมิน 1", waBtnA2:"แชตแอดมิน 2", waBtnEmail:"อีเมลร้านค้า",
         waHint:"โปรดตรวจสอบให้แน่ใจว่าหมายเลขนี้ใช้งาน WhatsApp ได้ — การยืนยันคำสั่งซื้อจะส่งมาที่นี่",
         waStatus:"ออนไลน์ — ปกติจะตอบภายในไม่กี่นาที",
@@ -5056,6 +5314,21 @@
         voucherChip:"VOUCHER CỬA HÀNG — dùng mã <b>HEMAT10</b> trong giỏ hàng",
         waBubble:"Xin chào 👋 Chào mừng đến với Kretek FX. Cứ hỏi ngay tại đây — về sản phẩm, giá cả, cách thanh toán, tài khoản ngân hàng hay bản quyền, tôi sẽ trả lời tự động. Muốn có số WhatsApp của admin? Chỉ cần gõ 'WhatsApp admin' ở đây.<small>Admin • vừa xong</small>",
         waContact:"Bạn có thể liên hệ trực tiếp với admin qua WhatsApp hoặc email bên dưới — thường trả lời trong vài phút.",
+        testiH:"💬 Đánh giá của khách hàng",
+        testiWrite:"✍ Viết đánh giá",
+        testiFormTitle:"Viết đánh giá",
+        testiCodeL:"Mã đơn hàng *",
+        testiCodePh:"vd: TK-123456",
+        testiNameL:"Tên *",
+        testiNamePh:"Tên của bạn",
+        testiRatingL:"Xếp hạng *",
+        testiTextL:"Đánh giá *",
+        testiTextPh:"Hãy chia sẻ trải nghiệm của bạn với sản phẩm này…",
+        testiSubmit:"Gửi đánh giá",
+        testiThanks:"Cảm ơn bạn! Đánh giá của bạn sẽ hiển thị sau khi được quản trị viên phê duyệt.",
+        testiNote:"Chỉ đơn hàng đã thanh toán (hoàn tất) mới có thể để lại đánh giá.",
+        testiErr:"Gửi đánh giá thất bại. Kiểm tra mã đơn hàng, tên, xếp hạng và nội dung (10-500 ký tự), rồi thử lại.",
+        testiVerified:"Người mua đã xác minh",
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email cửa hàng",
         waHint:"Hãy đảm bảo số này đang dùng WhatsApp — xác nhận đơn hàng sẽ được gửi tới đây.",
         waStatus:"Trực tuyến — thường trả lời trong vài phút",
@@ -5313,6 +5586,21 @@
         voucherChip:"MAĞAZA KUPONU — sepette <b>HEMAT10</b> kodunu kullanın",
         waBubble:"Merhaba 👋 Kretek FX'e hoş geldiniz. Buradan hemen sorun — ürünler, fiyatlar, ödeme yöntemi, banka hesapları veya lisanslar hakkında, otomatik olarak yanıtlayacağım. Yöneticinin WhatsApp numarasını mı istiyorsunuz? Buraya 'WhatsApp admin' yazmanız yeterli.<small>Yönetici • az önce</small>",
         waContact:"Yöneticiye doğrudan aşağıdaki WhatsApp veya e-posta ile ulaşabilirsiniz — genellikle birkaç dakika içinde yanıt veriyoruz.",
+        testiH:"💬 Müşteri Yorumları",
+        testiWrite:"✍ Yorum Yaz",
+        testiFormTitle:"Yorum Yaz",
+        testiCodeL:"Sipariş Kodu *",
+        testiCodePh:"örn. TK-123456",
+        testiNameL:"İsim *",
+        testiNamePh:"Adınız",
+        testiRatingL:"Puan *",
+        testiTextL:"Yorum *",
+        testiTextPh:"Bu ürünle ilgili deneyiminizi anlatın…",
+        testiSubmit:"Yorumu Gönder",
+        testiThanks:"Teşekkürler! Yorumunuz yönetici onayından sonra görünecek.",
+        testiNote:"Yalnızca ödenmiş (tamamlanmış) siparişler yorum bırakabilir.",
+        testiErr:"Yorum gönderilemedi. Sipariş kodu, isim, puan ve metni (10-500 karakter) kontrol edip tekrar deneyin.",
+        testiVerified:"Doğrulanmış alıcı",
         waBtnA1:"Yönetici 1 ile sohbet", waBtnA2:"Yönetici 2 ile sohbet", waBtnEmail:"Mağaza e-postası",
         waHint:"Bu numaranın WhatsApp'ta aktif olduğundan emin olun — sipariş onayı buraya gönderilir.",
         waStatus:"Çevrimiçi — genellikle birkaç dakika içinde yanıt verir",
@@ -5570,6 +5858,21 @@
         voucherChip:"WINKELVOUCHER — gebruik code <b>HEMAT10</b> in de winkelwagen",
         waBubble:"Hallo 👋 Welkom bij Kretek FX. Vraag het hier direct — over producten, prijzen, betaalwijze, bankrekeningen of licenties, ik antwoord automatisch. Wil je het WhatsApp-nummer van de beheerder? Typ hier gewoon 'WhatsApp admin'.<small>Beheerder • zojuist</small>",
         waContact:"Je kunt direct contact opnemen met een beheerder via WhatsApp of e-mail hieronder — meestal binnen een paar minuten antwoord.",
+        testiH:"💬 Klantbeoordelingen",
+        testiWrite:"✍ Schrijf een beoordeling",
+        testiFormTitle:"Schrijf een beoordeling",
+        testiCodeL:"Bestelcode *",
+        testiCodePh:"bijv. TK-123456",
+        testiNameL:"Naam *",
+        testiNamePh:"Uw naam",
+        testiRatingL:"Beoordeling *",
+        testiTextL:"Beoordeling *",
+        testiTextPh:"Vertel ons over uw ervaring met dit product…",
+        testiSubmit:"Beoordeling verzenden",
+        testiThanks:"Bedankt! Uw beoordeling verschijnt na goedkeuring door de beheerder.",
+        testiNote:"Alleen betaalde (voltooide) bestellingen kunnen een beoordeling achterlaten.",
+        testiErr:"Verzenden van de beoordeling mislukt. Controleer de bestelcode, naam, beoordeling en tekst (10-500 tekens) en probeer het opnieuw.",
+        testiVerified:"Geverifieerde koper",
         waBtnA1:"Chat Beheerder 1", waBtnA2:"Chat Beheerder 2", waBtnEmail:"Winkel-e-mail",
         waHint:"Zorg dat dit nummer actief is op WhatsApp — de orderbevestiging wordt hierheen gestuurd.",
         waStatus:"Online — reageert meestal binnen enkele minuten",
@@ -5827,6 +6130,21 @@
         voucherChip:"VOUCHER DEL NEGOZIO — usa il codice <b>HEMAT10</b> nel carrello",
         waBubble:"Ciao 👋 Benvenuto su Kretek FX. Chiedi pure qui — su prodotti, prezzi, modalità di pagamento, conti bancari o licenze, e ti risponderò automaticamente. Vuoi il numero WhatsApp dell'amministratore? Scrivi qui «WhatsApp admin».<small>Admin • adesso</small>",
         waContact:"Puoi contattare direttamente un amministratore via WhatsApp o via email qui sotto — di solito rispondiamo entro pochi minuti.",
+        testiH:"💬 Testimonianze dei clienti",
+        testiWrite:"✍ Scrivi una testimonianza",
+        testiFormTitle:"Scrivi una testimonianza",
+        testiCodeL:"Codice ordine *",
+        testiCodePh:"es. TK-123456",
+        testiNameL:"Nome *",
+        testiNamePh:"Il tuo nome",
+        testiRatingL:"Valutazione *",
+        testiTextL:"Testimonianza *",
+        testiTextPh:"Raccontaci la tua esperienza con questo prodotto…",
+        testiSubmit:"Invia la testimonianza",
+        testiThanks:"Grazie! La tua testimonianza apparirà dopo l'approvazione dell'amministratore.",
+        testiNote:"Solo gli ordini pagati (completati) possono lasciare una testimonianza.",
+        testiErr:"Invio della testimonianza non riuscito. Controlla codice ordine, nome, valutazione e testo (10-500 caratteri) e riprova.",
+        testiVerified:"Acquirente verificato",
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email del negozio",
         waHint:"Assicurati che questo numero sia attivo su WhatsApp — la conferma dell'ordine verrà inviata qui.",
         waStatus:"Online — di solito risponde entro pochi minuti",
@@ -6084,6 +6402,21 @@
         voucherChip:"VOUCHER NG TINDAHAN — gamitin ang code na <b>HEMAT10</b> sa cart",
         waBubble:"Hello 👋 Maligayang pagdating sa Kretek FX. Magtanong ka lang dito — tungkol sa produkto, presyo, paraan ng pagbabayad, bank account, o lisensya, at awtomatiko akong sasagot. Gusto mo ba ng WhatsApp number ng admin? I-type lang ang 'WhatsApp admin' dito.<small>Admin • ngayon lang</small>",
         waContact:"Makakausap mo ang admin nang direkta sa WhatsApp o email sa ibaba — karaniwang sumasagot kami sa loob ng ilang minuto.",
+        testiH:"💬 Mga Testimonial ng Customer",
+        testiWrite:"✍ Sumulat ng Testimonial",
+        testiFormTitle:"Sumulat ng Testimonial",
+        testiCodeL:"Order Code *",
+        testiCodePh:"hal. TK-123456",
+        testiNameL:"Pangalan *",
+        testiNamePh:"Ang iyong pangalan",
+        testiRatingL:"Rating *",
+        testiTextL:"Testimonial *",
+        testiTextPh:"Ikwento ang iyong karanasan sa produktong ito…",
+        testiSubmit:"Ipadala ang Testimonial",
+        testiThanks:"Salamat! Ang iyong testimonial ay lalabas pagkatapos aprubahan ng admin.",
+        testiNote:"Mga bayad (kumpleto) na order lang ang pwedeng mag-iwan ng testimonial.",
+        testiErr:"Hindi naipadala ang testimonial. Suriin ang order code, pangalan, rating, at teksto (10-500 character), tapos subukan ulit.",
+        testiVerified:"Verified na buyer",
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email ng Tindahan",
         waHint:"Siguraduhing aktibo ang numerong ito sa WhatsApp — dito ipapadala ang kumpirmasyon ng order.",
         waStatus:"Online — karaniwang sumasagot sa loob ng ilang minuto",
@@ -6376,6 +6709,7 @@
       });
       var sel=document.getElementById("langSelect"); if(sel) sel.value=state.lang;
       renderMenu(); renderGrid(); renderFeatured(); setHero(heroIdx); renderCart();
+      if(testiCache) renderTestimonials(testiCache); /* terjemahkan ulang kartu testimoni bila ada */
       if(state.cat!=="Semua") document.getElementById("recH").textContent = t("catPrefix")+catName(state.cat);
       if(state.detail && state.view==="detail") openDetail(state.detail.id);
       if(state.view==="checkout") renderCheckout();
@@ -6777,6 +7111,80 @@
         if(addToCart(p,1,true)){ renderCheckout(); show("checkout"); }
       });});
     }
+    /* ==================== TESTIMONI PELANGGAN ==================== */
+    /* Hanya testimoni ASLI dari pembeli (order Lunas, delivered_at
+       terisi) yang tampil, dan hanya yang sudah disetujui admin
+       (status approved, dari api/testimonials.php). Tabel mulai
+       kosong; TIDAK ADA testimoni contoh/karangan di kode ini.
+       Nama + kode pesanan sudah disamarkan di server. */
+    var testiCache = null;
+    function testiStars(n){
+      n = Math.max(0, Math.min(5, parseInt(n, 10) || 0));
+      var s = "";
+      for(var i = 0; i < 5; i++) s += (i < n) ? "★" : "☆";
+      return s;
+    }
+    function renderTestimonials(list){
+      testiCache = list || [];
+      var sec = document.getElementById("testiSection");
+      var wrap = document.getElementById("testiList");
+      if(!sec || !wrap) return;
+      if(!testiCache.length){ sec.hidden = true; wrap.innerHTML = ""; return; }
+      wrap.innerHTML = testiCache.map(function(x){
+        return '<article class="testi-card"><div class="testi-stars" aria-label="'+x.rating+' / 5">'+testiStars(x.rating)+'</div>'
+          + '<p class="testi-text">“'+esc(x.text)+'”</p>'
+          + '<div class="testi-meta"><b>'+esc(x.name)+'</b><span>'+esc(x.order)+' · '+t("testiVerified")+'</span></div></article>';
+      }).join("");
+      sec.hidden = false;
+    }
+    function loadTestimonials(){
+      fetch("api/testimonials.php").then(function(r){ return r.json(); }).then(function(d){
+        if(d && d.ok) renderTestimonials(d.testimonials || []);
+      }).catch(function(){ /* gagal muat: section tetap tersembunyi */ });
+    }
+    function openTestiModal(){
+      var m = document.getElementById("testiModal");
+      if(m){ m.classList.add("open"); m.setAttribute("aria-hidden", "false"); }
+    }
+    function closeTestiModal(){
+      var m = document.getElementById("testiModal");
+      if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+    }
+    async function submitTestimonial(ev){
+      if(ev) ev.preventDefault();
+      var err = document.getElementById("testiErr");
+      var code = document.getElementById("testiCode").value.trim().toUpperCase();
+      var name = document.getElementById("testiName").value.trim();
+      var rating = parseInt(document.getElementById("testiRating").value, 10);
+      var text = document.getElementById("testiText").value.trim();
+      if(!code || !name || !text || text.length < 10 || text.length > 500 || !(rating >= 1 && rating <= 5)){
+        if(err) err.textContent = t("testiErr");
+        return;
+      }
+      if(err) err.textContent = "";
+      var btn = document.getElementById("testiSubmitBtn");
+      if(btn) btn.disabled = true;
+      try {
+        var res = await fetch("api/submit-testimonial.php", {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({order_code: code, name: name, rating: rating, text: text})});
+        var data = await res.json().catch(function(){ return {ok: false}; });
+        if(!res.ok || !data.ok) throw new Error((data && data.message) || t("testiErr"));
+        closeTestiModal();
+        document.getElementById("testiForm").reset();
+        toast(t("testiThanks"));
+      } catch(e){
+        if(err) err.textContent = e.message || t("testiErr");
+      } finally {
+        if(btn) btn.disabled = false;
+      }
+    }
+    document.getElementById("testiWriteBtn").addEventListener("click", openTestiModal);
+    document.getElementById("testiClose").addEventListener("click", closeTestiModal);
+    document.getElementById("testiBackdrop").addEventListener("click", closeTestiModal);
+    document.getElementById("testiForm").addEventListener("submit", submitTestimonial);
+    document.addEventListener("keydown", function(e){
+      if(e.key === "Escape"){ var m = document.getElementById("testiModal"); if(m && m.classList.contains("open")) closeTestiModal(); }
+    });
+
     /* ==================== WHATSAPP CHAT ==================== */
     var WA_NUMBER = "6283811287467"; /* Admin 1 — Admin 2: 6281220630086 */
     function toggleWa(open){
@@ -7773,6 +8181,7 @@
     renderMenu(); renderGrid(); renderFeatured(); renderHero(); renderCart(); updateCartBadge();
     try{ var _mePr=refreshMe(); if(_mePr && _mePr.then) _mePr.then(function(){ try{ if(state.view==="checkout") renderCheckout(); }catch(e){} }); }catch(e){} /* pulihkan session akun pelanggan bila masih login; bila sedang di checkout, isi ulang form dari profil */
     loadRates(); /* ambil kurs live; gagal -> kurs cadangan + catatan kurs indikatif */
+    loadTestimonials(); /* muat testimoni approved; section tetap tersembunyi bila kosong */
     restoreView(); /* kembali ke halaman/menu terakhir sebelum refresh (beranda bila tidak ada/rusak) */
     </script>
   </body>
