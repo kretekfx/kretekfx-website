@@ -390,6 +390,12 @@
       .wa-typing{color:var(--muted);font-size:12.5px;font-style:italic;padding:2px 4px}
       .wa-bubble{background:var(--surface);border:1px solid var(--border);border-radius:4px 12px 12px 12px;padding:10px 12px;font-size:13.5px;max-width:88%}
       .wa-bubble small{display:block;color:var(--muted);margin-top:5px;text-align:right}
+      .wa-contact-btns{display:grid;gap:6px;margin-top:9px}
+      .wa-contact-btn{display:flex;align-items:center;gap:9px;background:#128c4a;color:#fff;border-radius:9px;padding:8px 11px;font-weight:700;text-decoration:none;font-size:13px;line-height:1.3}
+      .wa-contact-btn svg{width:19px;height:19px;flex:none}
+      .wa-bubble .wa-contact-btn small{display:block;color:#fff;font-weight:600;font-size:12px;opacity:.92;margin:0;text-align:left}
+      .wa-contact-btn.mail{background:var(--surface-2);color:var(--text);border:1px solid var(--border)}
+      .wa-bubble .wa-contact-btn.mail small{color:var(--gold-2)}
       .wa-quick{display:flex;flex-wrap:wrap;gap:7px;padding:10px 12px 2px}
       .wa-quick button{border:1px solid #128c4a;color:#128c4a;border-radius:20px;padding:0 12px;font-size:12.5px;font-weight:700;background:var(--surface);min-height:2rem}
       .wa-form{display:flex;gap:8px;padding:12px}
@@ -1592,7 +1598,8 @@
         nHome:"Beranda", nCat:"Kategori", nCart:"Keranjang", nAcc:"Akun",
         waStatus:"Online — biasanya balas dalam beberapa menit",
         waBubble:"Halo kak 👋 Selamat datang di Kretek FX. Tanya aja langsung di sini — soal produk, harga, cara bayar, rekening, atau lisensi, saya jawab otomatis. Mau nomor WhatsApp admin? Ketik 'WhatsApp admin' di sini.<small>Admin • baru saja</small>",
-        waContact:"Chat langsung ke admin bisa lewat WhatsApp Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, atau email kretekfx@gmail.com — biasanya dibalas dalam beberapa menit.",
+        waContact:"Chat langsung ke admin bisa lewat WhatsApp atau email di bawah — biasanya dibalas dalam beberapa menit.",
+        waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email Toko",
         waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lisensi", waQ4:"Harga produk utama", waQ5:"Garansi",
         waPh:"Tulis pesan ke admin…", waDirect:"Atau chat langsung ke salah satu admin:",
         scAll:"Semua Software", scMain:"Produk Utama", scSec:"Keamanan", scInstant:"Kirim Instan", scBest:"Terlaris", scVoucher:"Voucher Toko", scActivate:"Cara Aktivasi", scChat:"Chat Admin",
@@ -1836,7 +1843,8 @@
         nHome:"Home", nCat:"Categories", nCart:"Cart", nAcc:"Account",
         waStatus:"Online — usually replies within minutes",
         waBubble:"Hello 👋 Welcome to Kretek FX. Just ask right here — about products, prices, how to pay, bank accounts, or licenses, and I'll answer automatically. Want the admin's WhatsApp number? Just type 'WhatsApp admin' here.<small>Admin • just now</small>",
-        waContact:"You can reach an admin directly via WhatsApp Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, or email kretekfx@gmail.com — usually answered within a few minutes.",
+        waContact:"You can reach an admin directly via WhatsApp or email below — usually answered within a few minutes.",
+        waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Store Email",
         waQ1:"How to buy", waQ2:"How to pay", waQ3:"How do I get the license?", waQ4:"Main product price", waQ5:"Warranty",
         waPh:"Type a message to admin…", waDirect:"Or chat directly with an admin:",
         scAll:"All Software", scMain:"Main Product", scSec:"Security", scInstant:"Instant Delivery", scBest:"Best Selling", scVoucher:"Store Voucher", scActivate:"How to Activate", scChat:"Chat Admin",
@@ -2080,7 +2088,8 @@
       nHome:"Utama", nCat:"Kategori", nCart:"Troli", nAcc:"Akaun",
       waStatus:"Dalam talian — biasanya balas dalam beberapa minit",
       waBubble:"Hai 👋 Selamat datang ke Kretek FX. Nak tanya pasal lesen perisian, cara pengaktifan, atau stok produk? Tulis di bawah, saya jawab automatik. Nak nombor WhatsApp admin? Tulis 'WhatsApp admin' di sini.<small>Admin • baru sahaja</small>",
-      waContact:"Chat terus dengan admin melalui WhatsApp Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, atau e-mel kretekfx@gmail.com — biasanya dibalas dalam beberapa minit.",
+      waContact:"Chat terus dengan admin melalui WhatsApp atau e-mel di bawah — biasanya dibalas dalam beberapa minit.",
+      waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"E-mel Kedai",
       waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lesen", waQ4:"Harga produk utama", waQ5:"Waranti",
       waPh:"Tulis mesej kepada admin…", waDirect:"Atau chat terus dengan admin:",
       scAll:"Semua Perisian", scMain:"Produk Utama", scSec:"Keselamatan", scInstant:"Hantar Segera", scBest:"Terlaris", scVoucher:"Baucar Kedai", scActivate:"Cara Pengaktifan", scChat:"Chat Admin",
@@ -2324,7 +2333,8 @@
       nHome:"首页", nCat:"类别", nCart:"购物车", nAcc:"账户",
       waStatus:"在线 — 通常几分钟内回复",
       waBubble:"您好 👋 欢迎来到 Kretek FX。对软件许可证、激活或产品库存有疑问？在下方输入，我会自动回复。想要管理员的 WhatsApp 号码？输入“WhatsApp admin”即可。<small>管理员 • 刚刚</small>",
-      waContact:"可通过 WhatsApp 直接联系管理员：管理员 1：0838-1128-7467，管理员 2：0812-2063-0086，或发送邮件至 kretekfx@gmail.com——通常几分钟内回复。",
+      waContact:"可通过下方的 WhatsApp 或邮件直接联系管理员——通常几分钟内回复。",
+      waBtnA1:"联系管理员 1", waBtnA2:"联系管理员 2", waBtnEmail:"商店邮箱",
       waQ1:"如何购买", waQ2:"如何付款", waQ3:"如何获取许可证", waQ4:"主打产品价格", waQ5:"保修",
       waPh:"给管理员留言…", waDirect:"或直接与管理员聊天：",
       scAll:"所有软件", scMain:"主打产品", scSec:"安全", scInstant:"即时交付", scBest:"热销", scVoucher:"商店优惠券", scActivate:"如何激活", scChat:"联系管理员",
@@ -2568,7 +2578,8 @@
       nHome:"ホーム", nCat:"カテゴリー", nCart:"カート", nAcc:"アカウント",
       waStatus:"オンライン — 通常数分以内に返信",
       waBubble:"こんにちは 👋 Kretek FXへようこそ。ソフトウェアライセンス、アクティベーション、在庫について質問はありますか？下に入力すると自動で回答します。管理者のWhatsApp番号が知りたい場合は「WhatsApp admin」と入力してください。<small>管理者 • たった今</small>",
-      waContact:"管理者に直接連絡するには WhatsApp（管理者1：0838-1128-7467、管理者2：0812-2063-0086）またはメール kretekfx@gmail.com まで。通常数分以内に返信します。",
+      waContact:"下の WhatsApp またはメールで管理者に直接連絡できます。通常数分以内に返信します。",
+      waBtnA1:"管理者 1 に連絡", waBtnA2:"管理者 2 に連絡", waBtnEmail:"ストアメール",
       waQ1:"購入方法", waQ2:"支払い方法", waQ3:"ライセンスの受け取り方", waQ4:"メイン商品の価格", waQ5:"保証",
       waPh:"管理者へのメッセージ…", waDirect:"または管理者に直接チャット：",
       scAll:"すべてのソフトウェア", scMain:"メイン商品", scSec:"セキュリティ", scInstant:"即時配送", scBest:"売れ筋", scVoucher:"ストアクーポン", scActivate:"アクティベーション方法", scChat:"管理者にチャット",
@@ -2812,7 +2823,8 @@
       nHome:"홈", nCat:"카테고리", nCart:"장바구니", nAcc:"계정",
       waStatus:"온라인 — 보통 몇 분 안에 답변",
       waBubble:"안녕하세요 👋 Kretek FX에 오신 것을 환영합니다. 소프트웨어 라이선스, 활성화, 상품 재고에 대해 궁금하신가요? 아래에 입력하시면 자동으로 답변해 드립니다. 관리자 WhatsApp 번호가 필요하시면 'WhatsApp admin'이라고 입력하세요.<small>관리자 • 방금</small>",
-      waContact:"관리자에게 직접 연락하려면 WhatsApp 관리자 1: 0838-1128-7467, 관리자 2: 0812-2063-0086 또는 이메일 kretekfx@gmail.com으로 연락하세요. 보통 몇 분 안에 답변합니다.",
+      waContact:"아래 WhatsApp 또는 이메일로 관리자에게 직접 연락하세요. 보통 몇 분 안에 답변합니다.",
+      waBtnA1:"관리자 1에게 연락", waBtnA2:"관리자 2에게 연락", waBtnEmail:"스토어 이메일",
       waQ1:"구매 방법", waQ2:"결제 방법", waQ3:"라이선스 받는 법", waQ4:"메인 상품 가격", waQ5:"보증",
       waPh:"관리자에게 메시지…", waDirect:"또는 관리자와 직접 채팅:",
       scAll:"모든 소프트웨어", scMain:"메인 상품", scSec:"보안", scInstant:"즉시 배송", scBest:"베스트셀러", scVoucher:"스토어 바우처", scActivate:"활성화 방법", scChat:"관리자 채팅",
@@ -3056,7 +3068,8 @@
       nHome:"Inicio", nCat:"Categorías", nCart:"Carrito", nAcc:"Cuenta",
       waStatus:"En línea — suele responder en pocos minutos",
       waBubble:"Hola 👋 Bienvenido a Kretek FX. ¿Preguntas sobre licencias de software, activación o stock de productos? Escribe abajo y te responderé automáticamente. ¿Quieres el número de WhatsApp del administrador? Escribe «WhatsApp admin» aquí.<small>Admin • ahora mismo</small>",
-      waContact:"Puedes contactar directamente con un administrador por WhatsApp: Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, o por correo kretekfx@gmail.com. Normalmente respondemos en unos minutos.",
+      waContact:"Puedes contactar directamente con un administrador por WhatsApp o por correo abajo. Normalmente respondemos en unos minutos.",
+      waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Correo de la tienda",
       waQ1:"Cómo comprar", waQ2:"Cómo pagar", waQ3:"Cómo recibo la licencia", waQ4:"Precio del producto principal", waQ5:"Garantía",
       waPh:"Escribe un mensaje al admin…", waDirect:"O chatea directamente con un admin:",
       scAll:"Todo el software", scMain:"Producto principal", scSec:"Seguridad", scInstant:"Entrega instantánea", scBest:"Más vendidos", scVoucher:"Vale de la tienda", scActivate:"Cómo activar", scChat:"Chatear con el admin",
@@ -3300,7 +3313,8 @@
       nHome:"Accueil", nCat:"Catégories", nCart:"Panier", nAcc:"Compte",
       waStatus:"En ligne — répond généralement en quelques minutes",
       waBubble:"Bonjour 👋 Bienvenue chez Kretek FX. Des questions sur les licences logicielles, l'activation ou le stock ? Écrivez ci-dessous et je répondrai automatiquement. Vous voulez le numéro WhatsApp de l'administrateur ? Écrivez « WhatsApp admin » ici.<small>Admin • à l'instant</small>",
-      waContact:"Vous pouvez joindre un administrateur directement via WhatsApp : Admin 1 : 0838-1128-7467, Admin 2 : 0812-2063-0086, ou par e-mail kretekfx@gmail.com — réponse généralement en quelques minutes.",
+      waContact:"Vous pouvez joindre un administrateur directement via WhatsApp ou par e-mail ci-dessous — réponse généralement en quelques minutes.",
+      waBtnA1:"Contacter l'admin 1", waBtnA2:"Contacter l'admin 2", waBtnEmail:"E-mail de la boutique",
       waQ1:"Comment acheter", waQ2:"Comment payer", waQ3:"Comment recevoir la licence", waQ4:"Prix du produit principal", waQ5:"Garantie",
       waPh:"Écrivez un message à l'admin…", waDirect:"Ou discutez directement avec un admin :",
       scAll:"Tous les logiciels", scMain:"Produit principal", scSec:"Sécurité", scInstant:"Livraison instantanée", scBest:"Meilleures ventes", scVoucher:"Bon boutique", scActivate:"Comment activer", scChat:"Discuter avec l'admin",
@@ -3544,7 +3558,8 @@
       nHome:"Start", nCat:"Kategorien", nCart:"Warenkorb", nAcc:"Konto",
       waStatus:"Online — antwortet meist innerhalb weniger Minuten",
       waBubble:"Hallo 👋 Willkommen bei Kretek FX. Fragen zu Software-Lizenzen, Aktivierung oder Produktbestand? Schreiben Sie unten, ich antworte automatisch. Möchten Sie die WhatsApp-Nummer des Admins? Schreiben Sie einfach „WhatsApp admin“ hier.<small>Admin • gerade eben</small>",
-      waContact:"Sie erreichen einen Admin direkt per WhatsApp: Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, oder per E-Mail an kretekfx@gmail.com — in der Regel antworten wir innerhalb weniger Minuten.",
+      waContact:"Sie erreichen einen Admin direkt per WhatsApp oder E-Mail unten — in der Regel antworten wir innerhalb weniger Minuten.",
+      waBtnA1:"Admin 1 kontaktieren", waBtnA2:"Admin 2 kontaktieren", waBtnEmail:"Shop-E-Mail",
       waQ1:"Wie kaufe ich?", waQ2:"Wie zahle ich?", waQ3:"Wie erhalte ich die Lizenz?", waQ4:"Preis des Hauptprodukts", waQ5:"Garantie",
       waPh:"Nachricht an den Admin…", waDirect:"Oder direkt mit einem Admin chatten:",
       scAll:"Alle Software", scMain:"Hauptprodukt", scSec:"Sicherheit", scInstant:"Sofortversand", scBest:"Bestseller", scVoucher:"Shop-Gutschein", scActivate:"Aktivierung", scChat:"Admin chatten",
@@ -3788,7 +3803,8 @@
       nHome:"Início", nCat:"Categorias", nCart:"Carrinho", nAcc:"Conta",
       waStatus:"Online — geralmente responde em poucos minutos",
       waBubble:"Olá 👋 Bem-vindo à Kretek FX. Dúvidas sobre licenças de software, ativação ou estoque de produtos? Escreva abaixo e eu responderei automaticamente. Quer o número de WhatsApp do administrador? Digite «WhatsApp admin» aqui.<small>Admin • agora mesmo</small>",
-      waContact:"Você pode falar diretamente com um administrador pelo WhatsApp: Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, ou pelo e-mail kretekfx@gmail.com — geralmente respondemos em poucos minutos.",
+      waContact:"Você pode falar diretamente com um administrador pelo WhatsApp ou pelo e-mail abaixo — geralmente respondemos em poucos minutos.",
+      waBtnA1:"Falar com Admin 1", waBtnA2:"Falar com Admin 2", waBtnEmail:"E-mail da loja",
       waQ1:"Como comprar", waQ2:"Como pagar", waQ3:"Como recebo a licença", waQ4:"Preço do produto principal", waQ5:"Garantia",
       waPh:"Escreva uma mensagem ao admin…", waDirect:"Ou fale diretamente com um admin:",
       scAll:"Todos os softwares", scMain:"Produto principal", scSec:"Segurança", scInstant:"Entrega instantânea", scBest:"Mais vendidos", scVoucher:"Cupom da loja", scActivate:"Como ativar", scChat:"Falar com o admin",
@@ -4032,7 +4048,8 @@
       nHome:"الرئيسية", nCat:"الفئات", nCart:"السلة", nAcc:"الحساب",
       waStatus:"متصل — يرد عادة خلال بضع دقائق",
       waBubble:"مرحبًا 👋 أهلًا بك في Kretek FX. هل لديك أسئلة حول تراخيص البرامج أو التفعيل أو مخزون المنتجات؟ اكتب أدناه وسأرد تلقائيًا. هل تريد رقم واتساب المشرف؟ اكتب «WhatsApp admin» هنا.<small>المشرف • الآن</small>",
-      waContact:"يمكنك التواصل مع المشرف مباشرة عبر واتساب: المشرف 1: 0838-1128-7467، المشرف 2: 0812-2063-0086، أو عبر البريد الإلكتروني kretekfx@gmail.com — نرد عادة خلال دقائق.",
+      waContact:"يمكنك التواصل مع المشرف مباشرة عبر واتساب أو البريد الإلكتروني أدناه — نرد عادة خلال دقائق.",
+      waBtnA1:"مراسلة المشرف 1", waBtnA2:"مراسلة المشرف 2", waBtnEmail:"بريد المتجر",
       waQ1:"كيفية الشراء", waQ2:"كيفية الدفع", waQ3:"كيف أحصل على الترخيص", waQ4:"سعر المنتج الرئيسي", waQ5:"الضمان",
       waPh:"اكتب رسالة إلى المشرف…", waDirect:"أو تحدث مباشرة مع أحد المشرفين:",
       scAll:"جميع البرامج", scMain:"المنتج الرئيسي", scSec:"الأمان", scInstant:"تسليم فوري", scBest:"الأكثر مبيعًا", scVoucher:"قسيمة المتجر", scActivate:"كيفية التفعيل", scChat:"مراسلة المشرف",
@@ -4276,7 +4293,8 @@
       nHome:"होम", nCat:"श्रेणियाँ", nCart:"कार्ट", nAcc:"खाता",
       waStatus:"ऑनलाइन — आमतौर पर कुछ मिनटों में जवाब देता है",
       waBubble:"नमस्ते 👋 Kretek FX में आपका स्वागत है। सॉफ़्टवेयर लाइसेंस, सक्रियण या उत्पाद स्टॉक के बारे में प्रश्न? नीचे लिखें, मैं अपने आप जवाब दूँगा। एडमिन का WhatsApp नंबर चाहिए? यहाँ 'WhatsApp admin' लिखें।<small>एडमिन • अभी</small>",
-      waContact:"आप एडमिन से सीधे WhatsApp पर संपर्क कर सकते हैं — एडमिन 1: 0838-1128-7467, एडमिन 2: 0812-2063-0086, या ईमेल kretekfx@gmail.com — आमतौर पर कुछ ही मिनटों में जवाब मिलता है।",
+      waContact:"आप एडमिन से सीधे WhatsApp या नीचे दिए ईमेल से संपर्क कर सकते हैं — आमतौर पर कुछ ही मिनटों में जवाब मिलता है।",
+      waBtnA1:"एडमिन 1 से चैट करें", waBtnA2:"एडमिन 2 से चैट करें", waBtnEmail:"स्टोर ईमेल",
       waQ1:"कैसे खरीदें", waQ2:"कैसे भुगतान करें", waQ3:"लाइसेंस कैसे मिलेगा", waQ4:"मुख्य उत्पाद की कीमत", waQ5:"वारंटी",
       waPh:"एडमिन को संदेश लिखें…", waDirect:"या सीधे एडमिन से चैट करें:",
       scAll:"सभी सॉफ़्टवेयर", scMain:"मुख्य उत्पाद", scSec:"सुरक्षा", scInstant:"तुरंत डिलीवरी", scBest:"सबसे अधिक बिकने वाले", scVoucher:"स्टोर वाउचर", scActivate:"कैसे सक्रिय करें", scChat:"एडमिन से चैट",
@@ -4520,7 +4538,8 @@
       nHome:"Главная", nCat:"Категории", nCart:"Корзина", nAcc:"Аккаунт",
       waStatus:"Онлайн — обычно отвечает в течение нескольких минут",
       waBubble:"Здравствуйте 👋 Добро пожаловать в Kretek FX. Вопросы о лицензиях, активации или наличии товаров? Напишите ниже, я отвечу автоматически. Нужен номер WhatsApp администратора? Напишите здесь «WhatsApp admin».<small>Администратор • только что</small>",
-      waContact:"Связаться с администратором можно напрямую в WhatsApp: админ 1: 0838-1128-7467, админ 2: 0812-2063-0086, или по почте kretekfx@gmail.com — обычно отвечаем в течение нескольких минут.",
+      waContact:"Связаться с администратором можно напрямую в WhatsApp или по почте ниже — обычно отвечаем в течение нескольких минут.",
+      waBtnA1:"Написать админу 1", waBtnA2:"Написать админу 2", waBtnEmail:"Почта магазина",
       waQ1:"Как купить", waQ2:"Как оплатить", waQ3:"Как получить лицензию", waQ4:"Цена главного продукта", waQ5:"Гарантия",
       waPh:"Сообщение администратору…", waDirect:"Или напишите напрямую администратору:",
       scAll:"Все программы", scMain:"Главный продукт", scSec:"Безопасность", scInstant:"Мгновенная доставка", scBest:"Хиты продаж", scVoucher:"Ваучер магазина", scActivate:"Как активировать", scChat:"Чат с администратором",
@@ -4779,7 +4798,8 @@
         vocPh:"รหัสคูปอง",
         voucherChip:"VOUCHER TOKO — ใช้รหัส <b>HEMAT10</b> ในตะกร้า",
         waBubble:"สวัสดีครับ 👋 ยินดีต้อนรับสู่ Kretek FX ถามได้เลยนะครับ — เรื่องสินค้า ราคา วิธีชำระเงิน บัญชี หรือลิขสิทธิ์ ผมตอบอัตโนมัติครับ อยากได้เบอร์ WhatsApp แอดมินใช่ไหมครับ พิมพ์ 'WhatsApp admin' ที่นี่ได้เลยครับ<small>แอดมิน • เมื่อสักครู่</small>",
-        waContact:"แชตกับแอดมินโดยตรงได้ทาง WhatsApp แอดมิน 1: 0838-1128-7467 แอดมิน 2: 0812-2063-0086 หรืออีเมล kretekfx@gmail.com — โดยปกติตอบภายในไม่กี่นาทีครับ",
+        waContact:"แชตกับแอดมินโดยตรงได้ทาง WhatsApp หรืออีเมลด้านล่าง — โดยปกติตอบภายในไม่กี่นาทีครับ",
+        waBtnA1:"แชตแอดมิน 1", waBtnA2:"แชตแอดมิน 2", waBtnEmail:"อีเมลร้านค้า",
         waHint:"โปรดตรวจสอบให้แน่ใจว่าหมายเลขนี้ใช้งาน WhatsApp ได้ — การยืนยันคำสั่งซื้อจะส่งมาที่นี่",
         waStatus:"ออนไลน์ — ปกติจะตอบภายในไม่กี่นาที",
         err:{nameReq:"กรุณากรอกชื่อ-นามสกุล", emailReq:"กรุณากรอกอีเมล", emailBad:"รูปแบบอีเมลดูไม่ถูกต้อง — ตัวอย่าง: nama@email.com", waReq:"กรุณากรอกหมายเลขโทรศัพท์ / WhatsApp", waBad:"หมายเลข WhatsApp ดูไม่ถูกต้อง — ใช้รูปแบบ 08xxxxxxxxxx (10–14 หลัก)", formBad:"มีข้อมูลบางอย่างขาดหายไปหรือไม่ถูกต้อง — ตรวจสอบช่องที่ทำเครื่องหมายสีแดง"},
@@ -5035,7 +5055,8 @@
         vocPh:"Mã voucher",
         voucherChip:"VOUCHER CỬA HÀNG — dùng mã <b>HEMAT10</b> trong giỏ hàng",
         waBubble:"Xin chào 👋 Chào mừng đến với Kretek FX. Cứ hỏi ngay tại đây — về sản phẩm, giá cả, cách thanh toán, tài khoản ngân hàng hay bản quyền, tôi sẽ trả lời tự động. Muốn có số WhatsApp của admin? Chỉ cần gõ 'WhatsApp admin' ở đây.<small>Admin • vừa xong</small>",
-        waContact:"Bạn có thể liên hệ trực tiếp với admin qua WhatsApp Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, hoặc email kretekfx@gmail.com — thường trả lời trong vài phút.",
+        waContact:"Bạn có thể liên hệ trực tiếp với admin qua WhatsApp hoặc email bên dưới — thường trả lời trong vài phút.",
+        waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email cửa hàng",
         waHint:"Hãy đảm bảo số này đang dùng WhatsApp — xác nhận đơn hàng sẽ được gửi tới đây.",
         waStatus:"Trực tuyến — thường trả lời trong vài phút",
         err:{nameReq:"Vui lòng nhập họ tên đầy đủ.", emailReq:"Vui lòng nhập email.", emailBad:"Định dạng email có vẻ sai — ví dụ: ten@email.com", waReq:"Vui lòng nhập số điện thoại / WhatsApp.", waBad:"Số WhatsApp có vẻ không hợp lệ — dùng định dạng 08xxxxxxxxxx (10–14 chữ số).", formBad:"Một số thông tin còn thiếu hoặc sai định dạng — hãy kiểm tra các trường được đánh dấu đỏ."},
@@ -5291,7 +5312,8 @@
         vocPh:"Kupon kodu",
         voucherChip:"MAĞAZA KUPONU — sepette <b>HEMAT10</b> kodunu kullanın",
         waBubble:"Merhaba 👋 Kretek FX'e hoş geldiniz. Buradan hemen sorun — ürünler, fiyatlar, ödeme yöntemi, banka hesapları veya lisanslar hakkında, otomatik olarak yanıtlayacağım. Yöneticinin WhatsApp numarasını mı istiyorsunuz? Buraya 'WhatsApp admin' yazmanız yeterli.<small>Yönetici • az önce</small>",
-        waContact:"Yöneticiye doğrudan WhatsApp'tan ulaşabilirsiniz: Yönetici 1: 0838-1128-7467, Yönetici 2: 0812-2063-0086 veya e-posta kretekfx@gmail.com — genellikle birkaç dakika içinde yanıt veriyoruz.",
+        waContact:"Yöneticiye doğrudan aşağıdaki WhatsApp veya e-posta ile ulaşabilirsiniz — genellikle birkaç dakika içinde yanıt veriyoruz.",
+        waBtnA1:"Yönetici 1 ile sohbet", waBtnA2:"Yönetici 2 ile sohbet", waBtnEmail:"Mağaza e-postası",
         waHint:"Bu numaranın WhatsApp'ta aktif olduğundan emin olun — sipariş onayı buraya gönderilir.",
         waStatus:"Çevrimiçi — genellikle birkaç dakika içinde yanıt verir",
         err:{nameReq:"Lütfen ad soyad girin.", emailReq:"Lütfen e-posta girin.", emailBad:"E-posta biçimi yanlış görünüyor — örnek: ad@email.com", waReq:"Lütfen telefon / WhatsApp numarası girin.", waBad:"WhatsApp numarası geçerli görünmüyor — 08xxxxxxxxxx biçimini kullanın (10–14 hane).", formBad:"Bazı bilgiler eksik veya yanlış biçimde — kırmızı ile işaretlenmiş alanları kontrol edin."},
@@ -5547,7 +5569,8 @@
         vocPh:"Vouchercode",
         voucherChip:"WINKELVOUCHER — gebruik code <b>HEMAT10</b> in de winkelwagen",
         waBubble:"Hallo 👋 Welkom bij Kretek FX. Vraag het hier direct — over producten, prijzen, betaalwijze, bankrekeningen of licenties, ik antwoord automatisch. Wil je het WhatsApp-nummer van de beheerder? Typ hier gewoon 'WhatsApp admin'.<small>Beheerder • zojuist</small>",
-        waContact:"Je kunt direct contact opnemen met een beheerder via WhatsApp: Beheerder 1: 0838-1128-7467, Beheerder 2: 0812-2063-0086, of per e-mail kretekfx@gmail.com — meestal binnen een paar minuten antwoord.",
+        waContact:"Je kunt direct contact opnemen met een beheerder via WhatsApp of e-mail hieronder — meestal binnen een paar minuten antwoord.",
+        waBtnA1:"Chat Beheerder 1", waBtnA2:"Chat Beheerder 2", waBtnEmail:"Winkel-e-mail",
         waHint:"Zorg dat dit nummer actief is op WhatsApp — de orderbevestiging wordt hierheen gestuurd.",
         waStatus:"Online — reageert meestal binnen enkele minuten",
         err:{nameReq:"Vul je volledige naam in.", emailReq:"Vul je e-mailadres in.", emailBad:"Het e-mailformaat lijkt niet te kloppen — voorbeeld: naam@email.com", waReq:"Vul je telefoon- / WhatsApp-nummer in.", waBad:"Het WhatsApp-nummer lijkt niet geldig — gebruik het formaat 08xxxxxxxxxx (10–14 cijfers).", formBad:"Sommige gegevens ontbreken of hebben een verkeerd formaat — controleer de rood gemarkeerde velden."},
@@ -5803,7 +5826,8 @@
         vocPh:"Codice voucher",
         voucherChip:"VOUCHER DEL NEGOZIO — usa il codice <b>HEMAT10</b> nel carrello",
         waBubble:"Ciao 👋 Benvenuto su Kretek FX. Chiedi pure qui — su prodotti, prezzi, modalità di pagamento, conti bancari o licenze, e ti risponderò automaticamente. Vuoi il numero WhatsApp dell'amministratore? Scrivi qui «WhatsApp admin».<small>Admin • adesso</small>",
-        waContact:"Puoi contattare direttamente un amministratore via WhatsApp: Amministratore 1: 0838-1128-7467, Amministratore 2: 0812-2063-0086, o via email kretekfx@gmail.com — di solito rispondiamo entro pochi minuti.",
+        waContact:"Puoi contattare direttamente un amministratore via WhatsApp o via email qui sotto — di solito rispondiamo entro pochi minuti.",
+        waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email del negozio",
         waHint:"Assicurati che questo numero sia attivo su WhatsApp — la conferma dell'ordine verrà inviata qui.",
         waStatus:"Online — di solito risponde entro pochi minuti",
         err:{nameReq:"Inserisci il nome completo.", emailReq:"Inserisci l'email.", emailBad:"Il formato email sembra errato — esempio: nome@email.com", waReq:"Inserisci il numero di telefono / WhatsApp.", waBad:"Il numero WhatsApp non sembra valido — usa il formato 08xxxxxxxxxx (10–14 cifre).", formBad:"Alcuni dati mancano o sono nel formato sbagliato — controlla i campi evidenziati in rosso."},
@@ -6059,7 +6083,8 @@
         vocPh:"Voucher code",
         voucherChip:"VOUCHER NG TINDAHAN — gamitin ang code na <b>HEMAT10</b> sa cart",
         waBubble:"Hello 👋 Maligayang pagdating sa Kretek FX. Magtanong ka lang dito — tungkol sa produkto, presyo, paraan ng pagbabayad, bank account, o lisensya, at awtomatiko akong sasagot. Gusto mo ba ng WhatsApp number ng admin? I-type lang ang 'WhatsApp admin' dito.<small>Admin • ngayon lang</small>",
-        waContact:"Makakausap mo ang admin nang direkta sa WhatsApp Admin 1: 0838-1128-7467, Admin 2: 0812-2063-0086, o email kretekfx@gmail.com — karaniwang sumasagot kami sa loob ng ilang minuto.",
+        waContact:"Makakausap mo ang admin nang direkta sa WhatsApp o email sa ibaba — karaniwang sumasagot kami sa loob ng ilang minuto.",
+        waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email ng Tindahan",
         waHint:"Siguraduhing aktibo ang numerong ito sa WhatsApp — dito ipapadala ang kumpirmasyon ng order.",
         waStatus:"Online — karaniwang sumasagot sa loob ng ilang minuto",
         err:{nameReq:"Pakilagay ang buong pangalan.", emailReq:"Pakilagay ang email.", emailBad:"Mukhang mali ang format ng email — halimbawa: pangalan@email.com.", waReq:"Pakilagay ang numero ng telepono / WhatsApp.", waBad:"Mukhang hindi valid ang numero ng WhatsApp — gamitin ang format na 08xxxxxxxxxx (10–14 digit).", formBad:"May ilang detalyeng kulang o mali ang format — tingnan ang mga field na minarkahan ng pula."},
@@ -6764,6 +6789,16 @@
 
     /* ---------- Chat admin: tanya-jawab otomatis di dalam web ---------- */
     function botId(){ return state.lang==="id" || state.lang==="ms"; }
+    /* Tombol kontak admin di dalam balasan bot — href dari string tetap, BUKAN dari input user. */
+    function waContactBtns(){
+      var waSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.4-.7-2.9-1.2-4.7-4.1-4.9-4.3-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.4 1.8 2.2 1.2 1.1 2.3 1.5 2.6 1.6.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.2.5.3.6.4 0 .1 0 .7-.2 1.2z"/></svg>';
+      var mailSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg>';
+      return '<div class="wa-contact-btns">'
+        +'<a class="wa-contact-btn" href="https://wa.me/6283811287467" target="_blank" rel="noopener">'+waSvg+'<span>'+t("waBtnA1")+'<small>0838-1128-7467</small></span></a>'
+        +'<a class="wa-contact-btn" href="https://wa.me/6281220630086" target="_blank" rel="noopener">'+waSvg+'<span>'+t("waBtnA2")+'<small>0812-2063-0086</small></span></a>'
+        +'<a class="wa-contact-btn mail" href="mailto:kretekfx@gmail.com">'+mailSvg+'<span>'+t("waBtnEmail")+'<small>kretekfx@gmail.com</small></span></a>'
+        +'</div>';
+    }
     function botReply(q){
       var s=(q||"").toLowerCase();
       var id=botId();
@@ -6778,7 +6813,7 @@
                   : "Kretek FX's destination accounts:<br>"+lines+"<br>Use the one matching the method you picked at checkout — the exact total is shown on the order page.";
       }
       if(has("whatsapp","admin","hubungi","kontak","contact","email") || s.split(/[^a-z0-9]+/).indexOf("wa")>-1){
-        return t("waContact");
+        return t("waContact") + waContactBtns();
       }
       if(has("garansi","warranty","refund","ganti baru","jaminan")){
         return id ? "Ada garansi aktivasi <b>30 hari</b> kak. Kalau kode lisensinya gagal diaktivasi, admin bantu sampai beres atau lisensinya diganti baru. Semua lisensi di sini original & resmi."
@@ -6821,8 +6856,8 @@
         return id ? "Halo kak 👋 Ada yang bisa dibantu? Kakak bisa tanya soal <b>produk, harga, cara bayar, rekening tujuan, cara dapat lisensi</b>, atau <b>garansi</b> — tinggal ketik aja, atau pakai tombol pertanyaan cepat di bawah."
                   : "Hello 👋 How can I help? You can ask about <b>products, prices, how to pay, destination accounts, how to get your license</b>, or the <b>warranty</b> — just type, or use the quick question buttons below.";
       }
-      return id ? "Maaf kak, pertanyaan itu belum bisa saya jawab otomatis di sini 🙏 Biar dijawab langsung sama admin manusia, chat ke WhatsApp Admin 1 (<b>0838-1128-7467</b>) atau Admin 2 (<b>0812-2063-0086</b>) ya — biasanya dibalas dalam beberapa menit."
-                : "Sorry, I can't answer that automatically here 🙏 For a direct answer from a human admin, chat via WhatsApp Admin 1 (<b>0838-1128-7467</b>) or Admin 2 (<b>0812-2063-0086</b>) — they usually reply within a few minutes.";
+      return (id ? "Maaf kak, pertanyaan itu belum bisa saya jawab otomatis di sini 🙏 Biar dijawab langsung sama admin manusia, chat lewat tombol di bawah ya — biasanya dibalas dalam beberapa menit."
+                : "Sorry, I can't answer that automatically here 🙏 For a direct answer from a human admin, use the buttons below — they usually reply within a few minutes.") + waContactBtns();
     }
     function scrollWa(){ var b=document.getElementById("waBody"); if(b) b.scrollTop=b.scrollHeight; }
     function chatSend(text){
