@@ -125,9 +125,17 @@ function testi_product_keys(): array
 function testimonials_has_column(PDO $pdo, string $col): bool
 {
     try {
-        $st = $pdo->prepare("SHOW COLUMNS FROM testimonials LIKE ?");
+        // JANGAN pakai "SHOW COLUMNS ... LIKE ?" dengan placeholder:
+        // MariaDB live (12.3.4) menolak placeholder di SHOW (error 1064
+        // "near '?'" — terbukti via api/diag-testimonials.php 11 Des 2026).
+        // Akibatnya fungsi ini selalu false, lalu
+        // ensure_testimonials_columns() mencoba ADD COLUMN yang sudah ada
+        // (error 1060) dan SEMUA endpoint testimoni jadi HTTP 500.
+        // INFORMATION_SCHEMA menerima placeholder normal.
+        $st = $pdo->prepare("SELECT COUNT(*) AS n FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'testimonials' AND COLUMN_NAME = ?");
         $st->execute([$col]);
-        return $st->fetch() !== false;
+        $row = $st->fetch();
+        return $row !== false && (int) ($row['n'] ?? 0) > 0;
     } catch (Throwable $e) {
         return false;
     }
