@@ -127,8 +127,6 @@
   <p>Pesanan masuk, tandai Lunas, dan lisensi terkirim otomatis ke email pembeli. Token admin hanya tersimpan di tab browser ini (sessionStorage), tidak pernah tersimpan di server atau di halaman ini.</p>
 </header>
 <main>
-  <div id="msgBox"></div>
-
   <section class="card" id="tokenCard">
     <h2>1. Token Admin</h2>
     <p class="muted">Token ada di <code>api/config.php</code> di server (kunci <code>admin_token</code>). Tempel di sini — halaman ini tidak menyimpan token di mana pun selain tab browser ini.</p>
@@ -209,6 +207,25 @@
   </div>
 </div>
 
+<!-- Popup hasil aksi admin (fulfil / hapus / restore / diagnostik / token):
+     pengganti #msgBox + scroll ke atas. Isi diisi showMsg() lewat JS.
+     Gaya hitam-emas sama seperti popup hapus. -->
+<div class="del-modal" id="msgModal" aria-hidden="true">
+  <div class="del-backdrop" id="msgModalBackdrop"></div>
+  <div class="del-box" role="dialog" aria-modal="true" aria-labelledby="msgModalTitle">
+    <div class="del-head">
+      <div><h2 id="msgModalTitle">Berhasil</h2></div>
+      <button type="button" class="del-close" id="msgModalClose" aria-label="Tutup">&times;</button>
+    </div>
+    <div class="del-body">
+      <p class="muted" id="msgModalText" style="margin:0 0 16px;white-space:pre-line;color:#e8e6df;font-size:15px;line-height:1.55"></p>
+      <div class="del-actions">
+        <button type="button" class="btn" id="msgModalOk">OK</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <!-- Lightbox bukti pembayaran (satu modal global; isi ikut kartu yang diklik "Lihat") -->
 <div class="lightbox" id="proofLightbox" role="dialog" aria-modal="true" aria-labelledby="proofLightboxTitle">
   <div class="lightbox-box">
@@ -235,15 +252,34 @@ try{ /* pulihkan filter pill terakhir sebelum refresh (fallback: Semua) */
 var trashOrders = []; // pesanan di Sampah (semua status), diambil terpisah
 
 function el(id){ return document.getElementById(id); }
+/* Pesan hasil aksi admin (fulfil / hapus / restore / diagnostik / token)
+   tampil sebagai POPUP MODAL hitam-emas di tengah layar — halaman TIDAK
+   lagi lompat ke atas (dulu showMsg menulis ke #msgBox di atas halaman
+   lalu memanggil scroll ke atas). Judul ikut kind: ok = Berhasil,
+   warn = Perhatian, err = Gagal. Ditutup via tombol OK, ×, klik
+   backdrop, atau ESC. Isi pakai textContent (bukan innerHTML). */
 function showMsg(text, kind){
-  var box = el("msgBox");
-  box.innerHTML = "";
-  var div = document.createElement("div");
-  div.className = "msg " + (kind || "ok");
-  div.textContent = text;
-  box.appendChild(div);
-  window.scrollTo({top: 0, behavior: "smooth"});
+  var titles = {ok: "Berhasil", warn: "Perhatian", err: "Gagal"};
+  var colors = {ok: "#b6f0c8", warn: "#ffe1a1", err: "#ffc9c9"};
+  var k = kind || "ok";
+  var title = el("msgModalTitle");
+  title.textContent = titles[k] || "Berhasil";
+  title.style.color = colors[k] || "#b6f0c8";
+  el("msgModalText").textContent = text;
+  var m = el("msgModal");
+  m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+  el("msgModalOk").focus();
 }
+function closeMsgModal(){
+  var m = el("msgModal");
+  if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
+}
+el("msgModalOk").addEventListener("click", closeMsgModal);
+el("msgModalClose").addEventListener("click", closeMsgModal);
+el("msgModalBackdrop").addEventListener("click", closeMsgModal);
+document.addEventListener("keydown", function(e){
+  if(e.key === "Escape" && el("msgModal").classList.contains("open")) closeMsgModal();
+});
 function headers(){
   return {"Content-Type": "application/json", "X-Admin-Token": token};
 }
@@ -509,6 +545,43 @@ document.addEventListener("keydown", function(e){
   if(e.key === "Escape") closeProof();
 });
 
+/* Update SATU kartu pesanan di tempat setelah fulfil sukses — tanpa
+   render ulang daftar (posisi scroll tidak bergerak sama sekali). Pakai
+   data yang dikembalikan server (status + delivered_at). Mengembalikan
+   false bila ada yang gagal, supaya pemanggil bisa fallback ke
+   loadOrders() dengan scroll dikembalikan. */
+function updateCardAfterFulfill(card, data){
+  try {
+    card.setAttribute("data-status", data.status || "Lunas");
+    card.classList.add("paid");
+    var badge = card.querySelector(".order-top .badge");
+    if(badge){ badge.textContent = data.status || "Lunas"; badge.className = "badge paid"; }
+    var dts = card.querySelectorAll("dl dt");
+    for(var i = 0; i < dts.length; i++){
+      var dt = dts[i];
+      var dd = dt.nextElementSibling;
+      if(!dd) continue;
+      if(dt.textContent === "Dibuat" && data.delivered_at && dd.textContent.indexOf("Terkirim:") === -1){
+        dd.textContent = dd.textContent + " · Terkirim: " + data.delivered_at;
+      }
+      if(dt.textContent === "Pembayaran"){
+        dd.innerHTML = '<span style="color:#b6f0c8;font-weight:700">Lunas</span>';
+      }
+    }
+    return true;
+  } catch(e){
+    return false;
+  }
+}
+
+/* Fallback bila update kartu di tempat gagal: muat ulang semua pesanan
+   tapi kembalikan posisi scroll setelah render selesai (loadOrders()
+   mengembalikan promise yang resolve setelah render). */
+function loadOrdersKeepScroll(){
+  var y = window.scrollY || 0;
+  loadOrders().then(function(){ window.scrollTo(0, y); });
+}
+
 /* SATU tombol utama per kartu: Lunas + kirim lisensi & file via satu
    email (api/admin-fulfill-order.php). Tanpa dialog konfirmasi.
    Di-scope per kartu: hanya kartu ini yang dibaca/diubah. */
@@ -525,32 +598,55 @@ async function fulfillOrder(card){
   fd.append("product_key", productKey);
   if(file) fd.append("file", file);
   var t1 = btn.querySelector(".t1");
+  var t2 = btn.querySelector(".t2");
   var oldLabel = t1 ? t1.textContent : "";
+  var oldSub = t2 ? t2.textContent : "";
   btn.disabled = true;
   if(t1) t1.textContent = "Memproses…";
+  /* Jeda sebelum respons adalah waktu server mengirim email SMTP —
+     bukan lambatnya halaman. Tombol "Memproses…" sudah menunjukkan
+     klik diterima; jangan klik ulang. */
+  var okData = null;
+  var popupText = "";
+  var popupKind = "ok";
   try {
     var res = await fetch("api/admin-fulfill-order.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
     var data;
     try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP " + res.status + ")"}; }
     if(!res.ok || !data.ok){ throw new Error(data.message || ("Gagal menyelesaikan pesanan (HTTP " + res.status + ")")); }
+    okData = data;
     var extra = "";
     if(data.missing_licenses && data.missing_licenses.length){
       extra = "\n\nPERHATIAN: lisensi belum tersimpan untuk: " + data.missing_licenses.join(", ") +
         ". Pembeli sudah diberitahu lisensinya menyusul, dan owner sudah dikabari lewat email. Kirim lisensinya sebagai file lampiran dari kartu pesanan ini, lalu klik Kirim Ulang Lisensi & File.";
     }
     if(data.emailed === false){
-      showMsg((data.message || "Pesanan selesai.") + "\nEmail gagal dikirim — coba Kirim Ulang Lisensi & File." + extra, "warn");
+      popupText = (data.message || "Pesanan selesai.") + "\nEmail gagal dikirim — coba Kirim Ulang Lisensi & File." + extra;
+      popupKind = "warn";
     } else {
-      showMsg((data.message || "Berhasil.") + extra, data.missing_licenses && data.missing_licenses.length ? "warn" : "ok");
+      popupText = (data.message || "Berhasil.") + extra;
+      popupKind = data.missing_licenses && data.missing_licenses.length ? "warn" : "ok";
     }
-    loadOrders();
-    loadSendHistory();
   } catch(e){
-    showMsg("Gagal: " + e.message, "err");
+    popupText = "Gagal: " + e.message;
+    popupKind = "err";
   } finally {
     btn.disabled = false;
-    if(t1) t1.textContent = oldLabel;
+    /* Sukses: tombol berubah jadi "Kirim Ulang Lisensi & File" (bukan
+       kembali ke "Selesaikan Pesanan") — sesuai update kartu di bawah. */
+    if(t1) t1.textContent = okData ? "Kirim Ulang Lisensi & File" : oldLabel;
+    if(t2 && okData) t2.textContent = "Kirim ulang email lisensi & file ke pembeli ini";
+    if(t2 && !okData) t2.textContent = oldSub;
   }
+  if(okData){
+    /* Update HANYA kartu ini di tempat — tanpa render ulang semua
+       pesanan, jadi posisi scroll tidak bergerak sama sekali. */
+    if(!updateCardAfterFulfill(card, okData)){
+      loadOrdersKeepScroll(); /* fallback: reload semua tapi kembalikan scroll */
+    }
+    loadSendHistory();
+  }
+  showMsg(popupText, popupKind);
 }
 
 // Diagnostik email: memanggil api/mail-diag.php dan menampilkan JSON
