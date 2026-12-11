@@ -57,6 +57,23 @@
   .send-recip:last-child{border-bottom:0}
   .hist-item{padding:8px 0;border-bottom:1px solid #1e2436;font-size:16px}
   .hist-item:last-child{border-bottom:0}
+  /* Tombol aksi daftar testimoni: ikon kecil 28px (bukan tombol teks
+     full "Hapus Testimoni" / "Setujui" — terlalu makan tempat).
+     Yang tersisa hanya ikon ✓ (Setujui komentar); keterangan ada di
+     title/aria-label. Ikon hapus (×) DISEMBUNYIKAN sementara
+     11 Des 2026 — .testi-icon-btn.danger ikut dormant (dipakai lagi
+     bila tombol hapus dipasang kembali). */
+  .testi-icon-btn{width:28px;height:28px;flex:none;display:inline-flex;align-items:center;justify-content:center;padding:0;border:1px solid #3a4157;border-radius:6px;background:transparent;color:#e8e6df;font-size:15px;line-height:1;cursor:pointer;font-family:inherit}
+  .testi-icon-btn:hover{border-color:#d4af37;color:#d4af37}
+  .testi-icon-btn.danger:hover{border-color:#e5534b;color:#e5534b}
+  /* Header kartu testimoni: produk + tanggal (ikon × hapus di pojok
+     kanan-atas DISEMBUNYIKAN sementara 11 Des 2026). */
+  .testi-row-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+  .testi-row-head .muted{flex:1;min-width:0}
+  /* Satu komentar = satu baris ringkas: teks di kiri, ikon ✓/× di kanan. */
+  .testi-cmt-row{display:flex;align-items:flex-start;gap:8px;margin-top:8px}
+  .testi-cmt-body{flex:1;min-width:0}
+  .testi-cmt-actions{display:flex;gap:6px;flex:none}
   /* Riwayat pengiriman: kotaknya bisa di-scroll sendiri (maks 320px)
      supaya halaman tidak memanjang saat riwayat sudah banyak. */
   #sendHistoryList{max-height:320px;overflow-y:auto;padding-right:6px;scrollbar-width:thin}
@@ -169,9 +186,22 @@
   </section>
 
   <section class="card hidden" id="testiCard">
-    <h2>4. Testimoni Menunggu Persetujuan</h2>
-    <p class="muted">Testimoni asli dari pembeli (hanya order Lunas yang bisa mengirim). Yang disetujui baru tampil di homepage; yang ditolak tidak tampil. Nama + kode di bawah ini ASLI (untuk verifikasi) — di homepage keduanya disamarkan.</p>
-    <div id="testiPendingList"><p class="muted">Memuat testimoni…</p></div>
+    <h2>4. Tambah Testimoni</h2>
+    <p class="muted">Testimoni ditulis admin dari kata-kata asli pembeli (chat / order) — bukan karangan. Yang ditambahkan di sini langsung tampil di homepage.</p>
+    <form id="testiAddForm" novalidate>
+      <label for="testiAdmProduct">Produk *</label>
+      <select id="testiAdmProduct"></select>
+      <label for="testiAdmText">Testimoni *</label>
+      <textarea id="testiAdmText" rows="4" maxlength="500" placeholder="Tulis kata-kata asli pembeli di sini (10-500 karakter)…"></textarea>
+      <label for="testiAdmShots">Screenshot (opsional, maks 5)</label>
+      <input id="testiAdmShots" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+      <p class="muted" style="margin:4px 0 0">JPG / PNG / WebP, maks 2 MB per file, maks 5 screenshot per testimoni. Klik × pada thumbnail untuk menghapus sebelum simpan.</p>
+      <div id="testiAdmShotPreviews" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"></div>
+      <p class="muted" id="testiAdmErr" style="color:#f0b429"></p>
+      <div style="margin-top:10px"><button class="btn" type="submit">Tambah Testimoni</button></div>
+    </form>
+    <h3 style="margin-top:18px">Testimoni yang tampil di homepage</h3>
+    <div id="testiAdminList"><p class="muted">Memuat testimoni…</p></div>
   </section>
 
   <footer><a href="https://kretekfx.com/">← Kembali ke toko</a> · Admin Pesanan Kretek FX</footer>
@@ -367,15 +397,25 @@ function orderCardHtml(o, licensed, isTrash){
       (proofSize ? '<span class="fsize">' + esc(proofSize) + '</span>' : "") +
       '<button class="proof-view" type="button" data-proof-url="' + esc(o.proof_path) + '" data-proof-file="' + esc(proofName) + '" data-proof-size="' + esc(proofSize) + '">Lihat</button></span></dd>';
   }
+  /* Pesanan crypto USDT (BEP20): tampilkan jumlah USDT + hash transaksi
+     (link BscScan) supaya admin bisa verifikasi manual sebelum Lunas. */
+  var usdtTxt = (o.usdt_amount != null && String(o.payment || "").indexOf("USDT") > -1)
+    ? ' · ' + Number(o.usdt_amount).toLocaleString("en-US", {minimumFractionDigits: 2, maximumFractionDigits: 2}) + ' USDT' : "";
+  var txRow = "";
+  if(o.tx_hash){
+    var txShort = String(o.tx_hash).slice(0, 10) + '…' + String(o.tx_hash).slice(-8);
+    txRow = '<dt>Tx Hash</dt><dd><a href="https://bscscan.com/tx/' + esc(o.tx_hash) + '" target="_blank" rel="noopener" style="color:#d4af37">' + esc(txShort) + '</a> <span style="color:var(--text-2);font-size:13px">(BscScan)</span></dd>';
+  }
   var topHtml = '<div class="order-top"><code>' + esc(o.code) + '</code><span><span class="badge ' + (paid ? "paid" : (cancelled ? "cancelled" : "wait")) + '">' + esc(o.status) + '</span>' + proofBadge + '</span></div>';
   var dlHtml = '<dl>' +
     '<dt>Pembeli</dt><dd>' + esc(o.name) + ' — ' + esc(o.email) + ' — ' + esc(o.whatsapp) + '</dd>' +
     '<dt>ID Member</dt><dd>' + (o.customer_id ? esc(memberIdFmt(o.customer_id)) : 'Tamu') + '</dd>' +
-    '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + '</dd>' +
+    '<dt>Total</dt><dd>' + esc(fmtTotal(o)) + ' · ' + esc(o.payment || "") + esc(usdtTxt) + '</dd>' +
     '<dt>Dibuat</dt><dd>' + esc(o.created_at || "") + (o.delivered_at ? ' · Terkirim: ' + esc(o.delivered_at) : "") + '</dd>' +
     '<dt>Jenis Barang</dt><dd>' + itemsText + '</dd>' +
     '<dt>Pembayaran</dt><dd>' + payText + '</dd>' +
     proofRow +
+    txRow +
     trashRow +
     '</dl>';
   if(isTrash){
@@ -529,49 +569,240 @@ async function loadSendHistory(){
   }
 }
 
-/* Testimoni menunggu persetujuan: daftar pending dari
-   api/admin-testimonials.php, tombol Setujui / Tolak per item.
-   Yang disetujui baru tampil di homepage. Nama + kode di sini ASLI
-   (untuk verifikasi admin); di homepage keduanya disamarkan. */
+/* Testimoni admin-authored: admin menulis dari kata-kata asli
+   pembeli (chat/order). Yang ditambahkan langsung berstatus
+   approved dan tampil di homepage. Form HANYA mengumpulkan
+   produk + teks + screenshot (maks 5 file gambar JPG/PNG/WebP,
+   maks 2 MB per file, dikirim sebagai multipart FormData).
+   Nama, rating, kode pesanan, dan jenis produk TIDAK lagi
+   dikumpulkan (dipangkas 11 Des 2026). Komentar customer tampil
+   di bawah testimoni masing-masing: yang pending dengan ikon
+   ✓ (Setujui) saja — tombol hapus (× testimoni / komentar /
+   screenshot) DISEMBUNYIKAN sementara 11 Des 2026 atas perintah
+   user ("gausah ada fitur penghapus dulu, serasa ga simpel").
+   Endpoint + fungsi hapus tetap ada (dormant, tidak dipakai UI)
+   supaya nanti tinggal pasang tombol lagi; komentar yang tidak
+   disetujui tetap pending (tidak tampil). */
+/* Produk untuk select testimoni (hanya label; jenis produk / varian,
+   nama pembeli, rating, dan kode pesanan TIDAK lagi dikumpulkan —
+   dipangkas 11 Des 2026 atas perintah user). */
+var ADMIN_TESTI_PRODUCTS = {
+  phantomtrading: {label: "PhantomTrading"},
+  shieldguard: {label: "ShieldGuard"},
+  clipforge: {label: "ClipForge"},
+  pixelcraft: {label: "PixelCraft"},
+  codeide: {label: "CodeIDE Pro"}
+};
+function testiProductLabel(key){
+  var p = ADMIN_TESTI_PRODUCTS[key];
+  return p ? p.label : key;
+}
+function fillTestiProducts(){
+  var sel = el("testiAdmProduct");
+  if(!sel) return;
+  sel.innerHTML = Object.keys(ADMIN_TESTI_PRODUCTS).map(function(k){
+    return '<option value="' + k + '">' + esc(ADMIN_TESTI_PRODUCTS[k].label) + '</option>';
+  }).join("");
+  sel.value = "phantomtrading";
+}
+/* Screenshot yang dipilih (belum dikirim): array File, maks 5. */
+var testiShotFiles = [];
+function renderTestiShotPreviews(){
+  var box = el("testiAdmShotPreviews");
+  if(!box) return;
+  box.innerHTML = testiShotFiles.map(function(f, i){
+    var url = URL.createObjectURL(f);
+    return '<span style="position:relative;display:inline-block"><img src="' + url + '" alt="Screenshot ' + (i + 1) + '" style="width:72px;height:72px;object-fit:cover;border-radius:8px;border:1px solid #3a4157;display:block">'
+      + '<button type="button" data-shot-remove="' + i + '" aria-label="Hapus screenshot ' + (i + 1) + '" style="position:absolute;top:-7px;right:-7px;width:22px;height:22px;border-radius:50%;border:1px solid #3a4157;background:#10131d;color:#e8e6df;cursor:pointer;font-size:13px;line-height:1">&times;</button></span>';
+  }).join("");
+  box.querySelectorAll("[data-shot-remove]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      testiShotFiles.splice(parseInt(btn.getAttribute("data-shot-remove"), 10), 1);
+      renderTestiShotPreviews();
+    });
+  });
+}
+el("testiAdmShots").addEventListener("change", function(ev){
+  var err = el("testiAdmErr");
+  if(err) err.textContent = "";
+  var files = Array.prototype.slice.call(ev.target.files || []);
+  var bad = null;
+  files.forEach(function(f){
+    if(bad) return;
+    if(testiShotFiles.length >= 5){ bad = "Maksimal 5 screenshot per testimoni."; return; }
+    if(["image/jpeg", "image/png", "image/webp"].indexOf(f.type) === -1){ bad = "Screenshot harus berupa gambar (JPG, PNG, atau WebP)."; return; }
+    if(f.size > 2 * 1024 * 1024){ bad = "Ukuran tiap screenshot maksimal 2 MB."; return; }
+    testiShotFiles.push(f);
+  });
+  if(bad && err) err.textContent = bad;
+  ev.target.value = "";
+  renderTestiShotPreviews();
+});
 async function loadTestimonials(){
-  var box = el("testiPendingList");
+  var box = el("testiAdminList");
   try {
-    var data = await api("api/admin-testimonials.php?status=pending", {headers: headers()});
+    var data = await api("api/admin-testimonials.php", {headers: headers()});
     var rows = data.testimonials || [];
-    var counts = data.counts || {};
     if(!rows.length){
-      box.innerHTML = '<p class="muted">Tidak ada testimoni menunggu persetujuan.' + (counts.approved ? ' Sudah disetujui: ' + counts.approved + '.' : '') + '</p>';
+      box.innerHTML = '<p class="muted">Belum ada testimoni yang tampil di homepage.</p>';
       return;
     }
     box.innerHTML = rows.map(function(r){
-      var stars = "";
-      for(var i = 0; i < 5; i++) stars += (i < r.rating) ? "★" : "☆";
-      return '<div class="hist-item"><div style="color:#d4af37;letter-spacing:2px">' + stars + '</div>'
+      /* Thumbnail screenshot tersimpan (tombol × hapus per gambar
+         DISEMBUNYIKAN sementara 11 Des 2026 — endpoint delete_image
+         tetap ada, dormant). */
+      var thumbs = (r.images || []).map(function(im){
+        var u = (typeof im === "string") ? im : (im.path || "");
+        return '<span style="display:inline-block"><img src="' + esc(u) + '" alt="Screenshot testimoni" style="width:64px;height:64px;object-fit:cover;border-radius:8px;border:1px solid #3a4157;margin:6px 6px 0 0"></span>';
+      }).join("");
+      var pending = (r.comments || []).filter(function(c){ return c.status === "pending"; });
+      var approved = (r.comments || []).filter(function(c){ return c.status === "approved"; });
+      var commentsHtml = '<div style="margin-top:10px;border-top:1px solid #2a2f3a;padding-top:8px">'
+        + '<b style="font-size:14px">Komentar customer (' + approved.length + ' disetujui, ' + pending.length + ' menunggu)</b>';
+      if(pending.length){
+        commentsHtml += pending.map(function(c){
+          return '<div class="testi-cmt-row"><div class="testi-cmt-body"><span class="muted">' + esc(c.name) + ' · ' + esc(c.created_at || "") + '</span><br>“' + esc(c.text) + '”</div>'
+            + '<div class="testi-cmt-actions"><button class="testi-icon-btn" data-comment-approve="' + c.id + '" type="button" title="Setujui komentar" aria-label="Setujui komentar">&check;</button></div></div>';
+        }).join("");
+      }
+      if(approved.length){
+        commentsHtml += approved.map(function(c){
+          return '<div class="testi-cmt-row"><div class="testi-cmt-body"><span class="muted">' + esc(c.name) + ' · ' + esc(c.created_at || "") + ' · Disetujui</span><br>“' + esc(c.text) + '”</div></div>';
+        }).join("");
+      }
+      if(!pending.length && !approved.length){
+        commentsHtml += '<p class="muted" style="margin:6px 0 0">Tidak ada komentar.</p>';
+      }
+      commentsHtml += '</div>';
+      return '<div class="hist-item">'
+        + '<div class="testi-row-head"><span class="muted">' + esc(testiProductLabel(r.product)) + ' · ' + esc(r.created_at || "") + '</span></div>'
         + '<div style="margin:4px 0">“' + esc(r.text) + '”</div>'
-        + '<span class="muted">' + esc(r.customer_name) + ' · ' + esc(r.order_code) + ' · ' + esc(r.created_at || "") + '</span>'
-        + '<div class="actions" style="margin-top:8px"><button class="btn btn-sm" data-testi-approve="' + r.id + '" type="button">Setujui</button>'
-        + '<button class="btn btn-outline btn-sm" data-testi-reject="' + r.id + '" type="button">Tolak</button></div></div>';
+        + (thumbs ? '<div>' + thumbs + '</div>' : '')
+        + commentsHtml
+        + '</div>';
     }).join("");
-    box.querySelectorAll("[data-testi-approve]").forEach(function(btn){
-      btn.addEventListener("click", function(){ reviewTestimonial(btn.getAttribute("data-testi-approve"), "approve"); });
-    });
-    box.querySelectorAll("[data-testi-reject]").forEach(function(btn){
-      btn.addEventListener("click", function(){ reviewTestimonial(btn.getAttribute("data-testi-reject"), "reject"); });
+    /* Wiring tombol hapus (atribut data-* hapus testimoni / komentar /
+       screenshot) DIHAPUS sementara 11 Des 2026 — tombolnya
+       tidak dirender lagi; fungsi + endpoint hapus tetap ada (dormant),
+       jadi nanti tinggal pasang tombol + wiring ini lagi. */
+    box.querySelectorAll("[data-comment-approve]").forEach(function(btn){
+      btn.addEventListener("click", function(){ approveTestiComment(btn.getAttribute("data-comment-approve")); });
     });
   } catch(e){
     box.innerHTML = '<p class="muted">Testimoni gagal dimuat: ' + esc(e.message) + '</p>';
   }
 }
-async function reviewTestimonial(id, action){
+async function addTestimonial(ev){
+  if(ev) ev.preventDefault();
+  var err = el("testiAdmErr");
+  var text = el("testiAdmText").value.trim();
+  var product = el("testiAdmProduct").value;
+  if(err) err.textContent = "";
+  if(!text || text.length < 10 || text.length > 500){
+    if(err) err.textContent = "Periksa lagi: isi testimoni (10-500 karakter).";
+    return;
+  }
+  if(testiShotFiles.length > 5){
+    if(err) err.textContent = "Maksimal 5 screenshot per testimoni.";
+    return;
+  }
+  try {
+    /* Multipart FormData (bukan JSON) karena ada file screenshot.
+       Jangan set Content-Type — browser yang mengisi boundary-nya. */
+    var fd = new FormData();
+    fd.append("action", "add");
+    fd.append("text", text);
+    fd.append("product", product);
+    testiShotFiles.forEach(function(f){ fd.append("screenshots[]", f); });
+    var res = await fetch("api/admin-testimonials.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
+    var data;
+    try { data = await res.json(); } catch(e){ data = {ok:false, message:"Respons server bukan JSON (HTTP "+res.status+")"}; }
+    if(!res.ok || !data.ok) throw new Error(data.message || ("Gagal menyimpan testimoni (HTTP " + res.status + ")"));
+    showMsg(data.message || "Testimoni ditambahkan dan sekarang tampil di homepage.", "ok");
+    el("testiAddForm").reset();
+    fillTestiProducts();
+    testiShotFiles = [];
+    renderTestiShotPreviews();
+    loadTestimonials();
+  } catch(e){
+    if(err) err.textContent = "Gagal: " + e.message;
+  }
+}
+async function deleteTestimonial(id){
   try {
     var data = await api("api/admin-testimonials.php", {method: "POST", headers: headers(),
-      body: JSON.stringify({id: parseInt(id, 10), action: action})});
-    showMsg(data.message || "Berhasil.", "ok");
+      body: JSON.stringify({action: "delete", id: parseInt(id, 10)})});
+    showMsg(data.message || "Testimoni dihapus.", "ok");
     loadTestimonials();
   } catch(e){
     showMsg("Gagal: " + e.message, "err");
   }
 }
+async function approveTestiComment(id){
+  try {
+    var data = await api("api/admin-testimonials.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({action: "approve_comment", id: parseInt(id, 10)})});
+    showMsg(data.message || "Komentar disetujui.", "ok");
+    loadTestimonials();
+  } catch(e){
+    showMsg("Gagal: " + e.message, "err");
+  }
+}
+async function deleteTestiComment(id){
+  try {
+    var data = await api("api/admin-testimonials.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({action: "delete_comment", id: parseInt(id, 10)})});
+    showMsg(data.message || "Komentar dihapus.", "ok");
+    loadTestimonials();
+  } catch(e){
+    showMsg("Gagal: " + e.message, "err");
+  }
+}
+async function deleteTestiImage(tid, imageId){
+  try {
+    var data = await api("api/admin-testimonials.php", {method: "POST", headers: headers(),
+      body: JSON.stringify({action: "delete_image", testimonial_id: parseInt(tid, 10), image_id: parseInt(imageId, 10)})});
+    showMsg(data.message || "Screenshot dihapus.", "ok");
+    loadTestimonials();
+  } catch(e){
+    showMsg("Gagal: " + e.message, "err");
+  }
+}
+/* Konfirmasi hapus testimoni / komentar / screenshot — DORMANT
+   11 Des 2026: tombol hapus di daftar admin disembunyikan dulu,
+   jadi tidak ada UI yang membuka modal ini untuk testimoni.
+   Fungsi + endpoint hapus tetap ada supaya nanti tinggal pasang
+   tombol lagi. Memakai modal #delModal yang sama dengan hapus
+   pesanan. TANPA klik "Ya" di modal, TIDAK ADA penghapusan yang
+   jalan. */
+var testiDelPending = null;
+function openTestiDeleteConfirm(kind, id, extra){
+  var titles = {
+    testimonial: ["Hapus testimoni?", "Testimoni ini akan dihapus permanen dari homepage (beserta semua screenshot dan komentarnya).", "Tindakan ini tidak bisa dibatalkan.", "Ya, Hapus Testimoni"],
+    comment: ["Hapus komentar?", "Komentar customer ini akan dihapus permanen.", "Tindakan ini tidak bisa dibatalkan.", "Ya, Hapus Komentar"],
+    image: ["Hapus screenshot?", "Satu screenshot ini akan dihapus permanen dari testimoni (file ikut terhapus dari server). Testimoni tetap tampil tanpa screenshot ini.", "Testimoni tanpa screenshot tetap valid.", "Ya, Hapus Screenshot"]
+  };
+  var cfg = titles[kind];
+  if(!cfg) return;
+  testiDelPending = {kind: kind, id: parseInt(id, 10), imageId: extra ? parseInt(extra, 10) : 0};
+  el("delTitle").textContent = cfg[0];
+  el("delMsg").textContent = cfg[1];
+  el("delBodyText").textContent = cfg[2];
+  el("delYes").textContent = cfg[3];
+  var m = el("delModal");
+  m.classList.add("open"); m.setAttribute("aria-hidden", "false");
+  el("delNo").focus();
+}
+async function confirmTestiDeleteYes(){
+  var p = testiDelPending; if(!p) return;
+  testiDelPending = null;
+  closeDeleteConfirm();
+  if(p.kind === "testimonial") await deleteTestimonial(p.id);
+  else if(p.kind === "comment") await deleteTestiComment(p.id);
+  else if(p.kind === "image") await deleteTestiImage(p.id, p.imageId);
+}
+fillTestiProducts();
+el("testiAddForm").addEventListener("submit", addTestimonial);
 
 /* Lightbox bukti pembayaran (satu modal global; isi ikut kartu yang
    diklik "Lihat"). */
@@ -747,8 +978,12 @@ function closeDeleteConfirm(){
   var m = el("delModal");
   if(m){ m.classList.remove("open"); m.setAttribute("aria-hidden", "true"); }
   delPending = null;
+  testiDelPending = null;
 }
 async function confirmDeleteYes(){
+  /* Hapus testimoni/komentar/screenshot memakai modal yang sama:
+     bila yang menunggu adalah aksi testimoni, teruskan ke sana. */
+  if(typeof testiDelPending !== "undefined" && testiDelPending){ confirmTestiDeleteYes(); return; }
   var code = delPending; if(!code) return;
   var btn = el("delYes");
   closeDeleteConfirm();
@@ -769,7 +1004,7 @@ el("delBackdrop").addEventListener("click", closeDeleteConfirm);
 el("delNo").addEventListener("click", closeDeleteConfirm);
 el("delYes").addEventListener("click", confirmDeleteYes);
 document.addEventListener("keydown", function(e){
-  if(e.key === "Escape" && delPending){ closeDeleteConfirm(); }
+  if(e.key === "Escape" && (delPending || (typeof testiDelPending !== "undefined" && testiDelPending))){ closeDeleteConfirm(); }
 });
 
 /* Pulihkan pesanan dari Sampah (tanpa konfirmasi — tidak merusak). */
