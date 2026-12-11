@@ -66,15 +66,46 @@ if (!$customerId) {
 }
 
 $itemsJson = json_encode(array_values($items), JSON_UNESCAPED_UNICODE);
+
+// Jumlah USDT untuk pesanan crypto: dikirim frontend (total USD keranjang,
+// 1 USDT ≈ 1 USD). Server hanya menerima angka wajar; bila tidak ada
+// dan mata uangnya USD, pakai total sebagai fallback. Bukan crypto ->
+// tetap NULL.
+$usdtAmount = null;
+if (kfx_is_crypto_payment($payment)) {
+    require __DIR__ . '/license-lib.php';
+    ensure_orders_usdt_amount_column($pdo);
+    $u = $data['usdt_amount'] ?? null;
+    if (is_numeric($u)) {
+        $u = round((float) $u, 2);
+        if ($u > 0 && $u <= 1000000) {
+            $usdtAmount = $u;
+        }
+    }
+    if ($usdtAmount === null && $currency === 'USD') {
+        $usdtAmount = (float) $total;
+    }
+}
+$insertOrder = function (string $code) use ($pdo, $customerId, $name, $email, $wa, $itemsJson, $total, $currency, $payment, $usdtAmount): void {
+    $cols = '(customer_id, code, name, email, whatsapp, items, total, currency, payment, status';
+    $ph = '?, ?, ?, ?, ?, ?, ?, ?, ?, ?';
+    $vals = [$customerId, $code, $name, $email, clean_wa($wa), $itemsJson, $total, $currency, mb_substr($payment, 0, 60), 'Menunggu Pembayaran'];
+    if ($usdtAmount !== null) {
+        $cols .= ', usdt_amount';
+        $ph .= ', ?';
+        $vals[] = $usdtAmount;
+    }
+    $cols .= ')';
+    $st = $pdo->prepare("INSERT INTO orders $cols VALUES ($ph)");
+    $st->execute($vals);
+};
 try {
-    $st = $pdo->prepare('INSERT INTO orders (customer_id, code, name, email, whatsapp, items, total, currency, payment, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-    $st->execute([$customerId, $code, $name, $email, clean_wa($wa), $itemsJson, $total, $currency, mb_substr($payment, 0, 60), 'Menunggu Pembayaran']);
+    $insertOrder($code);
 } catch (PDOException $e) {
     // Kode pesanan bentrok (sangat jarang): coba sekali dengan kode baru.
     if (($e->errorInfo[1] ?? 0) === 1062) {
         $code = 'TK-' . random_int(100000, 999999);
-        $st = $pdo->prepare('INSERT INTO orders (customer_id, code, name, email, whatsapp, items, total, currency, payment, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)');
-        $st->execute([$customerId, $code, $name, $email, clean_wa($wa), $itemsJson, $total, $currency, mb_substr($payment, 0, 60), 'Menunggu Pembayaran']);
+        $insertOrder($code);
     } else {
         throw $e;
     }
@@ -97,7 +128,7 @@ try {
 // Email konfirmasi ke pembeli (kode pesanan, rekening, cara bayar).
 // Sama: gagal kirim tidak boleh menggagalkan pesanan.
 try {
-    notify_buyer_order_received($code, $name, $email, $items, $total, $currency, mb_substr($payment, 0, 60));
+    notify_buyer_order_received($code, $name, $email, $items, $total, $currency, mb_substr($payment, 0, 60), $usdtAmount);
 } catch (Throwable $e) {
     error_log('KretekFX notify buyer failed for ' . $code . ': ' . $e->getMessage());
 }
