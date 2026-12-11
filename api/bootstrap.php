@@ -240,7 +240,7 @@ function notify_owner_new_order(string $code, string $name, string $email, strin
  * berisi lisensi, kode lisensi, link download, atau lampiran apa pun.
  * Gagal kirim TIDAK boleh menggagalkan pesanan — caller wajib membungkus
  * dengan try/catch dan mengabaikan hasil false. */
-function notify_buyer_order_received(string $code, string $name, string $email, array $items, int $total, string $currency, string $payment): bool
+function notify_buyer_order_received(string $code, string $name, string $email, array $items, int $total, string $currency, string $payment, ?float $usdtAmount = null): bool
 {
     global $config;
     if (!valid_email($email)) {
@@ -259,6 +259,18 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     }
     $totalFmt = $fmtMoney($total);
     $pm = kfx_payment_for($payment);
+    // Pesanan crypto USDT (BEP20): TIDAK tampilkan detail bank sama
+    // sekali — gantinya alamat USDT + QR + jaringan + kontrak token +
+    // peringatan jaringan. Jumlah USDT = total USD (1 USDT ≈ 1 USD).
+    $isCrypto = kfx_is_crypto_payment($payment);
+    $usdtTxt = null;
+    if ($isCrypto) {
+        if ($usdtAmount !== null) {
+            $usdtTxt = number_format($usdtAmount, 2, '.', ',') . ' USDT';
+        } elseif ($currency === 'USD') {
+            $usdtTxt = number_format($total, 2, '.', ',') . ' USDT';
+        }
+    }
     // MENURUN / vertikal (permintaan user 10 Des 2026): satu info per
     // baris, tiap baris pendek — JANGAN ada baris panjang yang
     // menggabungkan kode + total + rekening sekaligus. Nomor rekening
@@ -271,7 +283,17 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     $orderBlock = "Order $code\n"
         . "Payment: $payment\n"
         . "Total due: $totalFmt\n";
-    if ($pm) {
+    if ($isCrypto) {
+        $crypto = kfx_crypto_usdt();
+        $rekening = $orderBlock
+            . ($usdtTxt !== null ? 'Amount to send: ' . $usdtTxt . ' (≈ ' . $totalFmt . ")\n" : '')
+            . "Pay to: USDT (BEP20) — BNB Chain (BEP20)\n"
+            . $crypto['address'] . "\n"
+            . 'QR code: ' . $crypto['qr_url'] . "\n"
+            . "Network: BNB Chain (BEP20)\n"
+            . 'Token contract: ' . $crypto['contract'] . "\n"
+            . "Only send USDT on the BNB Chain (BEP20) network. Sending another token or using another network may cause permanent loss of funds.\n";
+    } elseif ($pm) {
         $rekening = $orderBlock . 'Pay to: ' . $pm['bank'] . ' (' . $pm['holder'] . ")\n" . $pm['account'] . "\n";
     } else {
         $fbAccounts = [];
@@ -298,16 +320,22 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     $subject = $singleProduct !== null
         ? 'Your ' . $singleProduct . ' order has been received — Kretek FX ' . $code
         : 'Your order has been received — Kretek FX ' . $code;
+    $howToPay = $isCrypto
+        ? "How to pay:\n"
+            . '1. Send exactly ' . ($usdtTxt ?? $totalFmt) . ' USDT (BEP20) to the address above.' . "\n"
+            . "2. Please include order code $code in the memo / note if your wallet supports it.\n"
+            . "3. Payment deadline: within 24 hours of placing the order.\n\n"
+        : "How to pay:\n"
+            . "1. Transfer exactly $totalFmt using the bank details above.\n"
+            . "2. Please include order code $code in the transfer note / description.\n"
+            . "3. Payment deadline: within 24 hours of placing the order.\n\n";
     $text = "Dear $name,\n\n"
         . ($singleProduct !== null
             ? "Thank you for ordering $singleProduct from Kretek FX. Your order has been received and is awaiting payment.\n\n"
             : "Thank you for your order with Kretek FX. Your order has been received and is awaiting payment.\n\n")
         . $rekening . "\n"
         . "Order summary:\n" . implode("\n", $lines) . "\n\n"
-        . "How to pay:\n"
-        . "1. Transfer exactly $totalFmt using the bank details above.\n"
-        . "2. Please include order code $code in the transfer note / description.\n"
-        . "3. Payment deadline: within 24 hours of placing the order.\n\n"
+        . $howToPay
         . "Once your payment is confirmed, we will send your license to this email address. "
         . "If you have any questions, please contact us on WhatsApp at 0812-2063-0086 (https://wa.me/6281220630086).\n\n"
         . "Best regards,\nKretek FX Team\n" . ($config['site_url'] ?? 'https://kretekfx.com')
@@ -323,6 +351,17 @@ function notify_buyer_order_received(string $code, string $name, string $email, 
     foreach (kfx_payments() as $a) {
         foreach (['bank', 'account', 'holder'] as $k) {
             $e = mail_escape((string) ($a[$k] ?? ''));
+            if ($e !== '') {
+                $htmlBody = str_replace($e, '<strong>' . $e . '</strong>', $htmlBody);
+            }
+        }
+    }
+    // Pesanan crypto: tebalkan alamat USDT, kontrak token, dan label
+    // jaringan (tidak ada rekening bank di email ini).
+    if ($isCrypto) {
+        $crypto = kfx_crypto_usdt();
+        foreach ([$crypto['address'], $crypto['contract'], 'USDT (BEP20)', 'BNB Chain (BEP20)'] as $v) {
+            $e = mail_escape($v);
             if ($e !== '') {
                 $htmlBody = str_replace($e, '<strong>' . $e . '</strong>', $htmlBody);
             }
