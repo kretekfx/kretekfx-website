@@ -417,17 +417,21 @@
       .banner-slot p{margin:0;color:var(--text-2);max-width:62ch;margin-inline:auto}
       .banner-slot .slot-tag{display:inline-block;background:var(--surface);border:1px solid var(--border);border-radius:20px;
         padding:3px 12px;font-size:11.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:10px}
-      .featured{display:grid;grid-template-columns:1fr 1.15fr;gap:0;overflow:hidden;border-radius:8px;border:1px solid var(--border);background:var(--surface)}
-      .featured .f-thumb{min-height:300px;display:flex;align-items:center;justify-content:center;position:relative}
+      .featured{display:grid;grid-template-columns:1fr 1.15fr;gap:0;overflow:hidden;border-radius:16px;border:1px solid var(--border);background:var(--surface);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+      .featured .f-thumb{min-height:340px;display:flex;align-items:center;justify-content:center;position:relative}
       .featured .f-thumb svg{width:42%;height:42%}
-      .featured .f-body{padding:22px}
-      .featured .f-body h3{font-size:22px;line-height:1.3;margin:8px 0}
+      .featured .f-body{padding:44px 48px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+      .featured .f-body h3{font-size:28px;line-height:1.25;letter-spacing:-.015em;font-weight:800;margin:16px 0 18px}
       .featured .f-body p{color:var(--text-2);margin:0 0 14px}
-      .tag-main{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.07em;padding:4px 10px;border-radius:4px;text-transform:uppercase}
-      .f-price{font-size:28px;font-weight:800;color:var(--accent)}
+      .featured .f-body p.f-teaser{font-size:19px;line-height:1.65;font-weight:400;color:#d8d0ba;max-width:36ch;margin:0 0 30px}
+      .f-divider{width:64px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--accent),transparent);margin:0 0 26px}
+      .tag-main{display:inline-block;background:var(--accent);color:#fff;font-size:11px;font-weight:800;letter-spacing:.14em;padding:6px 14px;border-radius:999px;text-transform:uppercase}
+      .f-price{font-size:34px;font-weight:800;color:var(--accent);letter-spacing:-.01em;line-height:1.1}
       .f-price-old{color:var(--muted);text-decoration:line-through;margin-left:8px}
-      .f-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
-      @media(max-width:640px){.featured{grid-template-columns:1fr}.featured .f-thumb{min-height:200px}}
+      .featured .rate-note{margin-top:10px;font-size:12.5px}
+      .f-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+      .f-actions .btn{padding:0 30px;min-height:3.2rem;border-radius:999px;font-size:15px;letter-spacing:.01em}
+      @media(max-width:640px){.featured{grid-template-columns:1fr}.featured .f-thumb{min-height:220px}.featured .f-body{padding:30px 26px 34px}.featured .f-body h3{font-size:24px;margin:14px 0 14px}.featured .f-body p.f-teaser{font-size:17.5px;margin-bottom:24px}.f-divider{margin-bottom:20px}.f-price{font-size:30px}.f-actions{margin-top:24px;width:100%}.f-actions .btn{flex:1;padding:0 16px}}
 
       /* ---------- WhatsApp floating chat (pinggir) ---------- */
       .wa-edge{position:fixed;right:0;top:52%;transform:translateY(-50%);z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
@@ -6313,6 +6317,34 @@
         base[l] = Object.assign({}, base[l]||{}, PROD_EXT[pid][l]);
       });
     });
+    /* ---- Teaser kartu Produk Utama di homepage (19 bahasa) ----
+       Intisari singkat biar pengunjung penasaran dan klik Lihat
+       Detail; deskripsi lengkap tetap di halaman detail (prodDesc).
+       Hanya produk utama (id 1) yang punya teaser; produk lain
+       fallback ke deskripsi biasa lewat prodTeaser(). */
+    var PROD_TEASER = {
+      1:{
+        id:"Selisih harga antar broker, dieksekusi otomatis sesuai aturanmu. Lisensi lifetime — sekali bayar.",
+        en:"Price gaps between brokers, executed automatically by your rules. Lifetime license — pay once.",
+        ms:"Perbezaan harga antara broker, dilaksanakan secara automatik mengikut peraturan anda. Lesen seumur hidup — bayar sekali.",
+        zh:"各经纪商之间的价差，按您的规则自动执行。终身授权 — 一次付费。",
+        ja:"ブローカー間の価格差を、あなたのルールで自動実行。ライフタイムライセンス — 一回払い。",
+        ko:"브로커 간 가격 차이를 당신의 규칙대로 자동 실행. 평생 라이선스 — 한 번만 결제.",
+        es:"Diferencias de precio entre brókers, ejecutadas automáticamente según tus reglas. Licencia de por vida — paga una vez.",
+        fr:"Écarts de prix entre courtiers, exécutés automatiquement selon vos règles. Licence à vie — un seul paiement.",
+        de:"Preisunterschiede zwischen Brokern, automatisch nach Ihren Regeln ausgeführt. Lifetime-Lizenz — einmal zahlen.",
+        pt:"Diferenças de preço entre corretoras, executadas automaticamente pelas suas regras. Licença vitalícia — pague uma vez.",
+        ar:"فروق الأسعار بين الوسطاء، تُنفَّذ تلقائيًا وفق قواعدك. ترخيص مدى الحياة — ادفع مرة واحدة.",
+        hi:"ब्रोकर्स के बीच कीमत का अंतर, आपके नियमों से अपने आप निष्पादित। लाइफ़टाइम लाइसेंस — एक बार भुगतान।",
+        ru:"Разница цен между брокерами — исполняется автоматически по вашим правилам. Пожизненная лицензия — один платёж.",
+        th:"ส่วนต่างราคาระหว่างโบรกเกอร์ ดำเนินการอัตโนมัติตามกฎของคุณ ลิขสิทธิ์ตลอดชีพ — จ่ายครั้งเดียว",
+        vi:"Chênh lệch giá giữa các nhà môi giới, thực thi tự động theo quy tắc của bạn. Bản quyền trọn đời — thanh toán một lần.",
+        tr:"Brokerlar arasındaki fiyat farkları, kurallarınıza göre otomatik gerçekleştirilir. Ömür boyu lisans — tek seferlik ödeme.",
+        nl:"Prijsverschillen tussen brokers, automatisch uitgevoerd volgens uw regels. Lifetime-licentie — eenmalig betalen.",
+        it:"Differenze di prezzo tra broker, eseguite automaticamente secondo le tue regole. Licenza a vita — paghi una volta sola.",
+        fil:"Pagkakaiba ng presyo sa pagitan ng mga broker, awtomatikong isinasagawa ayon sa iyong mga patakaran. Lifetime na lisensya — isang bayad lang."
+      }
+    };
     var HERO_TR = {
       en:[{k:"Digital Software Store", t:"Original licenses, delivered instantly to your email", p:"No shipping fees and no waiting for couriers — the license code + download link arrives 1–5 minutes after payment."},
           {k:"Main Product", t:"OfficeSuite Pro 2026 — pay once, use for life", p:"A complete productivity suite with a lifetime license. Far cheaper than a yearly subscription."},
@@ -6374,6 +6406,7 @@
     function catName(c){ var m=CAT_TR[c]; if(!m) return c; return m[state.lang]||m.en||c; }
     function prodName(p){ var tr=PROD_TR[p.id]; if(tr){ var e=tr[state.lang]||tr.en; if(e&&e.n) return e.n; } return p.name; }
     function prodDesc(p){ var tr=PROD_TR[p.id]; if(tr){ var e=tr[state.lang]||tr.en; if(e&&e.d) return e.d; } return p.desc; }
+    function prodTeaser(p){ var tz=PROD_TEASER[p.id]; if(tz){ var s=tz[state.lang]||tz.en; if(s) return s; } return prodDesc(p); }
     function prodEntry(p){ var tr=PROD_TR[p.id]; if(!tr) return null; return tr[state.lang]||tr.en||null; }
     function prodSpecs(p){ var e=prodEntry(p); if(e&&e.s) return e.s; return p.specs; }
     function prodReviews(p){ var e=prodEntry(p); if(e&&e.r) return e.r; return p.reviews; }
@@ -6893,7 +6926,7 @@
       var p = PRODUCTS.filter(function(x){return x.isMain;})[0]; if(!p) return;
       document.getElementById("featuredWrap").innerHTML =
         '<div class="featured"><div class="f-thumb" data-open="'+p.id+'" role="button" tabindex="0" aria-label="'+t("detailBtn")+'" style="background:'+p.tint+';color:'+p.ink+';cursor:pointer">'+(p.img?'<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />':icon(p.icon,1.1))+'<span class="ship-badge">'+t("shipBadge")+'</span></div>'+
-        '<div class="f-body"><span class="tag-main">'+t("mainH")+'</span><h3>'+prodName(p)+'</h3><p>'+prodDesc(p)+'</p>'+
+        '<div class="f-body"><span class="tag-main">'+t("mainH")+'</span><h3>'+prodName(p)+'</h3><p class="f-teaser">'+prodTeaser(p)+'</p><div class="f-divider"></div>'+
         '<span class="f-price">'+rpCur(p.price, baseCur(p))+'</span>'+(p.old?'<span class="f-price-old">'+rpCur(p.old, baseCur(p))+'</span>':'')+'<div class="rate-note" data-i18n="rateNote">'+rateNoteText()+'</div>'+
         '<div class="meta" style="margin-top:8px">'+ratingMeta(p)+'<span class="sep">|</span><span>'+t("featStock")+p.stock+'</span></div>'+
         '<div class="f-actions"><button class="btn btn-solid" data-feat-buy="'+p.id+'">'+t("buyNow")+'</button><button class="btn btn-outline" data-open="'+p.id+'">'+t("detailBtn")+'</button></div></div></div>';
