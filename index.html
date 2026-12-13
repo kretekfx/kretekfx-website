@@ -36,7 +36,9 @@
       input,select,textarea{font:inherit;color:var(--text)}
       img,svg{display:block}
       a{color:var(--accent);text-decoration:none}
-      .wrap{max-width:1200px;margin:0 auto;padding:0 12px}
+      .wrap{max-width:none;margin:0;padding:0 28px}
+@media (max-width:640px){.wrap{padding:0 12px}}
+.detail,.detail-lower,.cart-layout,.co-grid{max-width:1280px;margin-left:auto;margin-right:auto}
 
       /* ---------- Topbar + header ---------- */
       .topbar{background:var(--accent-dark);color:#f4efe1;font-size:12px}
@@ -577,7 +579,7 @@
         .searchbar{order:3;flex:1 1 100%}
         .head-actions{margin-inline-start:auto;gap:3px}
         .head-actions .icon-btn{width:38px}
-        .lang-select{width:64px;min-height:2.5rem;font-size:12px;padding:0 4px}
+        .lang-select{width:138px;min-height:2.5rem;font-size:12px;padding:0 4px}
         .login-btn{font-size:12.5px;padding:0 9px;min-height:2.5rem;gap:5px}
         .login-btn svg{width:16px;height:16px}
         .detail-lower{grid-template-columns:1fr}
