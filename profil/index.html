@@ -26,10 +26,10 @@
       button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
       select{font:inherit;color:var(--text)}
       a{color:var(--accent);text-decoration:none}
-      .wrap{max-width:1200px;margin:0 auto;padding:0 12px}
+      .wrap{max-width:none;margin:0;padding:0 28px}
 
       header.site{background:var(--bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
-      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 14px;flex-wrap:wrap}
+      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
       .logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
       .logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
       .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -94,7 +94,7 @@
         h1{font-size:22px}
         .qa{padding:14px 15px}
         .qa h2{font-size:15.5px}
-        #langSelect{max-width:140px}
+        #langSelect{width:158px;max-width:158px;font-size:12.5px;padding:6px 6px}
       }
 
       /* ---------- Halaman Profil ---------- */
@@ -187,6 +187,7 @@
       .ord-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
       .ord-filter-btn{flex:0 0 auto;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap;min-height:38px}
       .ord-filter-btn.sel{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
+          @media (max-width:640px){.wrap{padding:0 12px}header.site .wrap{padding:10px 12px}}
     </style>
   </head>
   <body>
