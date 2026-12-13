@@ -728,7 +728,12 @@
       @media (prefers-reduced-motion: reduce){
         .nav-backdrop,.nav-drawer{transition:none}
       }
-    </style>
+    .cta-band{display:none} html.kfx-view-home .cta-band{display:block} /* CTA ajakan hanya di home */
+</style>
+<script>/* CTA ajakan hanya di home: tentukan class sebelum paint pertama dari view tersimpan (anti-flash saat refresh di detail/cart/checkout/success) */
+(function(){ var v="home"; try{ var s=JSON.parse(sessionStorage.getItem("kfx_view")||"null"); if(s && ["detail","cart","checkout","success"].indexOf(s.view)!==-1) v=s.view; }catch(e){} document.documentElement.classList.toggle("kfx-view-home", v==="home"); })();
+</script>
+
   </head>
   <body>
 
@@ -6656,6 +6661,7 @@
     var views = ["home","detail","cart","checkout","success"];
     function show(view){
       state.view = view;
+      document.documentElement.classList.toggle("kfx-view-home", view==="home"); /* CTA ajakan hanya tampil di home */
       views.forEach(function(v){ document.getElementById("view-"+v).classList.toggle("on", v===view); });
       document.querySelectorAll(".bottom-nav button").forEach(function(b){
         b.classList.toggle("on", (view==="home" && b.dataset.nav==="home") || (view==="cart" && b.dataset.nav==="cart"));
@@ -8264,7 +8270,8 @@
     try{ var _mePr=refreshMe(); if(_mePr && _mePr.then) _mePr.then(function(){ try{ if(state.view==="checkout") renderCheckout(); }catch(e){} }); }catch(e){} /* pulihkan session akun pelanggan bila masih login; bila sedang di checkout, isi ulang form dari profil */
     loadRates(); /* ambil kurs live; gagal -> kurs cadangan + catatan kurs indikatif */
     loadTestimonials(); /* muat testimoni approved; section tetap tersembunyi bila kosong */
-    restoreView(); /* kembali ke halaman/menu terakhir sebelum refresh (beranda bila tidak ada/rusak) */
+    restoreView();
+      document.documentElement.classList.toggle("kfx-view-home", state.view==="home"); /* sinkronkan CTA bila restore fallback ke beranda */ /* kembali ke halaman/menu terakhir sebelum refresh (beranda bila tidak ada/rusak) */
     document.querySelectorAll("[data-cta-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(parseInt(el.getAttribute("data-cta-open"),10)); }); });
 </script>
     <!-- Lightbox screenshot testimoni (satu modal global; klik thumbnail di kartu) -->
