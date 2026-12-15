@@ -8678,8 +8678,8 @@
       });
     });
     document.getElementById("langSelect").addEventListener("change", function(ev){ setLang(ev.target.value); });
-    document.getElementById("heroCta").addEventListener("click", scrollRec);
-    document.getElementById("bannerShopBtn").addEventListener("click", scrollRec);
+    document.getElementById("heroCta").addEventListener("click", function(){ openDetail(1); });
+    document.getElementById("bannerShopBtn").addEventListener("click", function(){ openDetail(1); });
     document.getElementById("crumbHome").addEventListener("click", function(){ show("home"); });
     document.getElementById("crumbCat").addEventListener("click", function(){ if(state.detail){ setCategory(state.detail.cat); show("home"); scrollRec(); } });
     document.getElementById("qtyMinus").addEventListener("click", function(){ state.qty=Math.max(1, state.qty-1); renderQty(); });
