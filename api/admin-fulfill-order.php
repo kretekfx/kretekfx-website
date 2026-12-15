@@ -156,6 +156,21 @@ foreach ($fulfilItems as $it) {
 }
 $licenses = license_map($pdo, $keys);
 
+// Bundle Golden Zone: bila produk terpilih termasuk Golden Zone dan
+// bundle (PDF panduan + video tutorial) siap di server, kedua file
+// otomatis dilampirkan ke email pembeli. Bundle hanya terkirim dari
+// klik admin ini (pembayaran sudah terkonfirmasi manual).
+$bundle = golden_zone_bundle_status();
+$bundleFiles = [];
+if (in_array('golden-zone', $keys, true)) {
+    foreach ($bundle['files'] as $bf) {
+        if ($bf['exists']) {
+            $bundleFiles[] = $bf;
+        }
+    }
+}
+$bundleAttached = count($bundleFiles) === count($bundle['files']) && $bundleFiles !== [];
+
 // Subjek + sapaan email menyesuaikan produk yang dibeli (sama seperti
 // admin-mark-paid.php): satu produk -> sebut namanya; beberapa produk
 // berbeda -> jamak generik; items kosong -> generik lama.
@@ -195,10 +210,17 @@ foreach ($fulfilItems as $it) {
     if (isset($licenses[$key]) && trim($licenses[$key]) !== '') {
         $bodyLines[] = $licenses[$key];
         $sentParts[] = $key;
+    } elseif ($key === 'golden-zone' && $bundleAttached) {
+        $bodyLines[] = 'Your Golden Zone guide is attached to this email: the step-by-step PDF guide (Ebook_Trading_MT5_One_Shoot.pdf) and the setup video tutorial (Golden-Zone-Video-Tutorial.mp4). Follow the guide to apply the setup on your MT5 chart.';
+        $sentParts[] = $key;
     } else {
         $bodyLines[] = 'Your license/download link for this product will be sent separately by our team. Please keep this email for your records — we will be in touch shortly.';
         $missing[] = $key;
     }
+}
+if ($bundleFiles) {
+    $bodyLines[] = '';
+    $bodyLines[] = 'Attached Golden Zone files: ' . implode(', ', array_column($bundleFiles, 'filename')) . '.';
 }
 if ($attachment) {
     $bodyLines[] = '';
@@ -218,7 +240,13 @@ $emailHtml = mail_wrap_html(
     $emailSubject,
     mail_text_to_html($emailBody)
 );
-$attachments = $attachment ? [['path' => $attachment['path'], 'name' => $attachment['name'], 'mime' => $attachment['mime']]] : [];
+$attachments = [];
+foreach ($bundleFiles as $bf) {
+    $attachments[] = ['path' => $bf['path'], 'name' => $bf['filename'], 'mime' => $bf['mime']];
+}
+if ($attachment) {
+    $attachments[] = ['path' => $attachment['path'], 'name' => $attachment['name'], 'mime' => $attachment['mime']];
+}
 try {
     $emailSent = send_mail_with_attachment(
         $order['email'],
@@ -240,11 +268,16 @@ try {
 $fileAttached = false;
 if ($emailSent) {
     try {
+        foreach ($bundleFiles as $bf) {
+            $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
+            $ins->execute([$code, $order['email'], $order['name'], $bf['filename'], $bf['rel'], $bf['size'], $bf['mime']]);
+            $fileAttached = true;
+        }
         if ($attachment) {
             $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
             $ins->execute([$code, $order['email'], $order['name'], $attachment['name'], $attachment['rel'], $attachment['size'], $attachment['mime']]);
             $fileAttached = true;
-        } else {
+        } elseif (!$bundleFiles) {
             $noFileName = count($distinctLabels) ? implode(', ', $distinctLabels) . ' (email lisensi, tanpa file)' : 'Email lisensi (tanpa file)';
             $noFileName = mb_substr($noFileName, 0, 255);
             $ins = $pdo->prepare('INSERT INTO license_file_sends (order_code, buyer_email, buyer_name, original_name, stored_path, size_bytes, mime) VALUES (?, ?, ?, ?, ?, ?, ?)');
@@ -288,6 +321,8 @@ if ($emailSent) {
 
 json(['ok' => true, 'code' => $code, 'status' => 'Lunas', 'delivered_at' => $deliveredAt,
     'already_paid' => $alreadyPaid, 'emailed' => $emailSent, 'file_attached' => $fileAttached,
+    'bundle_attached' => $emailSent && $bundleAttached,
+    'bundle_files' => $emailSent ? array_column($bundleFiles, 'filename') : [],
     'sent_licenses' => array_values(array_unique($sentParts)),
     'missing_licenses' => array_values(array_unique($missing)),
     'message' => $message]);
