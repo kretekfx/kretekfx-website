@@ -66,5 +66,11 @@ if ($keysInOrders) {
     }
 }
 
+// Golden Zone: bundle panduan siap di server = lisensi siap kirim,
+// jadi kartu order menampilkannya sebagai tersimpan.
+if (isset($keysInOrders['golden-zone']) && golden_zone_bundle_status()['ready']) {
+    $licensed['golden-zone'] = $licensed['golden-zone'] ?? 'bundle';
+}
+
 json(['ok' => true, 'orders' => $orders, 'licensed' => $licensed,
     'product_keys_in_orders' => array_keys($keysInOrders)]);
