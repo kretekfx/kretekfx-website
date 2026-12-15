@@ -4,7 +4,7 @@
  * Item pesanan dari frontend hanya berisi name/qty/price (tanpa product
  * key), jadi product key diturunkan dari nama produk di sini.
  * Produk yang dikenal: phantomtrading (produk utama), dan produk sampingan
- * shieldguard / clipforge / pixelcraft / codeide (saat ini disembunyikan
+ * shieldguard / clipforge / pixelcraft / codeide / golden-zone (saat ini disembunyikan
  * dari etalase tapi datanya tetap ada). Produk baru yang belum dikenal
  * memakai slug kata pertama namanya — admin bisa melihat key itu di
  * halaman admin dan mengisi lisensinya.
@@ -19,6 +19,9 @@ function product_key_for_item(array $item): string
         return $explicit;
     }
     $name = mb_strtolower((string) ($item['name'] ?? ''));
+    if (mb_strpos($name, 'golden zone') !== false) {
+        return 'golden-zone';
+    }
     foreach (['phantomtrading', 'shieldguard', 'clipforge', 'pixelcraft', 'codeide'] as $known) {
         if (mb_strpos($name, $known) !== false) {
             return $known;
@@ -39,6 +42,7 @@ function product_label(string $key): string
         'clipforge' => 'ClipForge',
         'pixelcraft' => 'PixelCraft',
         'codeide' => 'CodeIDE Pro',
+        'golden-zone' => 'Golden Zone',
     ];
     return $labels[$key] ?? ucfirst($key);
 }
@@ -118,7 +122,7 @@ function ensure_license_file_sends_table(PDO $pdo): void
  * ?product= dan pilihan produk di form admin. */
 function testi_product_keys(): array
 {
-    return ['phantomtrading', 'shieldguard', 'clipforge', 'pixelcraft', 'codeide'];
+    return ['phantomtrading', 'shieldguard', 'clipforge', 'pixelcraft', 'codeide', 'golden-zone'];
 }
 
 /** Apakah kolom tertentu sudah ada di tabel testimonials? */
