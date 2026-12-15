@@ -435,3 +435,82 @@ function ensure_orders_deleted_at_column(PDO $pdo): void
         }
     }
 }
+
+/** Folder bundle Golden Zone di server (PDF panduan + video tutorial).
+ * File TIDAK ada di repo dan tidak boleh diakses publik langsung —
+ * hanya dikirim sebagai lampiran email saat admin menyelesaikan
+ * pesanan Golden Zone. Folder dilindungi .htaccess deny (Apache/
+ * LiteSpeed) + index.html kosong. */
+function golden_zone_bundle_dir(): string
+{
+    return __DIR__ . '/../uploads/product-files/golden-zone';
+}
+
+/** Definisi file bundle Golden Zone: field upload -> nama tetap di
+ * server + nama tampil di email + batas ukuran + MIME yang diterima. */
+function golden_zone_bundle_defs(): array
+{
+    return [
+        'pdf' => [
+            'label' => 'Ebook / Panduan PDF',
+            'filename' => 'Ebook_Trading_MT5_One_Shoot.pdf',
+            'mime' => 'application/pdf',
+            'mimes' => ['application/pdf'],
+            'ext' => 'pdf',
+            'max' => 20 * 1024 * 1024,
+        ],
+        'video' => [
+            'label' => 'Video Tutorial Setup',
+            'filename' => 'Golden-Zone-Video-Tutorial.mp4',
+            'mime' => 'video/mp4',
+            'mimes' => ['video/mp4', 'application/mp4'],
+            'ext' => 'mp4',
+            'max' => 50 * 1024 * 1024,
+        ],
+    ];
+}
+
+/** Pastikan folder bundle ada + terlindungi dari akses publik. */
+function golden_zone_ensure_bundle_dir(): bool
+{
+    $dir = golden_zone_bundle_dir();
+    if (!is_dir($dir) && !mkdir($dir, 0755, true) && !is_dir($dir)) {
+        return false;
+    }
+    $ht = $dir . '/.htaccess';
+    if (!is_file($ht)) {
+        @file_put_contents($ht, "Require all denied\nDeny from all\nOptions -Indexes\n");
+    }
+    $idx = $dir . '/index.html';
+    if (!is_file($idx)) {
+        @file_put_contents($idx, '');
+    }
+    return true;
+}
+
+/** Status bundle Golden Zone untuk admin + fulfilment.
+ * ready = KEDUA file ada dan tidak kosong. files: per field
+ * {label, filename, exists, size, mime, path, rel}. */
+function golden_zone_bundle_status(): array
+{
+    $dir = golden_zone_bundle_dir();
+    $files = [];
+    $ready = true;
+    foreach (golden_zone_bundle_defs() as $field => $def) {
+        $path = $dir . '/' . $def['filename'];
+        $exists = is_file($path) && filesize($path) > 0;
+        if (!$exists) {
+            $ready = false;
+        }
+        $files[$field] = [
+            'label' => $def['label'],
+            'filename' => $def['filename'],
+            'exists' => $exists,
+            'size' => $exists ? (int) filesize($path) : 0,
+            'mime' => $def['mime'],
+            'path' => $path,
+            'rel' => 'uploads/product-files/golden-zone/' . $def['filename'],
+        ];
+    }
+    return ['ready' => $ready, 'files' => $files];
+}
