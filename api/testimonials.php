@@ -6,7 +6,7 @@
  * inisial; kode hanya 2 digit terakhir). Email / nomor WA tidak
  * pernah keluar dari endpoint ini.
  * Query ?product=<key> (opsional) menyaring per produk
- * (phantomtrading / shieldguard / clipforge / pixelcraft / codeide);
+ * (phantomtrading / shieldguard / clipforge / pixelcraft / codeide / golden-zone);
  * tanpa parameter, semua produk dikembalikan (dipakai section
  * Testimoni di bawah homepage). Tiap testimoni membawa daftar
  * screenshot (images), komentar customer yang sudah disetujui
