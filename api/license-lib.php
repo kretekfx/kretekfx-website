@@ -117,12 +117,13 @@ function ensure_license_file_sends_table(PDO $pdo): void
     }
 }
 
-/** Kunci produk yang dikenal untuk testimoni (sama dengan
- * product_key di product_key_for_item). Dipakai validasi filter
- * ?product= dan pilihan produk di form admin. */
+/** Kunci produk nyata untuk testimoni baru: hanya PhantomTrading dan
+ * Golden Zone. Dipakai validasi filter ?product= dan pilihan produk
+ * di form admin. Label produk lama di product_label() tetap ada
+ * supaya pesanan/testimoni lama tidak rusak. */
 function testi_product_keys(): array
 {
-    return ['phantomtrading', 'shieldguard', 'clipforge', 'pixelcraft', 'codeide', 'golden-zone'];
+    return ['phantomtrading', 'golden-zone'];
 }
 
 /** Apakah kolom tertentu sudah ada di tabel testimonials? */
