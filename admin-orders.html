@@ -185,8 +185,22 @@
     <div id="sendHistoryList"><p class="muted">Memuat riwayat…</p></div>
   </section>
 
+  <section class="card hidden" id="goldenCard">
+    <h2>4. Golden Zone</h2>
+    <p class="muted">Bundle panduan Golden Zone (ebook PDF + video tutorial setup) yang tersimpan di server. Saat admin klik "Selesaikan Pesanan" untuk pesanan Golden Zone, kedua file ini otomatis terkirim sebagai lampiran email ke pembeli. File tidak bisa diakses publik — hanya terkirim lewat email setelah pembayaran terkonfirmasi.</p>
+    <div id="goldenStatus"><p class="muted">Memuat status bundle…</p></div>
+    <form id="goldenUploadForm" novalidate>
+      <label for="goldenPdf">Ebook / Panduan PDF (maks 20 MB)</label>
+      <input id="goldenPdf" type="file" accept="application/pdf,.pdf" />
+      <label for="goldenVideo">Video Tutorial Setup MP4 (maks 50 MB)</label>
+      <input id="goldenVideo" type="file" accept="video/mp4,.mp4" />
+      <p class="muted" style="margin:4px 0 0">Pilih salah satu atau keduanya untuk mengganti file yang tersimpan di server.</p>
+      <div style="margin-top:10px"><button class="btn" type="submit" id="goldenUploadBtn">Simpan Bundle Golden Zone</button></div>
+    </form>
+  </section>
+
   <section class="card hidden" id="testiCard">
-    <h2>4. Tambah Testimoni</h2>
+    <h2>5. Tambah Testimoni</h2>
     <p class="muted">Testimoni ditulis admin dari kata-kata asli pembeli (chat / order) — bukan karangan. Yang ditambahkan di sini langsung tampil di homepage.</p>
     <form id="testiAddForm" novalidate>
       <label for="testiAdmProduct">Produk *</label>
@@ -639,6 +653,51 @@ el("testiAdmShots").addEventListener("change", function(ev){
   ev.target.value = "";
   renderTestiShotPreviews();
 });
+function fmtSize(n){
+  if(!n) return "0 B";
+  if(n < 1024) return n + " B";
+  if(n < 1048576) return (n/1024).toFixed(0) + " KB";
+  return (n/1048576).toFixed(1) + " MB";
+}
+function renderGoldenStatus(data){
+  var f = (data && data.files) || {};
+  function line(key){
+    var x = f[key] || {};
+    return '<p style="margin:6px 0">' + esc(x.label || key) + ': <strong>' + esc(x.filename || "") + '</strong> — ' +
+      (x.exists ? '<span class="ok">✔ Siap</span> (' + fmtSize(x.size) + ')' : '<span style="color:#ffe1a1;font-weight:700">⚠ Belum ada di server</span>') + '</p>';
+  }
+  el("goldenStatus").innerHTML = line("pdf") + line("video") +
+    '<p class="muted" style="margin:8px 0 0">' + (data && data.ready
+      ? "Bundle siap: pesanan Golden Zone yang diselesaikan akan otomatis melampirkan PDF + video ke email pembeli."
+      : "Bundle belum lengkap: email Golden Zone masih memakai pesan lisensi menyusul sampai kedua file tersimpan.") + '</p>';
+}
+async function loadGoldenZone(){
+  try {
+    var data = await api("api/admin-golden-zone.php", {headers: headers()});
+    renderGoldenStatus(data);
+  } catch(e){
+    el("goldenStatus").innerHTML = '<p class="msg err">' + esc(e.message) + '</p>';
+  }
+}
+async function uploadGoldenZone(ev){
+  ev.preventDefault();
+  var pdf = el("goldenPdf").files[0], video = el("goldenVideo").files[0];
+  if(!pdf && !video){ showMsg("Pilih file PDF dan/atau video dulu.", "err"); return; }
+  var fd = new FormData();
+  if(pdf) fd.append("pdf", pdf);
+  if(video) fd.append("video", video);
+  var btn = el("goldenUploadBtn"); btn.disabled = true;
+  try {
+    var data = await api("api/admin-golden-zone.php", {method: "POST", headers: {"X-Admin-Token": token}, body: fd});
+    renderGoldenStatus(data);
+    el("goldenPdf").value = ""; el("goldenVideo").value = "";
+    showMsg(data.message || "Bundle Golden Zone tersimpan di server.", "ok");
+  } catch(e){
+    showMsg("Gagal menyimpan bundle Golden Zone: " + e.message, "err");
+  } finally { btn.disabled = false; }
+}
+el("goldenUploadForm").addEventListener("submit", uploadGoldenZone);
+
 async function loadTestimonials(){
   var box = el("testiAdminList");
   try {
@@ -1069,12 +1128,14 @@ el("saveTokenBtn").addEventListener("click", function(){
   el("tokenInput").value = "";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("goldenCard").classList.remove("hidden");
   el("testiCard").classList.remove("hidden");
   loadOrders();
   loadSendHistory();
+  loadGoldenZone();
   loadTestimonials();
 });
-el("refreshBtn").addEventListener("click", function(){ loadOrders(); loadSendHistory(); loadTestimonials(); });
+el("refreshBtn").addEventListener("click", function(){ loadOrders(); loadSendHistory(); loadGoldenZone(); loadTestimonials(); });
 el("statusFilter").querySelectorAll(".filter-pill").forEach(function(btn){
   btn.addEventListener("click", function(){
     currentStatus = btn.getAttribute("data-status");
@@ -1092,9 +1153,11 @@ if(token){
   el("tokenState").textContent = "Token sudah ada di tab ini dari sebelumnya.";
   el("ordersCard").classList.remove("hidden");
   el("licenseCard").classList.remove("hidden");
+  el("goldenCard").classList.remove("hidden");
   el("testiCard").classList.remove("hidden");
   loadOrders();
   loadSendHistory();
+  loadGoldenZone();
   loadTestimonials();
 }
 </script>
