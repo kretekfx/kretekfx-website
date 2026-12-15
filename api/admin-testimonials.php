@@ -14,8 +14,8 @@
  * POST {action: "add", text, product, screenshots[]?}
  *      -> tambah testimoni, langsung status 'approved' (admin yang
  *      menerbitkan) sehingga langsung tampil di homepage.
- *      product: kunci produk (phantomtrading / shieldguard /
- *      clipforge / pixelcraft / codeide / golden-zone), default phantomtrading.
+ *      product: kunci produk (phantomtrading / golden-zone),
+ *      default phantomtrading.
  *      screenshots[]: MAKS 5 file gambar (JPG/PNG/WebP, maks 2 MB
  *      per file, cek MIME + getimagesize). Nama file selalu dibuat
  *      server; file disimpan di uploads/testimonials/.
