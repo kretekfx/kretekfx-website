@@ -462,11 +462,12 @@
       .rc-card:hover{box-shadow:0 6px 18px rgba(0,0,0,.45);transform:translateY(-2px)}
       .rc-card .thumb{aspect-ratio:4/3}
       .rc-body{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px;flex:1}
-      .rc-title-row{display:flex;align-items:flex-start;gap:8px}
-      .rc-title{flex:1;font-size:15px;font-weight:700;line-height:1.35;color:var(--text);
+      .rc-card{cursor:pointer}
+      .rc-title{font-size:15px;font-weight:700;line-height:1.35;color:var(--text);
         display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-      .rc-plus{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid rgba(212,175,55,.65);
-        color:var(--gold-2);font-size:17px;line-height:24px;text-align:center}
+      .rc-actions{display:flex;gap:8px;margin-top:10px}
+      .rc-actions .rc-btn{flex:1;min-width:0;padding:0 8px;min-height:2.55rem;border-radius:8px;
+        font-size:13px;line-height:1.2;text-align:center;white-space:normal}
       .rc-cat{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-2)}
       .rc-price{margin-top:auto;padding-top:6px;font-size:16px;font-weight:800;color:var(--gold-2)}
       .rc-price .price-old{font-size:12.5px;font-weight:400}
@@ -485,6 +486,8 @@
         .rc-card{flex-basis:calc((100% - 10px)/2)}
         .rc-title{font-size:13.5px}
         .rc-price{font-size:14.5px}
+        .rc-actions{gap:6px}
+        .rc-actions .rc-btn{font-size:12px;padding:0 4px;min-height:2.4rem}
         .rc-arrow{width:36px;height:36px;min-height:36px;font-size:18px}
       }
       /* ---------- Produk Lainnya di homepage (area terpisah dari Produk
@@ -1164,7 +1167,7 @@
         <!-- PRODUK LAIN — carousel kartu produk di BAWAH slide cara kerja
              dan DI ATAS Penilaian Produk. Menggantikan section Produk
              Terkait lama (grid), jadi tidak dobel. Cangkang: digate
-             SHOW_RELATED_CAROUSEL=false (section tersembunyi, tidak render)
+             SHOW_RELATED_CAROUSEL=true (tampil bila ada produk lain yang visible)
              sampai produk lain yang nyata ada dan user bilang live. Kartu:
              foto atas, judul + tombol +, kategori kecil, harga; panah
              prev/next + swipe; klik kartu membuka detail produk itu. -->
@@ -1579,13 +1582,12 @@
        dipasang di PROD_SLIDES, ubah jadi true. */
     var SHOW_PROD_SLIDES = false;
 
-    /* Tampilkan carousel "Produk Lain" di halaman detail (di bawah slide
-       cara kerja, di atas Penilaian Produk)? false = cangkang carousel
-       (#relSection) disimpan dulu dan TIDAK tampil, supaya push toko untuk
-       keperluan lain tidak ikut membuatnya live selagi produk lain yang
-       nyata belum ada (produk visible saat ini cuma PhantomTrading).
-       Untuk menampilkan lagi saat produk lain sudah ada, ubah jadi true. */
-    var SHOW_RELATED_CAROUSEL = false;
+    /* Carousel "Produk Lain" di halaman detail (di bawah slide cara
+       kerja, di atas Penilaian Produk). Dinyalakan 15 Des 2026 atas
+       perintah user setelah produk nyata kedua Golden Zone ada:
+       detail PhantomTrading menampilkan Golden Zone dan sebaliknya.
+       Slide foto tetap gated terpisah (SHOW_PROD_SLIDES=false). */
+    var SHOW_RELATED_CAROUSEL = true;
 
     /* Tampilkan section "Produk Lainnya" di homepage (setelah home-layout,
        sebelum CTA MULAI HARI INI)? false = cangkang disimpan dulu dan TIDAK
@@ -7192,15 +7194,18 @@
        (produk sampingan ikut SHOW_SIDE_PRODUCTS), kategori sama duluan.
        Manual saja (panah + swipe), tanpa auto-advance. ---- */
     function relatedCardHTML(p){
-      return '<button class="rc-card" data-open="'+p.id+'" aria-label="'+esc(prodName(p))+'">'
+      return '<article class="rc-card" data-open="'+p.id+'" aria-label="'+esc(prodName(p))+'">'
         + thumbHTML(p)
-        + '<span class="rc-body">'
-        + '<span class="rc-title-row"><span class="rc-title">'+esc(prodName(p))+'</span>'
-        + '<span class="rc-plus" aria-hidden="true">+</span></span>'
-        + '<span class="rc-cat">'+esc(catName(p.cat))+'</span>'
-        + '<span class="rc-price">'+rpCur(p.price, baseCur(p))
+        + '<div class="rc-body">'
+        + '<div class="rc-title">'+esc(prodName(p))+'</div>'
+        + '<div class="rc-cat">'+esc(catName(p.cat))+'</div>'
+        + '<div class="rc-price">'+rpCur(p.price, baseCur(p))
         + (p.old?' <span class="price-old">'+rpCur(p.old, baseCur(p))+'</span>':'')
-        + '</span></span></button>';
+        + '</div>'
+        + '<div class="rc-actions">'
+        + '<button type="button" class="btn btn-outline rc-btn" data-open="'+p.id+'">'+t("detailBtn")+'</button>'
+        + '<button type="button" class="btn btn-solid rc-btn" data-rc-buy="'+p.id+'">'+t("buyNow")+'</button>'
+        + '</div></div></article>';
     }
     function updateRcArrows(){
       var track=document.getElementById("relatedGrid");
@@ -7258,7 +7263,19 @@
     }
     function bindCards(scope){
       scope.querySelectorAll("[data-open]").forEach(function(el){
-        el.addEventListener("click", function(){ openDetail(parseInt(el.dataset.open,10)); });
+        el.addEventListener("click", function(ev){
+          if(ev.target.closest && ev.target.closest("[data-rc-buy]")) return; /* klik Buy bukan klik kartu */
+          if(el.classList && el.classList.contains("rc-btn")) ev.stopPropagation(); /* tombol Lihat Detail di dalam kartu: jangan dobel */
+          openDetail(parseInt(el.dataset.open,10));
+        });
+      });
+      scope.querySelectorAll("[data-rc-buy]").forEach(function(el){
+        el.addEventListener("click", function(ev){
+          ev.stopPropagation();
+          var p=prod(parseInt(el.dataset.rcBuy,10)); if(!p) return;
+          state.detail=p; state.selColor=p.colors[0]; state.selSize=p.sizes?p.sizes[0]:null; state.qty=1;
+          if(buyNow(p,1)){ renderCheckout(); show("checkout"); }
+        });
       });
     }
     document.querySelectorAll("[data-cta-open]").forEach(function(el){ el.addEventListener("click", function(){ openDetail(parseInt(el.getAttribute("data-cta-open"),10)); }); });
