@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /admin-orders.html
+Disallow: /api/
+Disallow: /profil/
+
+Sitemap: https://kretekfx.com/sitemap.xml
