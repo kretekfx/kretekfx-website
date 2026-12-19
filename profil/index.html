@@ -20,187 +20,181 @@
     
     <meta name="description" content="Profil customer Kretek FX — ringkasan akun, pesanan dan pembayaran, lisensi saya, dan pengaturan akun." />
     <style>
-      :root{
-        --accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
-        --bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
-        --text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
-        --border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
-        --shadow:0 1px 3px rgba(0,0,0,.55);
-        --header-bg:#0a0b11;
-        --gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
-      }
-      *{box-sizing:border-box}
-      [hidden]{display:none !important} /* .login-first pakai display:flex — tanpa ini atribut hidden tidak berpengaruh */
-      html{scroll-behavior:smooth}
-      body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-        background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
-      button,select{min-height:2.25rem}
-      button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-      select{font:inherit;color:var(--text)}
-      a{color:var(--accent);text-decoration:none}
-      .wrap{max-width:none;margin:0;padding:0 28px}
-
-      header.site{background:var(--bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
-      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
-      .logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
-      .logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
-      .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-      .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
-      .back-link:hover{background:rgba(212,175,55,.12)}
-      .back-link .arr{display:inline-block}
-      [dir="rtl"] .back-link .arr{transform:scaleX(-1)}
-      #langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
-
-      main{padding:26px 0 40px}
-      h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
-      h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
-      .qa-list{display:flex;flex-direction:column;gap:14px}
-      .qa{background:var(--bg);border:1px solid transparent;border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
-      .qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
-      .qa h2 .qa-num{color:var(--gold)}
-      .qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
-      .qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
-      .qa-a b{color:var(--text)}
-      .faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
-      .faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
-
-      .act{scroll-margin-top:84px}
-      .act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
-      .activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-      .activation-steps li{display:flex;gap:12px;align-items:flex-start}
-      .activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-      .activation-steps .step-txt{flex:1;min-width:0}
-      .activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
-      .activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
-
-      .contact{margin-top:36px;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:18px 20px}
-      .contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
-      .contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
-      .contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
-      [dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
-      .contact ul b{color:var(--text)}
-      .contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
-      footer.site{margin-top:26px;background:var(--bg);border-top:3px solid var(--accent)}
-      .foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:26px 0 8px}
-      .foot-grid h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
-      .foot-grid ul{list-style:none;margin:0;padding:0}
-      .foot-grid li{margin:3px 0}
-      .foot-grid a,.foot-grid span{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0}
-      .foot-grid .soc-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)}
-      .foot-grid .soc-link:hover{color:var(--gold);text-decoration:underline}
-      .foot-activation-link{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0;min-height:0;text-align:left;font-weight:400}
-      .foot-activation-link:hover{color:var(--gold-2);text-decoration:underline}
-      .pay-chips{display:flex;flex-wrap:wrap;gap:5px}
-      .pay-chips span{border:1px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
-      .bank-badge{display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;letter-spacing:.02em;color:#fff;border-radius:6px;padding:4px 10px;line-height:1.3;white-space:nowrap}
-      .bb-mandiri{background:#003d79;box-shadow:inset 0 -3px 0 #ffcc00}
-      .bb-bni{background:#f15a23}
-      .bb-bca{background:#0060af}.bb-usdt{background:#26a17b}
-      .foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0 2px;color:var(--text-2);font-size:13.5px}
-      .foot-contact b{color:var(--text)}
-      .foot-contact a{color:var(--gold-2);font-weight:700}
-      .foot-bar{border-top:1px solid var(--border);padding:13px 0 18px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .foot-risk{margin:-6px 0 0;padding:0 0 18px;color:var(--muted);font-size:11.5px;line-height:1.6}
-      @media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
-      @media (max-width:640px){
-        h1{font-size:22px}
-        .qa{padding:14px 15px}
-        .qa h2{font-size:15.5px}
-        #langSelect{width:158px;max-width:158px;font-size:12.5px;padding:6px 6px}
-      }
-
-      /* ---------- Halaman Profil ---------- */
-      .prof-head{display:flex;align-items:center;gap:12px;min-width:0;margin:0 0 6px}
-      .prof-avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
-      .prof-head-name{font-size:18px;font-weight:800;line-height:1.3}
-      .prof-head-email{margin:2px 0 0;color:var(--text-2);font-size:13.5px;word-break:break-word}
-      .prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
-      .prof-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;min-width:0}
-      .prof-stat b{display:block;font-size:19px;line-height:1.25;color:var(--gold-2);word-break:break-word}
-      .prof-stat span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--text-2)}
-      /* Bar menu horizontal ala referensi: pill berikon, sejajar kiri-kanan; di HP boleh di-scroll ke samping supaya label tidak terpotong. */
-      .prof-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:16px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
-      .prof-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap}
-      .prof-tab svg{width:16px;height:16px;flex:none}
-      .prof-tab.on{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
-      .prof-pane{display:none}
-      .prof-pane.on{display:block}
-      .prof-lic{display:grid;gap:8px}
-      .prof-lic-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
-      .prof-lic-item .t{font-weight:700;line-height:1.35}
-      .prof-lic-item .m{font-size:13px;color:var(--text-2);margin-top:2px}
-      .prof-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
-      .prof-pill.ok{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
-      .prof-pill.wait{background:#3a2f10;color:#f0d47a;border:1px solid #6b5a1f}
-      .prof-meta{display:grid;gap:10px;margin-bottom:14px}
-      .prof-meta .lbl{font-size:12px;font-weight:700;color:var(--text-2)}
-      .prof-meta .val{font-weight:700;word-break:break-word}
-      .field .lbl{display:block;font-weight:600;margin-bottom:5px;font-size:13.5px}
-      .member-id-val{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.02em;min-height:44px;display:flex;align-items:center;cursor:pointer;word-break:break-word}
-      .member-id-val:hover{border-color:var(--gold)}
-      .member-id-val:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
-      .field{margin-bottom:12px}
-      .field label{display:block;font-weight:600;margin-bottom:5px;font-size:13.5px}
-      .field input,.field select{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);padding:10px 12px;font-size:14px;min-height:44px}
-      .field input:disabled{opacity:.75}
-      .field-hint{color:var(--text-2);font-size:12.5px;margin-top:4px}
-      .auth-err{color:var(--danger);font-size:13px;min-height:1.2em;margin:6px 0}
-      .auth-err:empty{min-height:0;margin:0}
-      .btn{border-radius:8px;font-weight:700;padding:0 22px;min-height:2.9rem;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
-      .btn-solid{background:var(--gold);color:var(--ink-on-gold)}
-      .btn-solid:hover{background:var(--gold-2)}
-      .btn-outline{border:1.5px solid var(--gold);color:var(--gold-2);background:var(--accent-soft)}
-      .btn:disabled{opacity:.6}
-      .empty{padding:38px 16px;text-align:center;color:var(--text-2)}
-      .info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
-      .order-item{border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;background:var(--surface)}
-      .order-item .oi-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px}
-      .order-item .oi-code{color:var(--gold-2)}
-      .order-item .oi-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:14px;font-weight:700;white-space:nowrap}
-      .order-item .oi-badge.st-paid{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
-      .order-item .oi-badge.st-wait{background:#3d2f10;color:#ffe1a1;border:1px solid #7a5c1d}
-      .order-item .oi-badge.st-cancelled{background:#2a2a33;color:#c9c9d4;border:1px solid #3a4157}
-      .order-item .oi-dl{margin:10px 0 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:15px}
-      .order-item .oi-dl dt{color:var(--text-2)}
-      .order-item .oi-dl dd{margin:0;word-break:break-word}
-      .order-item .oi-status{color:var(--gold-2)}
-      .order-item .oi-meta{color:var(--text-2);font-size:15px;margin-top:4px;line-height:1.5}
-      .toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#1c1710;color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);border:1px solid rgba(212,175,55,.4)}
-      .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-      .free-pill{background:var(--ok);color:#06130b;font-size:10.5px;font-weight:900;letter-spacing:.05em;padding:2px 7px;border-radius:20px}
-      .login-first{display:flex;justify-content:center;padding:26px 0}
-      .login-first-card{background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:26px 22px;text-align:center;max-width:420px;width:100%}
-      .login-first-card .prof-avatar{margin:0 auto 12px;width:64px;height:64px;font-size:30px}
-      .login-first-card h2{margin:0 0 6px;font-size:19px}
-      .login-first-card p{margin:0 0 16px;color:var(--text-2);line-height:1.6}
-      .login-first-card .btn{width:100%}
-
-      /* ---------- Popup konfirmasi batalkan pesanan ---------- */
-      .activation-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
-      .activation-modal.open{display:flex}
-      .activation-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.74)}
-      .activation-box{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--surface);border:1px solid rgba(212,175,55,.55);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
-      .activation-head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--border);flex:none;background:var(--surface)}
-      .activation-head h2{margin:0;font-size:19px;line-height:1.3;color:var(--text)}
-      .activation-head p{margin:4px 0 0;color:var(--text-2);font-size:13.5px;line-height:1.45}
-      .activation-close{margin-left:auto;flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
-      .activation-close:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(212,175,55,.12)}
-      .activation-body{padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
-      .activation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-      .activation-actions .btn{min-height:2.6rem;padding:0 16px;font-size:13.5px}
-      @media (max-width:640px){
-        .activation-modal{padding:12px;align-items:flex-end}
-        .activation-box{max-height:calc(100dvh - 24px);border-radius:14px 14px 10px 10px}
-        .activation-head{padding:16px 16px 12px}
-        .activation-body{padding:16px}
-        .activation-actions .btn{flex:1;justify-content:center}
-      }
-      /* Sub-menu filter daftar pesanan: Aktif / Dibatalkan. */
-      .ord-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
-      .ord-filter-btn{flex:0 0 auto;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap;min-height:38px}
-      .ord-filter-btn.sel{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
-          @media (max-width:640px){.wrap{padding:0 12px}header.site .wrap{padding:10px 12px}}
-    </style>
+:root{
+--accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
+--bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
+--text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
+--border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
+--shadow:0 1px 3px rgba(0,0,0,.55);
+--header-bg:#0a0b11;
+--gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
+}
+*{box-sizing:border-box}
+[hidden]{display:none !important} /* .login-first pakai display:flex — tanpa ini atribut hidden tidak berpengaruh */
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+button,select{min-height:2.25rem}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+select{font:inherit;color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:none;margin:0;padding:0 28px}
+header.site{background:var(--bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+.logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
+.back-link:hover{background:rgba(212,175,55,.12)}
+.back-link .arr{display:inline-block}
+[dir="rtl"] .back-link .arr{transform:scaleX(-1)}
+#langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
+main{padding:26px 0 40px}
+h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
+h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+.qa-list{display:flex;flex-direction:column;gap:14px}
+.qa{background:var(--bg);border:1px solid transparent;border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
+.qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
+.qa h2 .qa-num{color:var(--gold)}
+.qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
+.qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
+.qa-a b{color:var(--text)}
+.faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
+.faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
+.act{scroll-margin-top:84px}
+.act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
+.activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.activation-steps li{display:flex;gap:12px;align-items:flex-start}
+.activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.activation-steps .step-txt{flex:1;min-width:0}
+.activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+.activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
+.contact{margin-top:36px;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:18px 20px}
+.contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
+.contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
+.contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
+[dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
+.contact ul b{color:var(--text)}
+.contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
+footer.site{margin-top:26px;background:var(--bg);border-top:3px solid var(--accent)}
+.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:26px 0 8px}
+.foot-grid h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.foot-grid ul{list-style:none;margin:0;padding:0}
+.foot-grid li{margin:3px 0}
+.foot-grid a,.foot-grid span{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0}
+.foot-grid .soc-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)}
+.foot-grid .soc-link:hover{color:var(--gold);text-decoration:underline}
+.foot-activation-link{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0;min-height:0;text-align:left;font-weight:400}
+.foot-activation-link:hover{color:var(--gold-2);text-decoration:underline}
+.pay-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pay-chips span{border:1px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+.bank-badge{display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;letter-spacing:.02em;color:#fff;border-radius:6px;padding:4px 10px;line-height:1.3;white-space:nowrap}
+.bb-mandiri{background:#003d79;box-shadow:inset 0 -3px 0 #ffcc00}
+.bb-bni{background:#f15a23}
+.bb-bca{background:#0060af}.bb-usdt{background:#26a17b}
+.foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0 2px;color:var(--text-2);font-size:13.5px}
+.foot-contact b{color:var(--text)}
+.foot-contact a{color:var(--gold-2);font-weight:700}
+.foot-bar{border-top:1px solid var(--border);padding:13px 0 18px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot-risk{margin:-6px 0 0;padding:0 0 18px;color:var(--muted);font-size:11.5px;line-height:1.6}
+@media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+h1{font-size:22px}
+.qa{padding:14px 15px}
+.qa h2{font-size:15.5px}
+#langSelect{width:158px;max-width:158px;font-size:12.5px;padding:6px 6px}
+}
+/* ---------- Halaman Profil ---------- */
+.prof-head{display:flex;align-items:center;gap:12px;min-width:0;margin:0 0 6px}
+.prof-avatar{flex:none;width:52px;height:52px;border-radius:50%;background:var(--gold);color:#111;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:800}
+.prof-head-name{font-size:18px;font-weight:800;line-height:1.3}
+.prof-head-email{margin:2px 0 0;color:var(--text-2);font-size:13.5px;word-break:break-word}
+.prof-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.prof-stat{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px 6px;text-align:center;min-width:0}
+.prof-stat b{display:block;font-size:19px;line-height:1.25;color:var(--gold-2);word-break:break-word}
+.prof-stat span{display:block;margin-top:2px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+/* Bar menu horizontal ala referensi: pill berikon, sejajar kiri-kanan; di HP boleh di-scroll ke samping supaya label tidak terpotong. */
+.prof-tabs{display:flex;gap:8px;flex-wrap:nowrap;overflow-x:auto;padding:16px 2px 8px;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.prof-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap}
+.prof-tab svg{width:16px;height:16px;flex:none}
+.prof-tab.on{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
+.prof-pane{display:none}
+.prof-pane.on{display:block}
+.prof-lic{display:grid;gap:8px}
+.prof-lic-item{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:12px}
+.prof-lic-item .t{font-weight:700;line-height:1.35}
+.prof-lic-item .m{font-size:13px;color:var(--text-2);margin-top:2px}
+.prof-pill{display:inline-block;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.prof-pill.ok{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
+.prof-pill.wait{background:#3a2f10;color:#f0d47a;border:1px solid #6b5a1f}
+.prof-meta{display:grid;gap:10px;margin-bottom:14px}
+.prof-meta .lbl{font-size:12px;font-weight:700;color:var(--text-2)}
+.prof-meta .val{font-weight:700;word-break:break-word}
+.field .lbl{display:block;font-weight:600;margin-bottom:5px;font-size:13.5px}
+.member-id-val{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);padding:10px 12px;font-size:16px;font-weight:700;letter-spacing:.02em;min-height:44px;display:flex;align-items:center;cursor:pointer;word-break:break-word}
+.member-id-val:hover{border-color:var(--gold)}
+.member-id-val:focus-visible{outline:2px solid var(--gold);outline-offset:1px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:600;margin-bottom:5px;font-size:13.5px}
+.field input,.field select{width:100%;border:1px solid var(--border);border-radius:8px;background:var(--surface-2);color:var(--text);padding:10px 12px;font-size:14px;min-height:44px}
+.field input:disabled{opacity:.75}
+.field-hint{color:var(--text-2);font-size:12.5px;margin-top:4px}
+.auth-err{color:var(--danger);font-size:13px;min-height:1.2em;margin:6px 0}
+.auth-err:empty{min-height:0;margin:0}
+.btn{border-radius:8px;font-weight:700;padding:0 22px;min-height:2.9rem;display:inline-flex;align-items:center;gap:8px;justify-content:center;text-decoration:none}
+.btn-solid{background:var(--gold);color:var(--ink-on-gold)}
+.btn-solid:hover{background:var(--gold-2)}
+.btn-outline{border:1.5px solid var(--gold);color:var(--gold-2);background:var(--accent-soft)}
+.btn:disabled{opacity:.6}
+.empty{padding:38px 16px;text-align:center;color:var(--text-2)}
+.info-intro{margin:0;color:var(--text-2);font-size:14px;line-height:1.6}
+.order-item{border:1px solid var(--border);border-radius:10px;padding:16px 18px;margin-bottom:10px;background:var(--surface)}
+.order-item .oi-top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-weight:700;font-size:17px}
+.order-item .oi-code{color:var(--gold-2)}
+.order-item .oi-badge{display:inline-block;padding:4px 12px;border-radius:20px;font-size:14px;font-weight:700;white-space:nowrap}
+.order-item .oi-badge.st-paid{background:#12351f;color:#b6f0c8;border:1px solid #2a6b3f}
+.order-item .oi-badge.st-wait{background:#3d2f10;color:#ffe1a1;border:1px solid #7a5c1d}
+.order-item .oi-badge.st-cancelled{background:#2a2a33;color:#c9c9d4;border:1px solid #3a4157}
+.order-item .oi-dl{margin:10px 0 0;display:grid;grid-template-columns:110px 1fr;gap:4px 10px;font-size:15px}
+.order-item .oi-dl dt{color:var(--text-2)}
+.order-item .oi-dl dd{margin:0;word-break:break-word}
+.order-item .oi-status{color:var(--gold-2)}
+.order-item .oi-meta{color:var(--text-2);font-size:15px;margin-top:4px;line-height:1.5}
+.toast{position:fixed;left:50%;bottom:86px;transform:translateX(-50%) translateY(20px);background:#1c1710;color:#fff;padding:11px 18px;border-radius:6px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:80;max-width:92vw;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.3);border:1px solid rgba(212,175,55,.4)}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.free-pill{background:var(--ok);color:#06130b;font-size:10.5px;font-weight:900;letter-spacing:.05em;padding:2px 7px;border-radius:20px}
+.login-first{display:flex;justify-content:center;padding:26px 0}
+.login-first-card{background:var(--surface);border:1px solid rgba(212,175,55,.35);border-radius:12px;padding:26px 22px;text-align:center;max-width:420px;width:100%}
+.login-first-card .prof-avatar{margin:0 auto 12px;width:64px;height:64px;font-size:30px}
+.login-first-card h2{margin:0 0 6px;font-size:19px}
+.login-first-card p{margin:0 0 16px;color:var(--text-2);line-height:1.6}
+.login-first-card .btn{width:100%}
+/* ---------- Popup konfirmasi batalkan pesanan ---------- */
+.activation-modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:16px}
+.activation-modal.open{display:flex}
+.activation-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.74)}
+.activation-box{position:relative;width:min(440px,100%);max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:var(--surface);border:1px solid rgba(212,175,55,.55);border-radius:14px;box-shadow:0 24px 60px rgba(0,0,0,.6);overflow:hidden}
+.activation-head{display:flex;align-items:flex-start;gap:12px;padding:18px 18px 14px;border-bottom:1px solid var(--border);flex:none;background:var(--surface)}
+.activation-head h2{margin:0;font-size:19px;line-height:1.3;color:var(--text)}
+.activation-head p{margin:4px 0 0;color:var(--text-2);font-size:13.5px;line-height:1.45}
+.activation-close{margin-left:auto;flex:none;width:44px;height:44px;min-height:44px;border-radius:50%;background:var(--surface-2);border:1px solid var(--border);color:var(--text);font-size:28px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0 0 3px}
+.activation-close:hover{border-color:var(--gold);color:var(--gold-2);background:rgba(212,175,55,.12)}
+.activation-body{padding:18px;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.activation-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.activation-actions .btn{min-height:2.6rem;padding:0 16px;font-size:13.5px}
+@media (max-width:640px){
+.activation-modal{padding:12px;align-items:flex-end}
+.activation-box{max-height:calc(100dvh - 24px);border-radius:14px 14px 10px 10px}
+.activation-head{padding:16px 16px 12px}
+.activation-body{padding:16px}
+.activation-actions .btn{flex:1;justify-content:center}
+}
+/* Sub-menu filter daftar pesanan: Aktif / Dibatalkan. */
+.ord-filter{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.ord-filter-btn{flex:0 0 auto;padding:8px 14px;border:1px solid var(--border);border-radius:10px;background:var(--surface);color:var(--text-2);font-weight:700;font-size:13.5px;white-space:nowrap;min-height:38px}
+.ord-filter-btn.sel{background:rgba(212,175,55,.14);color:var(--gold-2);border-color:var(--gold)}
+@media (max-width:640px){.wrap{padding:0 12px}header.site .wrap{padding:10px 12px}}
+</style>
   </head>
   <body>
     <header class="site">
