@@ -26,6 +26,7 @@ header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: public, max-age=300');
 
 $TTL = 3600;                 /* cache 1 jam */
+$TTL_EMPTY = 900;            /* hasil kosong (akhir pekan): cek lagi 15 menit */
 $MAX_EVENTS = 8;
 $GRACE_SECONDS = 2 * 3600;   /* event yang baru lewat < 2 jam tetap tampil */
 $cacheDir = __DIR__ . '/cache';
@@ -143,6 +144,19 @@ function cal_attach_urls(array $events, ?string $xmlBody): array
     return $events;
 }
 
+/* Saring event cache yang sudah lewat > grace — cache lama TIDAK PERNAH
+   menyajikan event basi (bug akhir pekan 19 Des 2026). */
+function cal_filter_fresh(array $events, int $cutoff): array
+{
+    return array_values(array_filter($events, function ($e) use ($cutoff) {
+        if (!is_array($e) || empty($e['date_iso'])) {
+            return false;
+        }
+        $ts = strtotime((string) $e['date_iso']);
+        return $ts !== false && $ts >= $cutoff;
+    }));
+}
+
 /* ---------- sajikan cache bila masih segar ---------- */
 $now = time();
 $cached = null;
@@ -150,17 +164,25 @@ if (is_file($cacheFile)) {
     $raw = @file_get_contents($cacheFile);
     if ($raw !== false && $raw !== '') {
         $decoded = json_decode($raw, true);
-        if (is_array($decoded) && !empty($decoded['events']) && is_array($decoded['events'])) {
-            $cached = $decoded;
+        if (is_array($decoded) && isset($decoded['events']) && is_array($decoded['events'])) {
+            $cached = $decoded; /* cache kosong pun valid (akhir pekan) */
         }
     }
 }
-if ($cached !== null && isset($cached['fetched_at']) && ($now - (int) $cached['fetched_at']) < $TTL) {
-    cal_json([
-        'ok' => true,
-        'updated_at' => $cached['updated_at'] ?? gmdate('c', (int) $cached['fetched_at']),
-        'events' => array_slice($cached['events'], 0, $MAX_EVENTS),
-    ]);
+$cutoff = $now - $GRACE_SECONDS;
+if ($cached !== null && isset($cached['fetched_at'])) {
+    $age = $now - (int) $cached['fetched_at'];
+    $freshEvents = cal_filter_fresh($cached['events'], $cutoff);
+    $ttl = $freshEvents === [] ? $TTL_EMPTY : $TTL;
+    if ($age < $ttl && ($freshEvents !== [] || $cached['events'] === [])) {
+        cal_json([
+            'ok' => true,
+            'updated_at' => $cached['updated_at'] ?? gmdate('c', (int) $cached['fetched_at']),
+            'events' => array_slice($freshEvents, 0, $MAX_EVENTS),
+        ]);
+    }
+    /* Cache berisi event yang semuanya sudah lewat: jangan sajikan,
+       lanjut ambil feed segar (termasuk minggu depan). */
 }
 
 /* ---------- ambil feed segar ---------- */
@@ -168,7 +190,6 @@ $events = cal_parse_json_feed(cal_fetch('https://nfs.faireconomy.media/ff_calend
 $events = cal_attach_urls($events, cal_fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.xml'));
 
 /* Saring event yang sudah lewat > 2 jam — daftar tergeser otomatis */
-$cutoff = $now - $GRACE_SECONDS;
 $events = array_values(array_filter($events, function ($e) use ($cutoff) {
     return $e['ts'] >= $cutoff;
 }));
@@ -195,15 +216,31 @@ if (count($events) < $MAX_EVENTS) {
 }
 
 if ($events === []) {
-    /* Feed gagal total: sajikan cache lama bila ada, selain itu ok:false */
+    /* Tidak ada event mendatang: minggu ini habis dan feed minggu depan
+       belum terbit (biasa di Sabtu), atau feed gagal. Sajikan cache HANYA
+       bila isinya masih mendatang; event basi tidak pernah ditampilkan.
+       Hasil kosong di-cache 15 menit supaya feed minggu depan cepat
+       tertangkap begitu terbit, tanpa menghantam feed tiap request. */
     if ($cached !== null) {
-        cal_json([
-            'ok' => true,
-            'updated_at' => $cached['updated_at'] ?? null,
-            'events' => array_slice($cached['events'], 0, $MAX_EVENTS),
-        ]);
+        $freshEvents = cal_filter_fresh($cached['events'], $cutoff);
+        if ($freshEvents !== []) {
+            cal_json([
+                'ok' => true,
+                'updated_at' => $cached['updated_at'] ?? null,
+                'events' => array_slice($freshEvents, 0, $MAX_EVENTS),
+            ]);
+        }
     }
-    cal_json(['ok' => false, 'updated_at' => null, 'events' => []]);
+    if (!is_dir($cacheDir)) {
+        @mkdir($cacheDir, 0775, true);
+    }
+    if (is_dir($cacheDir) && is_writable($cacheDir)) {
+        @file_put_contents($cacheFile, json_encode([
+            'ok' => true, 'updated_at' => gmdate('c', $now),
+            'fetched_at' => $now, 'events' => [],
+        ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
+    }
+    cal_json(['ok' => true, 'updated_at' => gmdate('c', $now), 'events' => []]);
 }
 
 /* Urutan: dampak dulu (High > Medium > Low > Holiday), lalu waktu */
