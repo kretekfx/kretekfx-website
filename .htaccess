@@ -10,4 +10,21 @@
   <FilesMatch "\.(webp|jpg|jpeg|png|ico)$">
     Header set Cache-Control "public, max-age=2592000"
   </FilesMatch>
+
+  # Header keamanan (audit PageSpeed 19 Des 2026)
+  # HSTS: paksa HTTPS 1 tahun, tanpa preload (preload sulit dibatalkan)
+  Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+  # Anti-clickjacking: situs tidak boleh ditempel iframe situs lain
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Browser tidak menebak-nebak tipe file
+  Header always set X-Content-Type-Options "nosniff"
+  # Referrer dibatasi saat keluar ke situs lain
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  # Fitur perangkat yang tidak dipakai toko dimatikan
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=(), usb=()"
+  # Isolasi jendela, popup (Telegram/WhatsApp/Forex Factory) tetap boleh
+  Header always set Cross-Origin-Opener-Policy "same-origin-allow-popups"
+  # CSP sengaja TIDAK dipasang: SPA ini memakai inline script/style besar
+  # tanpa nonce/hash; CSP ketat akan memecah situs, CSP longgar
+  # (unsafe-inline) tidak memberi perlindungan nyata.
 </IfModule>
