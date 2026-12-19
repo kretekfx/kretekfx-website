@@ -10,10 +10,11 @@
  *
  * Update: cache file cache/calendar.json TTL 1 jam, jadi data selalu segar
  * (jauh lebih sering dari harian). Event yang sudah lewat > 2 jam dibuang,
- * sehingga daftar otomatis tergeser ke event berikutnya. Bila event minggu
- * ini yang tersisa < 8, feed minggu depan ikut diambil dan digabung.
- * Urutan: dampak dulu (High > Medium > Low > Holiday), lalu waktu.
- * Maksimal 8 event.
+ * sehingga daftar otomatis tergeser ke event berikutnya. Feed minggu ini
+ * DAN minggu depan selalu digabung (permintaan user 19 Des 2026: tampilkan
+ * ~2 minggu ke depan, bukan hari ini saja), didedupe, lalu diurutkan
+ * kronologis (dampak hanya penentu urutan pada jam yang sama). Semua event
+ * sampai akhir minggu depan dikembalikan, tanpa potongan jumlah.
  *
  * Balasan JSON: {ok, updated_at, events:[{title,country,impact,date_iso,
  * forecast,previous,url}]}. Bila feed gagal dan cache ada, cache disajikan.
@@ -27,7 +28,7 @@ header('Cache-Control: public, max-age=300');
 
 $TTL = 3600;                 /* cache 1 jam */
 $TTL_EMPTY = 900;            /* hasil kosong (akhir pekan): cek lagi 15 menit */
-$MAX_EVENTS = 8;
+$CACHE_VERSION = 2; /* v2: gabungan 2 minggu kronologis (cache v1 = 8 event urut dampak, jangan dipakai) */
 $GRACE_SECONDS = 2 * 3600;   /* event yang baru lewat < 2 jam tetap tampil */
 $cacheDir = __DIR__ . '/cache';
 $cacheFile = $cacheDir . '/calendar.json';
@@ -164,7 +165,8 @@ if (is_file($cacheFile)) {
     $raw = @file_get_contents($cacheFile);
     if ($raw !== false && $raw !== '') {
         $decoded = json_decode($raw, true);
-        if (is_array($decoded) && isset($decoded['events']) && is_array($decoded['events'])) {
+        if (is_array($decoded) && isset($decoded['events']) && is_array($decoded['events'])
+            && (int) ($decoded['v'] ?? 0) === $CACHE_VERSION) {
             $cached = $decoded; /* cache kosong pun valid (akhir pekan) */
         }
     }
@@ -178,42 +180,39 @@ if ($cached !== null && isset($cached['fetched_at'])) {
         cal_json([
             'ok' => true,
             'updated_at' => $cached['updated_at'] ?? gmdate('c', (int) $cached['fetched_at']),
-            'events' => array_slice($freshEvents, 0, $MAX_EVENTS),
+            'events' => $freshEvents,
         ]);
     }
     /* Cache berisi event yang semuanya sudah lewat: jangan sajikan,
        lanjut ambil feed segar (termasuk minggu depan). */
 }
 
-/* ---------- ambil feed segar ---------- */
-$events = cal_parse_json_feed(cal_fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json'));
-$events = cal_attach_urls($events, cal_fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.xml'));
+/* ---------- ambil feed segar: minggu ini + minggu depan selalu ----------
+   URL event dipasangkan per feed (XML minggu yang sama) supaya event
+   berjudul sama di minggu berbeda tidak tertukar URL-nya. Feed nextweek
+   kadang 404 sebelum diterbitkan (biasa di Sabtu) — bila gagal, sajikan
+   minggu ini saja; begitu terbit, cache kosong/1 jam menangkapnya. */
+$events = cal_attach_urls(
+    cal_parse_json_feed(cal_fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.json')),
+    cal_fetch('https://nfs.faireconomy.media/ff_calendar_thisweek.xml')
+);
+$next = cal_attach_urls(
+    cal_parse_json_feed(cal_fetch('https://nfs.faireconomy.media/ff_calendar_nextweek.json')),
+    cal_fetch('https://nfs.faireconomy.media/ff_calendar_nextweek.xml')
+);
 
-/* Saring event yang sudah lewat > 2 jam — daftar tergeser otomatis */
-$events = array_values(array_filter($events, function ($e) use ($cutoff) {
-    return $e['ts'] >= $cutoff;
-}));
-
-/* Pergantian minggu: bila sisa event minggu ini < 8, gabung minggu depan.
-   Feed nextweek kadang 404 sebelum diterbitkan — bila gagal, sajikan
-   yang ada saja. */
-if (count($events) < $MAX_EVENTS) {
-    $next = cal_parse_json_feed(cal_fetch('https://nfs.faireconomy.media/ff_calendar_nextweek.json'));
-    if ($next !== []) {
-        $next = cal_attach_urls($next, cal_fetch('https://nfs.faireconomy.media/ff_calendar_nextweek.xml'));
-        $seen = [];
-        foreach ($events as $e) {
-            $seen[strtolower($e['country'] . '|' . $e['title'] . '|' . $e['ts'])] = true;
-        }
-        foreach ($next as $e) {
-            $key = strtolower($e['country'] . '|' . $e['title'] . '|' . $e['ts']);
-            if ($e['ts'] >= $cutoff && !isset($seen[$key])) {
-                $events[] = $e;
-                $seen[$key] = true;
-            }
-        }
+/* Gabung + dedupe (mata uang + judul + waktu) + saring event yang sudah
+   lewat > 2 jam — daftar tergeser otomatis, tidak pernah basi. */
+$seen = [];
+$merged = [];
+foreach (array_merge($events, $next) as $e) {
+    $key = strtolower($e['country'] . '|' . $e['title'] . '|' . $e['ts']);
+    if ($e['ts'] >= $cutoff && !isset($seen[$key])) {
+        $merged[] = $e;
+        $seen[$key] = true;
     }
 }
+$events = $merged;
 
 if ($events === []) {
     /* Tidak ada event mendatang: minggu ini habis dan feed minggu depan
@@ -227,7 +226,7 @@ if ($events === []) {
             cal_json([
                 'ok' => true,
                 'updated_at' => $cached['updated_at'] ?? null,
-                'events' => array_slice($freshEvents, 0, $MAX_EVENTS),
+                'events' => $freshEvents,
             ]);
         }
     }
@@ -236,6 +235,7 @@ if ($events === []) {
     }
     if (is_dir($cacheDir) && is_writable($cacheDir)) {
         @file_put_contents($cacheFile, json_encode([
+            'v' => $CACHE_VERSION,
             'ok' => true, 'updated_at' => gmdate('c', $now),
             'fetched_at' => $now, 'events' => [],
         ], JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES), LOCK_EX);
@@ -243,16 +243,14 @@ if ($events === []) {
     cal_json(['ok' => true, 'updated_at' => gmdate('c', $now), 'events' => []]);
 }
 
-/* Urutan: dampak dulu (High > Medium > Low > Holiday), lalu waktu */
+/* Urutan kronologis untuk tampilan per hari; pada jam yang sama dampak
+   lebih besar tampil dulu (High > Medium > Low > Holiday). */
 usort($events, function ($a, $b) {
-    $ra = cal_impact_rank($a['impact']);
-    $rb = cal_impact_rank($b['impact']);
-    if ($ra !== $rb) {
-        return $ra <=> $rb;
+    if ($a['ts'] !== $b['ts']) {
+        return $a['ts'] <=> $b['ts'];
     }
-    return $a['ts'] <=> $b['ts'];
+    return cal_impact_rank($a['impact']) <=> cal_impact_rank($b['impact']);
 });
-$events = array_slice($events, 0, $MAX_EVENTS);
 
 $outEvents = [];
 foreach ($events as $e) {
@@ -268,6 +266,7 @@ foreach ($events as $e) {
 }
 
 $payload = [
+    'v' => $CACHE_VERSION,
     'ok' => true,
     'updated_at' => gmdate('c', $now),
     'fetched_at' => $now,
