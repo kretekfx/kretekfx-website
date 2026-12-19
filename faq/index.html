@@ -20,95 +20,91 @@
     
     <meta name="description" content="Bantuan &amp; FAQ Kretek FX — apa itu Kretek FX, PhantomTrading, Golden Zone, dan Copy Trade, plus cara beli, pembayaran, pengiriman lisensi, dan aktivasi." />
     <style>
-      :root{
-        --accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
-        --bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
-        --text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
-        --border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
-        --shadow:0 1px 3px rgba(0,0,0,.55);
-        --header-bg:#0a0b11;
-        --gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
-      }
-      *{box-sizing:border-box}
-      html{scroll-behavior:smooth}
-      body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
-        background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
-      button,select{min-height:2.25rem}
-      button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
-      select{font:inherit;color:var(--text)}
-      a{color:var(--accent);text-decoration:none}
-      .wrap{max-width:none;margin:0;padding:0 28px}
-
-      header.site{background:var(--bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
-      header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
-      .logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
-      .logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
-      .head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-      .back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
-      .back-link:hover{background:rgba(212,175,55,.12)}
-      .back-link .arr{display:inline-block}
-      [dir="rtl"] .back-link .arr{transform:scaleX(-1)}
-      #langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
-
-      main{padding:26px 0 40px}
-      h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
-      h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
-      .qa-list{display:flex;flex-direction:column;gap:14px}
-      .qa{background:var(--bg);border:1px solid transparent;border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
-      .qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
-      .qa h2 .qa-num{color:var(--gold)}
-      .qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
-      .qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
-      .qa-a b{color:var(--text)}
-      .faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
-      .faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
-
-      .act{scroll-margin-top:84px}
-      .act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
-      .activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
-      .activation-steps li{display:flex;gap:12px;align-items:flex-start}
-      .activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
-      .activation-steps .step-txt{flex:1;min-width:0}
-      .activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
-      .activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
-
-      .contact{margin-top:36px;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:18px 20px}
-      .contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
-      .contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
-      .contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
-      [dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
-      .contact ul b{color:var(--text)}
-      .contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
-      footer.site{margin-top:26px;background:var(--bg);border-top:3px solid var(--accent)}
-            .foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:26px 0 8px}
-            .foot-grid h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
-            .foot-grid ul{list-style:none;margin:0;padding:0}
-            .foot-grid li{margin:3px 0}
-            .foot-grid a,.foot-grid span{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0}
-            .foot-grid .soc-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)}
-            .foot-grid .soc-link:hover{color:var(--gold);text-decoration:underline}
-            .foot-activation-link{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0;min-height:0;text-align:left;font-weight:400}
-            .foot-activation-link:hover{color:var(--gold-2);text-decoration:underline}
-            .pay-chips{display:flex;flex-wrap:wrap;gap:5px}
-            .pay-chips span{border:1px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
-            .bank-badge{display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;letter-spacing:.02em;color:#fff;border-radius:6px;padding:4px 10px;line-height:1.3;white-space:nowrap}
-            .bb-mandiri{background:#003d79;box-shadow:inset 0 -3px 0 #ffcc00}
-            .bb-bni{background:#f15a23}
-            .bb-bca{background:#0060af}.bb-usdt{background:#26a17b}
-            .foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0 2px;color:var(--text-2);font-size:13.5px}
-            .foot-contact b{color:var(--text)}
-            .foot-contact a{color:var(--gold-2);font-weight:700}
-            .foot-bar{border-top:1px solid var(--border);padding:13px 0 18px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-    .foot-risk{margin:-6px 0 0;padding:0 0 18px;color:var(--muted);font-size:11.5px;line-height:1.6}
-            @media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
-      @media (max-width:640px){
-        h1{font-size:22px}
-        .qa{padding:14px 15px}
-        .qa h2{font-size:15.5px}
-        #langSelect{width:158px;max-width:158px;font-size:12.5px;padding:6px 6px}
-      }
-      @media (max-width:640px){.wrap{padding:0 12px}header.site .wrap{padding:10px 12px}}
-    </style>
+:root{
+--accent:#d4af37; --accent-dark:#0b0b0d; --accent-soft:#28220f;
+--bg:#06070c; --surface:#10131d; --surface-2:#1a1f2e;
+--text:#f4efe1; --text-2:#b3ac9a; --muted:#8a8474;
+--border:#2d3247; --danger:#ff7a85; --star:#e8b64a; --ok:#4cc983;
+--shadow:0 1px 3px rgba(0,0,0,.55);
+--header-bg:#0a0b11;
+--gold:#d4af37; --gold-2:#f0d47a; --ink-on-gold:#171204;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+background:var(--bg);color:var(--text);font-size:14px;line-height:1.45}
+button,select{min-height:2.25rem}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+select{font:inherit;color:var(--text)}
+a{color:var(--accent);text-decoration:none}
+.wrap{max-width:none;margin:0;padding:0 28px}
+header.site{background:var(--bg);position:sticky;top:0;z-index:40;box-shadow:var(--shadow)}
+header.site .wrap{display:flex;align-items:center;gap:10px;padding:10px 28px;flex-wrap:wrap}
+.logo{display:flex;flex-direction:column;color:#fff;font-weight:800;font-size:20px;letter-spacing:-.5px;line-height:1.05;white-space:nowrap}
+.logo small{font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;opacity:.85;color:var(--gold-2)}
+.head-right{margin-left:auto;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--gold-2);font-weight:700;font-size:13.5px;padding:6px 10px;border:1px solid rgba(212,175,55,.5);border-radius:8px}
+.back-link:hover{background:rgba(212,175,55,.12)}
+.back-link .arr{display:inline-block}
+[dir="rtl"] .back-link .arr{transform:scaleX(-1)}
+#langSelect{background:var(--surface-2);border:1px solid var(--border);border-radius:8px;padding:6px 8px;font-size:13.5px;max-width:170px}
+main{padding:26px 0 40px}
+h1{margin:0 0 20px;font-size:26px;line-height:1.25;color:var(--text);padding-bottom:12px;border-bottom:2px solid rgba(212,175,55,.55)}
+h2.sec{margin:34px 0 14px;font-size:20px;color:var(--text);padding-bottom:8px;border-bottom:1px solid var(--border)}
+.qa-list{display:flex;flex-direction:column;gap:14px}
+.qa{background:var(--bg);border:1px solid transparent;border-radius:12px;padding:16px 18px;scroll-margin-top:84px}
+.qa h2{margin:0 0 8px;font-size:16.5px;line-height:1.4;color:var(--gold-2)}
+.qa h2 .qa-num{color:var(--gold)}
+.qa-a{color:var(--text-2);font-size:14.5px;line-height:1.7}
+.qa-a a{color:var(--gold-2);font-weight:700;word-break:break-word}
+.qa-a b{color:var(--text)}
+.faq-act-btn{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:8px;border:1px solid var(--gold);background:none;color:var(--gold-2);font-weight:700;font-size:13px;cursor:pointer}
+.faq-act-btn:hover{background:var(--gold);color:var(--ink-on-gold)}
+.act{scroll-margin-top:84px}
+.act-intro{margin:0 0 16px;color:var(--text-2);font-size:14px;line-height:1.6}
+.activation-steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:14px}
+.activation-steps li{display:flex;gap:12px;align-items:flex-start}
+.activation-steps .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:var(--ink-on-gold);font-weight:800;font-size:14px;display:flex;align-items:center;justify-content:center;margin-top:1px}
+.activation-steps .step-txt{flex:1;min-width:0}
+.activation-steps .step-txt b{display:block;font-size:14.5px;color:var(--text);margin-bottom:2px}
+.activation-steps .step-txt span{color:var(--text-2);font-size:13.5px;line-height:1.5}
+.contact{margin-top:36px;background:var(--bg);border:1px solid transparent;border-radius:12px;padding:18px 20px}
+.contact h2{margin:0 0 8px;font-size:18px;color:var(--text)}
+.contact p{margin:0 0 12px;color:var(--text-2);font-size:14px;line-height:1.6}
+.contact ul{margin:0;padding-left:18px;color:var(--text-2);font-size:14px;line-height:1.9}
+[dir="rtl"] .contact ul{padding-left:0;padding-right:18px}
+.contact ul b{color:var(--text)}
+.contact ul a{color:var(--gold-2);font-weight:700;word-break:break-word}
+footer.site{margin-top:26px;background:var(--bg);border-top:3px solid var(--accent)}
+.foot-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;padding:26px 0 8px}
+.foot-grid h4{margin:0 0 10px;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--text)}
+.foot-grid ul{list-style:none;margin:0;padding:0}
+.foot-grid li{margin:3px 0}
+.foot-grid a,.foot-grid span{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0}
+.foot-grid .soc-link{display:inline-flex;align-items:center;gap:7px;font-weight:700;color:var(--gold-2)}
+.foot-grid .soc-link:hover{color:var(--gold);text-decoration:underline}
+.foot-activation-link{color:var(--text-2);font-size:13px;display:inline-block;padding:3px 0;min-height:0;text-align:left;font-weight:400}
+.foot-activation-link:hover{color:var(--gold-2);text-decoration:underline}
+.pay-chips{display:flex;flex-wrap:wrap;gap:5px}
+.pay-chips span{border:1px solid var(--border);border-radius:3px;padding:3px 8px;font-size:11.5px;font-weight:700;color:var(--text-2)}
+.bank-badge{display:inline-flex;align-items:center;font-weight:800;font-size:12.5px;letter-spacing:.02em;color:#fff;border-radius:6px;padding:4px 10px;line-height:1.3;white-space:nowrap}
+.bb-mandiri{background:#003d79;box-shadow:inset 0 -3px 0 #ffcc00}
+.bb-bni{background:#f15a23}
+.bb-bca{background:#0060af}.bb-usdt{background:#26a17b}
+.foot-contact{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;padding:14px 0 2px;color:var(--text-2);font-size:13.5px}
+.foot-contact b{color:var(--text)}
+.foot-contact a{color:var(--gold-2);font-weight:700}
+.foot-bar{border-top:1px solid var(--border);padding:13px 0 18px;color:var(--muted);font-size:12.5px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.foot-risk{margin:-6px 0 0;padding:0 0 18px;color:var(--muted);font-size:11.5px;line-height:1.6}
+@media (max-width:900px){.foot-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){
+h1{font-size:22px}
+.qa{padding:14px 15px}
+.qa h2{font-size:15.5px}
+#langSelect{width:158px;max-width:158px;font-size:12.5px;padding:6px 6px}
+}
+@media (max-width:640px){.wrap{padding:0 12px}header.site .wrap{padding:10px 12px}}
+</style>
   </head>
   <body>
     <header class="site">
