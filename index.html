@@ -816,7 +816,7 @@ border-radius:8px;padding:11px 12px;background:rgba(212,175,55,.08);min-height:4
 .cal-list li:last-child{border-bottom:0}
 .cal-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;text-decoration:none;color:var(--text)}
 .cal-row:hover .cal-title{color:var(--gold-2)}
-.cal-time{flex:none;width:62px;text-align:right;line-height:1.25}
+.cal-time{flex:none;width:52px;text-align:right;line-height:1.25}
 .cal-time span{display:block;font-size:11px;color:var(--muted);white-space:nowrap}
 .cal-time b{font-size:14.5px}
 .cal-time small{display:block;font-size:10px;color:var(--muted);letter-spacing:1px}
@@ -836,6 +836,13 @@ border-radius:8px;padding:11px 12px;background:rgba(212,175,55,.08);min-height:4
 .cal-legend .cal-folder{width:17px;height:12px;margin-top:4px}
 .cal-foot{color:var(--muted);font-size:11.5px;line-height:1.55;margin-top:10px}
 .cal-msg{color:var(--muted);font-size:13.5px;line-height:1.6;padding:6px 0}
+.cal-scroll{max-height:560px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;padding-right:6px;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.22) transparent}
+.cal-scroll::-webkit-scrollbar{width:6px}
+.cal-scroll::-webkit-scrollbar-thumb{background:rgba(255,255,255,.22);border-radius:3px}
+.cal-day{position:sticky;top:0;z-index:2;background:var(--bg);color:var(--gold-2);font-size:12.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;padding:12px 0 6px;border-bottom:1px solid rgba(255,255,255,.1)}
+.cal-day:first-child{padding-top:2px}
+.cal-row-high{background:rgba(226,59,59,.07);border-radius:8px;padding-left:8px;padding-right:8px;margin:2px 0;box-sizing:border-box}
+.cal-row-high .cal-title{color:#ffc9c9}
 .cal-row{cursor:pointer;background:none;border:0;width:100%;text-align:left;font-family:inherit}
 .cal-badge{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);border-radius:20px;padding:4px 11px;font-size:12px;font-weight:800;color:var(--text)}
 .cal-pop-meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:2px 0 12px}
@@ -6898,9 +6905,10 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
 
     /* ===== Sidebar homepage: widget Produk + Kalender Ekonomi Forex Factory =====
-       Data kalender dari api/calendar.php (cache server 1 jam; urutan dampak
-       dulu baru jam; event lewat tergeser otomatis). Nama event tetap Inggris
-       dari sumber; judul/legenda/label/format tanggal ikut bahasa. */
+       Data kalender dari api/calendar.php (cache server 1 jam; gabungan minggu
+       ini + minggu depan, kronologis, dikelompokkan per hari WIB dalam area
+       scroll; event lewat tergeser otomatis). Nama event tetap Inggris dari
+       sumber; judul/legenda/label/format tanggal ikut bahasa. */
     var calCache = null; /* {ok, updated_at, events} | null = belum dimuat */
     function calImpClass(impact){
       var v = String(impact||"").toLowerCase();
@@ -6963,12 +6971,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     }
     function calDateParts(iso){
       var d = new Date(iso);
-      if(isNaN(d.getTime())) return {day:"", time:""};
+      if(isNaN(d.getTime())) return {day:"", dayLong:"", key:"", time:"", ts:0};
       try{
         var day = new Intl.DateTimeFormat(loc(), {weekday:"short", day:"numeric", month:"short", timeZone:"Asia/Jakarta"}).format(d);
+        var dayLong = new Intl.DateTimeFormat(loc(), {weekday:"long", day:"numeric", month:"short", timeZone:"Asia/Jakarta"}).format(d);
         var time = new Intl.DateTimeFormat(loc(), {hour:"2-digit", minute:"2-digit", hour12:false, timeZone:"Asia/Jakarta"}).format(d);
-        return {day:day, time:time};
-      }catch(e){ return {day:"", time:""}; }
+        var kp = new Intl.DateTimeFormat("en-CA", {year:"numeric", month:"2-digit", day:"2-digit", timeZone:"Asia/Jakarta"}).formatToParts(d);
+        var kv = {}; kp.forEach(function(x){ kv[x.type] = x.value; });
+        return {day:day, dayLong:dayLong, key:kv.year+"-"+kv.month+"-"+kv.day, time:time, ts:d.getTime()};
+      }catch(e){ return {day:"", dayLong:"", key:"", time:"", ts:d.getTime()}; }
     }
     function renderSidebarProducts(){
       var ul = document.getElementById("sideProdList");
@@ -6996,20 +7007,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         body.innerHTML = '<p class="cal-msg">'+esc(t("calEmpty"))+'</p>';
         return;
       }
-      var rows = calCache.events.map(function(e, idx){
-        var parts = calDateParts(e.date_iso);
+      /* Kronologis (backend sudah begitu; urut ulang defensif untuk cache
+         lama), idx asli dipertahankan untuk popup. */
+      var items = calCache.events.map(function(e, idx){
+        return {e:e, idx:idx, parts:calDateParts(e.date_iso)};
+      }).sort(function(a, b){ return a.parts.ts - b.parts.ts; });
+      var rows = "", lastKey = null;
+      items.forEach(function(it){
+        var e = it.e, parts = it.parts;
+        if(parts.key !== lastKey){
+          lastKey = parts.key;
+          rows += '<li class="cal-day">'+esc(parts.dayLong || parts.day)+'</li>';
+        }
         var meta = [];
         if(e.forecast) meta.push(t("calForecast")+" "+e.forecast);
         if(e.previous) meta.push(t("calPrevious")+" "+e.previous);
-        return '<li><button type="button" class="cal-row" data-cal-idx="'+idx+'">'+
-          '<span class="cal-time"><span>'+esc(parts.day)+'</span><b>'+esc(parts.time)+'</b><small>'+esc(t("calTz"))+'</small></span>'+
+        var high = String(e.impact||"").toLowerCase() === "high";
+        rows += '<li><button type="button" class="cal-row'+(high ? ' cal-row-high' : '')+'" data-cal-idx="'+it.idx+'">'+
+          '<span class="cal-time"><b>'+esc(parts.time)+'</b><small>'+esc(t("calTz"))+'</small></span>'+
           '<span class="cal-folder '+calImpClass(e.impact)+'" title="'+esc(calImpLabel(e.impact))+'"></span>'+
           '<span class="cal-main"><span class="cal-title"><span class="cal-ccy">'+esc(e.country)+'</span>'+esc(e.title)+'</span>'+
           (meta.length ? '<span class="cal-meta" style="display:block">'+esc(meta.join(" · "))+'</span>' : '')+
           '</span></button></li>';
-      }).join("");
+      });
       var upd = calCache.updated_at ? calDateParts(calCache.updated_at) : null;
-      body.innerHTML = '<ul class="cal-list">'+rows+'</ul>'+
+      body.innerHTML = '<div class="cal-scroll"><ul class="cal-list">'+rows+'</ul></div>'+
         '<div class="cal-legend">'+
         '<span><i class="cal-folder imp-high"></i>'+esc(t("calHigh"))+'</span>'+
         '<span><i class="cal-folder imp-med"></i>'+esc(t("calMed"))+'</span>'+
