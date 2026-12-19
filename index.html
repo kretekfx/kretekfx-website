@@ -6,6 +6,19 @@
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="assets/logo.jpg" />
     <title>Kretek FX — EA & Software Trading Forex + Copy Trade</title>
+    <meta name="description" content="Kretek FX: PhantomTrading software arbitrase trading Forex & Crypto lifetime dan Golden Zone setup indikator bawaan MT5. Copy trade gratis via Telegram, checkout aman di kretekfx.com." />
+    <link rel="canonical" href="https://kretekfx.com/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kretek FX" />
+    <meta property="og:title" content="Kretek FX — EA & Software Trading Forex + Copy Trade" />
+    <meta property="og:description" content="PhantomTrading software arbitrase Forex & Crypto lifetime, Golden Zone setup MT5, dan copy trade gratis. Bukan janji profit." />
+    <meta property="og:url" content="https://kretekfx.com/" />
+    <meta property="og:image" content="https://kretekfx.com/assets/banner.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kretek FX — EA & Software Trading Forex + Copy Trade" />
+    <meta name="twitter:description" content="PhantomTrading lifetime, Golden Zone setup MT5, copy trade gratis via Telegram." />
+    <meta name="twitter:image" content="https://kretekfx.com/assets/banner.webp" />
+    <link rel="preload" as="image" href="assets/banner.webp" fetchpriority="high" />
     <style>
       :root{
         /* Tema Kretek FX: hitam / navy gelap + aksen emas (menyesuaikan logo) */
@@ -864,6 +877,27 @@
     <script>/* CTA ajakan hanya di home: tentukan class sebelum paint pertama dari view tersimpan (anti-flash saat refresh di detail/cart/checkout/success) */
     (function(){ var v="home"; try{ var s=JSON.parse(sessionStorage.getItem("kfx_view")||"null"); if(s && ["detail","cart","checkout","success"].indexOf(s.view)!==-1) v=s.view; }catch(e){} document.documentElement.classList.toggle("kfx-view-home", v==="home"); })();
     </script>
+
+    <style>
+      /* Audit 19 Des 2026: CLS, pencarian, toast, aksesibilitas */
+      :root{--muted:#aca38d;--text-2:#c2bba6}
+      .hero-banner-media{aspect-ratio:2736/912;overflow:hidden}
+      .hero-banner-media img{width:100%;height:100%;object-fit:cover;object-position:center}
+      .logo img{width:48px;height:48px;aspect-ratio:1/1}
+      #featuredWrap{min-height:340px}
+      #calBody{min-height:320px}
+      .home-sidebar .hs-widget{min-height:120px}
+      .thumb img{width:100%;height:100%;object-fit:cover}
+      .searchbar{flex:1 1 340px;min-width:min(340px,100%)}
+      .searchbar input{min-width:0}
+      .toast{top:84px;bottom:auto;z-index:90}
+      .icon-btn,.menu-btn,.nav-close{min-width:44px;min-height:44px}
+      .soc-link{display:inline-flex;align-items:center;min-height:44px;padding:6px 4px}
+      .bottom-nav a,.bottom-nav button{min-height:48px}
+      .sort-btns button,.chip{min-height:40px}
+      a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+      @media (max-width:640px){#featuredWrap{min-height:520px}#calBody{min-height:280px}.toast{top:128px}}
+    </style>
   </head>
   <body>
 
@@ -874,16 +908,16 @@
     <header class="site">
       <div class="wrap">
         <div class="header-main">
-          <button type="button" class="menu-btn" id="menuBtn" aria-label="Buka menu" aria-expanded="false" aria-controls="navDrawer">
+          <button type="button" class="menu-btn" id="menuBtn" data-i18n-aria="menuTitle" aria-label="Menu" aria-expanded="false" aria-controls="navDrawer">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></svg>
           </button>
           <button class="logo" id="logoBtn" aria-label="Kretek FX — kembali ke beranda">
-            <img src="assets/logo.jpg" alt="Logo Kretek FX" />
+            <img src="assets/logo.jpg" width="96" height="96" alt="Logo Kretek FX" />
             <span>KRETEK FX<small data-i18n="logoSub">Forex &amp; Copy Trade</small></span>
           </button>
           <form class="searchbar" id="searchForm" role="search">
-            <input id="searchInput" type="search" placeholder="Cari produk di Kretek FX…" data-i18n-ph="searchPh" aria-label="Cari produk" autocomplete="off" />
-            <button type="submit" aria-label="Cari">
+            <input id="searchInput" type="search" placeholder="Cari produk di Kretek FX…" data-i18n-ph="searchPh" data-i18n-aria="searchPh" aria-label="Cari produk" autocomplete="off" />
+            <button type="submit" data-i18n-aria="searchPh" aria-label="Cari">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.8-3.8"/></svg>
             </button>
           </form>
@@ -900,7 +934,7 @@
                 <button type="button" id="menuLogoutBtn" role="menuitem" data-i18n="logoutW">Keluar</button>
               </div>
             </div>
-            <button class="icon-btn" id="cartBtn" aria-label="Keranjang belanja">
+            <button class="icon-btn" id="cartBtn" data-i18n-aria="nCart" aria-label="Keranjang">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h15l-1.5 9h-12z"/><path d="M6 7L5 3H2"/><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/></svg>
               <span class="cart-count" id="cartCount" hidden>0</span>
             </button>
@@ -915,9 +949,9 @@
       <div class="nav-backdrop" id="navBackdrop"></div>
       <aside class="nav-drawer" id="navDrawer" role="dialog" aria-modal="true" aria-label="Menu Kretek FX">
         <div class="nav-drawer-head">
-          <img src="assets/logo.jpg" alt="" />
+          <img src="assets/logo.jpg" width="96" height="96" alt="" />
           <span class="nav-drawer-title"><span data-i18n="menuTitle">Menu</span><small>Kretek FX</small></span>
-          <button type="button" class="nav-close" id="navClose" aria-label="Tutup menu">&times;</button>
+          <button type="button" class="nav-close" id="navClose" data-i18n-aria="calClose" aria-label="Tutup">&times;</button>
         </div>
         <div class="nav-drawer-body" id="navMenuBody"></div>
         <div class="nav-drawer-foot">
@@ -933,7 +967,7 @@
         <!-- BANNER UTAMA KRETEK FX — paling atas homepage -->
         <section class="hero-banner" id="bannerSlot" aria-label="Banner Kretek FX">
           <div class="hero-banner-media">
-            <img src="assets/banner.webp" alt="Banner Kretek FX — Forex &amp; Copytrade" />
+            <img src="assets/banner.webp" width="1920" height="640" fetchpriority="high" alt="Banner Kretek FX — Forex &amp; Copytrade" />
           </div>
           <div class="hero-banner-cap">
             <div class="hero-banner-ctas">
@@ -1866,7 +1900,7 @@
         qtyW:"Jumlah",
         rateFallback:"Kurs indikatif {date} · 1 USD = {rate}",
         rateLive:"Kurs live {date} · 1 USD = {rate}",
-        rateNote:"Kurs indikatif 8 Des 2026 · 1 USD = Rp18,382",
+        rateNote:"Kurs indikatif 8 Des 2026 · 1 USD = Rp18.382",
        
        
        
@@ -1908,7 +1942,7 @@
         sortLbl:"Urutkan:", sRel:"Terkait", sNew:"Terbaru", sBest:"Terlaris", sCheap:"Harga: Rendah ke Tinggi", sExp:"Harga: Tinggi ke Rendah",
         phMin:"Rp Min", phMax:"Rp Maks", apply:"Terapkan",
         shipBadge:"⚡ Kirim Instan via Email", soldW:"Terjual", badgeMain:"⭐ PRODUK UTAMA", badgeNew:"PRODUK BARU",
-        showing:"Menampilkan", sideW:"produk sampingan", catPrefix:"Kategori: ", searchW:"Pencarian: ",
+        showing:"Menampilkan", sideW:"produk sampingan", catPrefix:"Kategorya: ", searchW:"Pencarian: ",
         notFoundT:"Produk tidak ditemukan", notFoundD:"Coba kata kunci atau filter harga yang lain.",
         crumbHome:"Beranda", shipDig:"Pengiriman Digital",
         shipL1:"<b>Kirim Instan</b> — kode lisensi + link download dikirim ke email 1–5 menit setelah pembayaran terkonfirmasi",
@@ -2149,7 +2183,7 @@
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
         searchPh:"Search products in Kretek FX…", bannerTag:"Homepage — Store Banner / Description", heroCta:"Shop Now",
-        miniVocT:"Code: HEMAT10", miniVocD:"10% off (max. Rp50,000). Use the code on the cart page.",
+        miniVocT:"Code: HEMAT10", miniVocD:"10% off (max. Rp50.000). Use the code on the cart page.",
         catH:"Categories", mainH:"⭐ Main Product",
         recH:"More Products", recSub:"4 companion software",
         sortLbl:"Sort by:", sRel:"Relevant", sNew:"Newest", sBest:"Best Selling", sCheap:"Price: Low to High", sExp:"Price: High to Low",
@@ -2167,7 +2201,7 @@
         cartT:"Shopping Cart", cartSub:"One shopping list from our store — all digital products, licenses sent instantly after checkout, no shipping fees.",
         pickAll:"Select All", emptyT:"Your cart is empty", emptyD:"Take a look at our products first.", startBtn:"Start Shopping",
         sumH:"Shopping Summary", vocPh:"Voucher code",
-        vocHint:"Try: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) or <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20,000 off, min. Rp150,000)",
+        vocHint:"Try: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) or <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 off, min. Rp150.000)",
         subW:"Subtotal", prodW:"products", discW:"Voucher discount", shipCostW:"License delivery", shipFreeW:"FREE — via email / WhatsApp",
         totalW:"Total Price", coBtn:"Checkout", delW:"Remove", invHead:"Unavailable products (out of stock)",
         selNone:"No products selected", selSome:"products selected",
@@ -2402,7 +2436,7 @@
       sortLbl:"Susun:", sRel:"Berkaitan", sNew:"Terbaru", sBest:"Terlaris", sCheap:"Harga: Rendah ke Tinggi", sExp:"Harga: Tinggi ke Rendah",
       phMin:"Rp Min", phMax:"Rp Maks", apply:"Guna",
       shipBadge:"⚡ Hantar Segera via E-mel", soldW:"Terjual", badgeMain:"⭐ PRODUK UTAMA", badgeNew:"PRODUK BAHARU",
-      showing:"Memaparkan", sideW:"produk lain", catPrefix:"Kategori: ", searchW:"Carian: ",
+      showing:"Memaparkan", sideW:"produk lain", catPrefix:"Kategorya: ", searchW:"Carian: ",
       notFoundT:"Produk tidak dijumpai", notFoundD:"Cuba kata kunci atau penapis harga lain.",
       crumbHome:"Laman Utama", shipDig:"Penghantaran Digital",
       shipL1:"<b>Penghantaran Segera</b> — kod lesen + pautan muat turun dihantar ke e-mel 1–5 minit selepas pembayaran disahkan",
@@ -2644,7 +2678,7 @@
         waAdmin1:"管理员 1 — WhatsApp",
         waAdmin2:"管理员 2 — WhatsApp",
       searchPh:"在 Kretek FX 搜索产品…", bannerTag:"主页 — 商店横幅 / 介绍", heroCta:"立即购物",
-      miniVocT:"代码：HEMAT10", miniVocD:"9 折优惠（最高 Rp50,000）。在购物车页面使用该代码。",
+      miniVocT:"代码：HEMAT10", miniVocD:"9 折优惠（最高 Rp50.000）。在购物车页面使用该代码。",
       catH:"类别", mainH:"⭐ 主打产品", recH:"更多产品", recSub:"4 款配套软件",
       sortLbl:"排序：", sRel:"相关", sNew:"最新", sBest:"热销", sCheap:"价格：从低到高", sExp:"价格：从高到低",
       phMin:"最低 Rp", phMax:"最高 Rp", apply:"应用",
@@ -2661,7 +2695,7 @@
       cartT:"购物车", cartSub:"我们商店的一份购物清单 — 全部为数字产品，结账后即时发送许可证，免运费。",
       pickAll:"全选", emptyT:"您的购物车是空的", emptyD:"先看看我们的产品吧。", startBtn:"开始购物",
       sumH:"购物摘要", vocPh:"优惠券代码",
-      vocHint:"试试：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（9 折）或 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（减 Rp20,000，最低消费 Rp150,000）",
+      vocHint:"试试：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（9 折）或 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（减 Rp20.000，最低消费 Rp150.000）",
       subW:"小计", prodW:"件产品", discW:"优惠券折扣", shipCostW:"许可证交付", shipFreeW:"免费 — 通过邮件 / WhatsApp",
       totalW:"总价", coBtn:"结账", delW:"删除", invHead:"不可购买的产品（缺货）",
       selNone:"尚未选择产品", selSome:"件产品已选",
@@ -2891,7 +2925,7 @@
         waAdmin1:"管理者 1 — WhatsApp",
         waAdmin2:"管理者 2 — WhatsApp",
       searchPh:"Kretek FXで商品を検索…", bannerTag:"ホームページ — 店舗バナー / 説明", heroCta:"今すぐ購入",
-      miniVocT:"コード：HEMAT10", miniVocD:"10%オフ（最大Rp50,000）。カートページでコードを使用してください。",
+      miniVocT:"コード：HEMAT10", miniVocD:"10%オフ（最大Rp50.000）。カートページでコードを使用してください。",
       catH:"カテゴリー", mainH:"⭐ メイン商品", recH:"その他の商品", recSub:"コンパニオンソフトウェア4点",
       sortLbl:"並び替え：", sRel:"関連順", sNew:"新着順", sBest:"売れ筋順", sCheap:"価格：安い順", sExp:"価格：高い順",
       phMin:"最低Rp", phMax:"最高Rp", apply:"適用",
@@ -2908,7 +2942,7 @@
       cartT:"ショッピングカート", cartSub:"当店のショッピングリスト — すべてデジタル商品で、チェックアウト後すぐにライセンスを送信します。送料無料。",
       pickAll:"すべて選択", emptyT:"カートは空です", emptyD:"まずは商品をご覧ください。", startBtn:"買い物を始める",
       sumH:"注文概要", vocPh:"クーポンコード",
-      vocHint:"例：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（10%オフ）または <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（Rp20,000オフ、最低Rp150,000）",
+      vocHint:"例：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（10%オフ）または <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（Rp20.000オフ、最低Rp150.000）",
       subW:"小計", prodW:"点の商品", discW:"クーポン割引", shipCostW:"ライセンス配送", shipFreeW:"無料 — メール / WhatsApp",
       totalW:"合計", coBtn:"チェックアウト", delW:"削除", invHead:"購入できない商品（在庫切れ）",
       selNone:"商品が選択されていません", selSome:"点の商品を選択中",
@@ -3138,7 +3172,7 @@
         waAdmin1:"관리자 1 — WhatsApp",
         waAdmin2:"관리자 2 — WhatsApp",
       searchPh:"Kretek FX에서 상품 검색…", bannerTag:"홈페이지 — 스토어 배너 / 설명", heroCta:"지금 쇼핑하기",
-      miniVocT:"코드: HEMAT10", miniVocD:"10% 할인 (최대 Rp50,000). 장바구니 페이지에서 코드를 사용하세요.",
+      miniVocT:"코드: HEMAT10", miniVocD:"10% 할인 (최대 Rp50.000). 장바구니 페이지에서 코드를 사용하세요.",
       catH:"카테고리", mainH:"⭐ 메인 상품", recH:"더 많은 상품", recSub:"컴패니언 소프트웨어 4개",
       sortLbl:"정렬:", sRel:"관련순", sNew:"최신순", sBest:"베스트셀러", sCheap:"가격: 낮은 순", sExp:"가격: 높은 순",
       phMin:"최소 Rp", phMax:"최대 Rp", apply:"적용",
@@ -3155,7 +3189,7 @@
       cartT:"장바구니", cartSub:"저희 스토어의 쇼핑 목록 — 모두 디지털 상품이며, 결제 후 라이선스가 즉시 전송되고 배송비는 없습니다.",
       pickAll:"전체 선택", emptyT:"장바구니가 비어 있습니다", emptyD:"먼저 상품을 둘러보세요.", startBtn:"쇼핑 시작",
       sumH:"주문 요약", vocPh:"바우처 코드",
-      vocHint:"시도: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>(10% 할인) 또는 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>(Rp20,000 할인, 최소 Rp150,000)",
+      vocHint:"시도: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>(10% 할인) 또는 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>(Rp20.000 할인, 최소 Rp150.000)",
       subW:"소계", prodW:"개 상품", discW:"바우처 할인", shipCostW:"라이선스 배송", shipFreeW:"무료 — 이메일 / WhatsApp",
       totalW:"총 가격", coBtn:"결제하기", delW:"삭제", invHead:"구매할 수 없는 상품 (품절)",
       selNone:"선택한 상품이 없습니다", selSome:"개 상품 선택됨",
@@ -4620,7 +4654,7 @@
         waAdmin1:"एडमिन 1 — WhatsApp",
         waAdmin2:"एडमिन 2 — WhatsApp",
       searchPh:"Kretek FX में उत्पाद खोजें…", bannerTag:"होमपेज — स्टोर बैनर / विवरण", heroCta:"अभी खरीदारी करें",
-      miniVocT:"कोड: HEMAT10", miniVocD:"10% छूट (अधिकतम Rp50,000)। कार्ट पेज पर कोड का उपयोग करें।",
+      miniVocT:"कोड: HEMAT10", miniVocD:"10% छूट (अधिकतम Rp50.000)। कार्ट पेज पर कोड का उपयोग करें।",
       catH:"श्रेणियाँ", mainH:"⭐ मुख्य उत्पाद", recH:"अधिक उत्पाद", recSub:"4 साथी सॉफ़्टवेयर",
       sortLbl:"क्रमबद्ध करें:", sRel:"प्रासंगिक", sNew:"नवीनतम", sBest:"सबसे अधिक बिकने वाले", sCheap:"कीमत: कम से अधिक", sExp:"कीमत: अधिक से कम",
       phMin:"न्यूनतम Rp", phMax:"अधिकतम Rp", apply:"लागू करें",
@@ -4637,7 +4671,7 @@
       cartT:"शॉपिंग कार्ट", cartSub:"हमारे स्टोर की एक शॉपिंग सूची — सभी डिजिटल उत्पाद, चेकआउट के बाद लाइसेंस तुरंत भेजे जाते हैं, कोई शिपिंग शुल्क नहीं।",
       pickAll:"सभी चुनें", emptyT:"आपका कार्ट खाली है", emptyD:"पहले हमारे उत्पाद देखें।", startBtn:"खरीदारी शुरू करें",
       sumH:"खरीदारी सारांश", vocPh:"वाउचर कोड",
-      vocHint:"आज़माएँ: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% छूट) या <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20,000 छूट, न्यूनतम Rp150,000)",
+      vocHint:"आज़माएँ: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% छूट) या <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 छूट, न्यूनतम Rp150.000)",
       subW:"उप-योग", prodW:"उत्पाद", discW:"वाउचर छूट", shipCostW:"लाइसेंस डिलीवरी", shipFreeW:"मुफ़्त — ईमेल / WhatsApp से",
       totalW:"कुल कीमत", coBtn:"चेकआउट", delW:"हटाएँ", invHead:"अनुपलब्ध उत्पाद (स्टॉक समाप्त)",
       selNone:"कोई उत्पाद चयनित नहीं", selSome:"उत्पाद चयनित",
@@ -5114,7 +5148,7 @@
         waAdmin1:"แอดมิน 1 — WhatsApp",
         waAdmin2:"แอดมิน 2 — WhatsApp",
       searchPh:"ค้นหาสินค้าใน Kretek FX…", heroCta:"ช้อปเลย",
-      miniVocT:"รหัส: HEMAT10", miniVocD:"ลด 10% (สูงสุด Rp50,000) ใช้รหัสที่หน้าตะกร้า",
+      miniVocT:"รหัส: HEMAT10", miniVocD:"ลด 10% (สูงสุด Rp50.000) ใช้รหัสที่หน้าตะกร้า",
       catH:"หมวดหมู่", mainH:"⭐ สินค้าหลัก", recH:"สินค้าอื่น ๆ", recSub:"ซอฟต์แวร์เสริม 4 รายการ",
       sortLbl:"เรียงตาม:", sRel:"เกี่ยวข้อง", sNew:"ใหม่ล่าสุด", sBest:"ขายดี", sCheap:"ราคา: ต่ำไปสูง", sExp:"ราคา: สูงไปต่ำ", apply:"ใช้",
       shipBadge:"⚡ ส่งทางอีเมลทันที", soldW:"ขายแล้ว", badgeMain:"⭐ สินค้าหลัก", badgeNew:"สินค้าใหม่",
@@ -5650,7 +5684,7 @@
     ,
         bannerTag:"Ana Sayfa — Banner / Mağaza Açıklaması",
         cartSub:"Mağazamızdan tek bir alışveriş listesi — tüm ürünler dijital, lisanslar ödeme sonrası anında gönderilir, kargo ücreti yok.",
-        catPrefix:"Kategori: ",
+        catPrefix:"Kategorya: ",
         co1note:"Sadece bu 3 temel bilgi yeterli — dijital lisansınızı göndermek ve siparişinizi onaylamak için kullanılır.",
         co2note:"(anında, kargo ücreti yok)",
         coSub:"Tek sayfa: bilgilerinizi doldurun, dijital teslimat yöntemini seçin, ödeyin — lisans doğrudan e-postanıza ve WhatsApp'ınıza gönderilir.",
@@ -6409,7 +6443,7 @@
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Maghanap ng produkto sa Kretek FX…", heroCta:"Mamili Na",
-      miniVocT:"Code: HEMAT10", miniVocD:"10% diskwento (max. Rp50,000). Gamitin ang code sa cart page.",
+      miniVocT:"Code: HEMAT10", miniVocD:"10% diskwento (max. Rp50.000). Gamitin ang code sa cart page.",
       catH:"Mga Kategorya", mainH:"⭐ Pangunahing Produkto", recH:"Iba Pang Produkto", recSub:"4 na kasamang software",
       sortLbl:"Ayusin ayon sa:", sRel:"Kaugnay", sNew:"Pinakabago", sBest:"Pinakamabenta", sCheap:"Presyo: Mababa pataas", sExp:"Presyo: Mataas pababa", apply:"I-apply",
       shipBadge:"⚡ Instant Email Delivery", soldW:"Nabenta", badgeMain:"⭐ PANGUNAHING PRODUKTO", badgeNew:"BAGONG PRODUKTO",
@@ -6456,7 +6490,7 @@
         subtotalProdW:"Subtotal ng produkto",
        
         trackBtn:"Subaybayan ang Order",
-        vocHint:"Subukan: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) o <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20,000 off, min. Rp150,000)",
+        vocHint:"Subukan: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) o <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 off, min. Rp150.000)",
         vocPh:"Voucher code",
         voucherChip:"VOUCHER NG TINDAHAN — gamitin ang code na <b>HEMAT10</b> sa cart",
         waBubble:"Hello 👋 Maligayang pagdating sa Kretek FX. Magtanong ka lang dito — tungkol sa produkto, presyo, paraan ng pagbabayad, bank account, o lisensya, at awtomatiko akong sasagot. Gusto mo ba ng WhatsApp number ng admin? I-type lang ang 'WhatsApp admin' dito.<small>Admin • ngayon lang</small>",
@@ -6860,6 +6894,7 @@
       document.querySelectorAll("[data-i18n]").forEach(function(el){ el.textContent = t(el.getAttribute("data-i18n")); });
       document.querySelectorAll("[data-i18n-ph]").forEach(function(el){ el.placeholder = t(el.getAttribute("data-i18n-ph")); });
       document.querySelectorAll("[data-i18n-html]").forEach(function(el){ el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+      document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
       var pm=document.getElementById("priceMin"); if(pm) pm.placeholder = curCode()+" "+t("phMinShort");
       var px=document.getElementById("priceMax"); if(px) px.placeholder = curCode()+" "+t("phMaxShort");
       document.querySelectorAll("[data-voucher]").forEach(function(el){
@@ -7066,7 +7101,7 @@
     function fmtMoney(amount, fromCur){
       var v = convert(amount, fromCur||"IDR");
       var code = curCode(); var frac = ZERO_DEC[code]?0:2;
-      try{ return new Intl.NumberFormat(loc(),{style:"currency",currency:code,minimumFractionDigits:frac,maximumFractionDigits:frac}).format(v); }
+      try{ return new Intl.NumberFormat(code==="IDR"?"id-ID":loc(),{style:"currency",currency:code,minimumFractionDigits:frac,maximumFractionDigits:frac}).format(v); }
       catch(e){ return (CUR_SYM[code]||code)+" "+Math.round(v); }
     }
     function rp(n){ return fmtMoney(n, curCode()); } /* n sudah dalam mata uang tampilan */
@@ -7216,7 +7251,7 @@
 
     /* ==================== PRODUCT CARDS ==================== */
     function thumbHTML(p, extra){
-      var inner = p.img ? '<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />' : icon(p.icon);
+      var inner = p.img ? '<img src="'+p.img+'" alt="" width="750" height="1000" loading="lazy" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" />' : icon(p.icon);
       return '<div class="thumb" style="background:'+p.tint+';color:'+p.ink+'">'+inner+
         (p.old?'<span class="disc-badge">-'+discPct(p)+'%</span>':'')+
         '<span class="ship-badge">'+t("shipBadge")+'</span></div>' + (extra||"");
@@ -7249,18 +7284,34 @@
       return list;
     }
     function renderGrid(){
+      var searching = !!state.query;
       var list = filtered();
       var noFilter = state.cat==="Semua" && !state.query && state.priceMin==null && state.priceMax==null;
       if(noFilter && SHOW_SIDE_PRODUCTS) list = PRODUCTS.filter(function(p){ return !p.isMain; });
       var g = document.getElementById("productGrid");
       g.innerHTML = list.length ? list.map(function(p){return cardHTML(p,false);}).join("")
         : '<div class="empty" style="grid-column:1/-1"><b>'+t("notFoundT")+'</b>'+t("notFoundD")+'</div>';
-      var info = SHOW_SIDE_PRODUCTS ? t("showing")+" "+list.length+" "+t("sideW") : "";
-      if(SHOW_SIDE_PRODUCTS){
-      if(state.cat!=="Semua") info += " · "+t("catPrefix")+catName(state.cat);
-      if(state.query) info += " · "+t("searchW")+"“"+state.query+"”";
+      var info = "";
+      if(searching) info = t("searchW")+"\u201c"+state.query+"\u201d · "+list.length;
+      else if(SHOW_SIDE_PRODUCTS){
+        info = t("showing")+" "+list.length+" "+t("sideW");
+        if(state.cat!=="Semua") info += " · "+t("catPrefix")+catName(state.cat);
       }
       document.getElementById("resultInfo").textContent = info;
+      /* Mode pencarian: section hasil tampil (termasuk produk utama &
+         Golden Zone), featured + Produk Lainnya disembunyikan supaya
+         hasil filter benar-benar terlihat; query kosong = tampilan normal. */
+      var rs=document.getElementById("recSection");
+      if(rs) rs.style.display = (searching || SHOW_SIDE_PRODUCTS) ? "" : "none";
+      var recH=document.getElementById("recH");
+      if(recH && searching) recH.textContent = t("searchW")+"\u201c"+state.query+"\u201d";
+      else if(recH && state.cat==="Semua") recH.textContent = t("recH");
+      var feat=document.getElementById("featuredWrap");
+      if(feat && feat.parentElement && feat.parentElement.parentElement)
+        feat.parentElement.parentElement.style.display = searching ? "none" : "";
+      var hp=document.getElementById("homeProdSection");
+      if(hp && searching){ hp.classList.remove("kfx-on"); hp.style.display="none"; }
+      else if(hp && !searching && typeof renderHomeProducts==="function") renderHomeProducts();
       bindCards(g);
     }
     function renderFlash(){ /* promo flash diganti Produk Utama */ }
@@ -7496,7 +7547,7 @@
     function renderFeatured(){
       var p = PRODUCTS.filter(function(x){return x.isMain;})[0]; if(!p) return;
       document.getElementById("featuredWrap").innerHTML =
-        '<div class="featured"><div class="f-thumb" data-open="'+p.id+'" role="button" tabindex="0" aria-label="'+t("detailBtn")+'" style="background:'+p.tint+';color:'+p.ink+';cursor:pointer">'+(p.img?'<img src="'+p.img+'" alt="" style="width:100%;height:100%;object-fit:cover;display:block" />':icon(p.icon,1.1))+'<span class="ship-badge">'+t("shipBadge")+'</span></div>'+
+        '<div class="featured"><div class="f-thumb" data-open="'+p.id+'" role="button" tabindex="0" aria-label="'+t("detailBtn")+'" style="background:'+p.tint+';color:'+p.ink+';cursor:pointer">'+(p.img?'<img src="'+p.img+'" alt="" width="1344" height="756" decoding="async" style="width:100%;height:100%;object-fit:cover;display:block" />':icon(p.icon,1.1))+'<span class="ship-badge">'+t("shipBadge")+'</span></div>'+
         '<div class="f-body"><span class="tag-main">'+t("mainH")+'</span><h3>'+prodName(p)+'</h3><p class="f-teaser">'+prodTeaser(p)+'</p><div class="f-divider"></div>'+
         '<span class="f-price">'+rpCur(p.price, baseCur(p))+'</span>'+(p.old?'<span class="f-price-old">'+rpCur(p.old, baseCur(p))+'</span>':'')+'<div class="rate-note" data-i18n="rateNote">'+rateNoteText()+'</div>'+
         '<div class="meta" style="margin-top:8px">'+ratingMeta(p)+'<span class="sep">|</span><span>'+t("featStock")+p.stock+'</span></div>'+
@@ -8621,6 +8672,10 @@
       ev.preventDefault();
       state.query=document.getElementById("searchInput").value.trim();
       state.cat="Semua"; renderGrid(); show("home"); scrollRec();
+    });
+    document.getElementById("searchInput").addEventListener("input", function(ev){
+      state.query=ev.target.value.trim();
+      state.cat="Semua"; renderGrid(); if(state.view!=="home") show("home");
     });
     document.querySelectorAll("#sortBtns button").forEach(function(b){
       b.addEventListener("click", function(){ setSort(b.dataset.sort); });
