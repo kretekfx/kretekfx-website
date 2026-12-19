@@ -1255,7 +1255,7 @@
           <aside class="panel summary" aria-label="Ringkasan belanja">
             <h3 data-i18n="sumH">Ringkasan Belanja</h3>
             <div class="voucher-row">
-              <input id="voucherInput" placeholder="Kode voucher" data-i18n-ph="vocPh" aria-label="Kode voucher" />
+              <input id="voucherInput" placeholder="Kode voucher" data-i18n-ph="vocPh" data-i18n-aria="vocPh" aria-label="Kode voucher" />
               <button id="voucherApply" data-i18n="apply">Pakai</button>
             </div>
             <div class="voucher-msg" id="voucherMsg"></div>
@@ -7110,7 +7110,7 @@
     function unitPrice(p, size){ var d = (p.sizeDelta && size && p.sizeDelta[size]) || 0; return convert(p.price + d, baseCur(p)); }
     function rateNoteText(){
       var code = curCode(); var r = RATES_USD[code]||1;
-      var s = r >= 100 ? Math.round(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g,",") : r.toFixed(2);
+      var s = r >= 100 ? Math.round(r).toString().replace(/\B(?=(\d{3})+(?!\d))/g, code==="IDR" ? "." : ",") : r.toFixed(2);
       return fmt(t(RATES_LIVE ? "rateLive" : "rateFallback"), {date: RATES_DATE, rate: (CUR_SYM[code]||code) + s});
     }
     function refreshRateNotes(){ document.querySelectorAll('[data-i18n="rateNote"]').forEach(function(el){ el.textContent = rateNoteText(); }); }
