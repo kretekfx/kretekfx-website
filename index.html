@@ -1091,9 +1091,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
              dan seterusnya (keputusan user 15 Des 2026): TIDAK dicampur ke
              Produk Utama PhantomTrading. Posisi: setelah home-layout
              (konten utama + sidebar), sebelum CTA "MULAI HARI INI".
-             Cangkang gated SHOW_HOME_PRODUCTS=false: section tersembunyi,
-             kartu tidak dirender. Data dari PRODUCTS yang visible selain
-             id 1 (PhantomTrading). -->
+             SHOW_HOME_PRODUCTS=true (live sejak 15 Des 2026): section tampil
+             di homepage dan kartu produk visible dirender. Data dari
+             PRODUCTS yang visible selain id 1 (PhantomTrading). -->
         <section class="block panel" id="homeProdSection" aria-labelledby="homeProdH" style="display:none">
           <div class="block-head"><h2 class="sec" id="homeProdH" data-i18n="homeProdH">Produk Lainnya</h2></div>
           <p class="hp-sub" data-i18n="homeProdSub" style="padding:0 16px">Software dan setup trading lainnya dari Kretek FX.</p>
@@ -1635,7 +1635,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        (keputusan user 15 Des 2026). Untuk menyalakan nanti: tambah produk
        nyata ke PRODUCTS dengan visible:true (id bukan 1), lalu ubah jadi
        true. Kartu otomatis dari PRODUCTS visible selain id 1. */
-    var SHOW_HOME_PRODUCTS = true; /* dinyalakan di working copy 15 Des 2026 untuk produk kedua Golden Zone; BELUM live sampai user setuju push */
+    var SHOW_HOME_PRODUCTS = true; /* dinyalakan 15 Des 2026 untuk produk kedua Golden Zone; live sejak 15 Des 2026 */
 
     /* Tampilkan metode pembayaran? true = rekening asli toko ditampilkan ke
        pembeli (kolom footer, checkout, halaman pesanan selesai, jawaban chat
@@ -1657,25 +1657,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        colors:["Windows","Android","Windows + Android"], sizes:["1 Tahun 1 Device","1 Tahun 3 Device","2 Tahun 3 Device"], sizeDelta:{"1 Tahun 1 Device":-40000,"1 Tahun 3 Device":0,"2 Tahun 3 Device":110000},
        desc:"Antivirus premium dengan proteksi real-time, anti-ransomware, dan firewall pintar. Satu lisensi melindungi sampai 3 device sekaligus.",
        specs:[["Jenis","Software digital (lisensi)"],["Proteksi","Antivirus + anti-ransomware + firewall"],["Durasi","Sesuai paket yang dipilih"],["Pengiriman","Kode lisensi via email 1–5 menit"]],
-       reviews:[["bimo***","Windows, 1 Tahun 3 Device","Ringan, nggak bikin laptop lemot. Scan-nya cepat.",5]]},
+       reviews:[]},
       {id:3, name:"ClipForge Video Editor Pro — Lisensi Lifetime, Tanpa Watermark", cat:"Kreativitas", icon:"video", tint:"#fbe3ec", ink:"#a83a68",
        price:279000, old:649000, rating:4.8, sold:2100, soldLabel:"2,1RB", stock:65, isNew:true, flash:false,
        colors:["Windows","Mac"], sizes:["Lifetime Standar","Lifetime Pro + Efek Pack"], sizeDelta:{"Lifetime Standar":0,"Lifetime Pro + Efek Pack":180000},
        desc:"Editor video untuk kreator: timeline multi-track, export 4K tanpa watermark, 500+ transisi dan efek, plus auto-caption Bahasa Indonesia.",
        specs:[["Jenis","Software digital (download + lisensi)"],["Export","S.d. 4K, tanpa watermark"],["Lisensi","Lifetime"],["Pengiriman","Kode lisensi via email 1–5 menit"]],
-       reviews:[["sari***","Windows, Lifetime Pro + Efek Pack","Auto-caption-nya akurat. Buat konten harian jadi cepat.",5]]},
+       reviews:[]},
       {id:4, name:"PixelCraft Design Studio — Editor Foto & Desain Grafis Lifetime", cat:"Kreativitas", icon:"palette", tint:"#fdeeda", ink:"#b45309",
        price:229000, old:549000, rating:4.7, sold:1800, soldLabel:"1,8RB", stock:80, isNew:false, flash:false,
        colors:["Windows","Mac"], sizes:["Lifetime Standar","Lifetime + 10.000 Template"], sizeDelta:{"Lifetime Standar":0,"Lifetime + 10.000 Template":120000},
        desc:"Software desain all-in-one: edit foto, vektor, dan layout dalam satu aplikasi. Termasuk 2.000 font komersial dan library aset bebas pakai untuk jualan.",
        specs:[["Jenis","Software digital (download + lisensi)"],["Fitur","Foto, vektor, layout, AI background remover"],["Lisensi","Lifetime"],["Pengiriman","Kode lisensi via email 1–5 menit"]],
-       reviews:[["citra***","Mac, Lifetime + 10.000 Template","Template-nya banyak banget, buat feed toko tinggal pakai.",4]]},
+       reviews:[]},
       {id:5, name:"CodeIDE Pro — Editor Kode Premium + AI Assistant, Lisensi 1 Tahun", cat:"Developer", icon:"code", tint:"#e6e0f4", ink:"#5b4b9e",
        price:199000, old:459000, rating:4.9, sold:2600, soldLabel:"2,6RB", stock:90, isNew:true, flash:false,
        colors:["Windows","Mac","Linux"], sizes:["1 Tahun Personal","1 Tahun Tim (5 Seat)"], sizeDelta:{"1 Tahun Personal":0,"1 Tahun Tim (5 Seat)":650000},
        desc:"Editor kode premium dengan AI assistant, debugging visual, Git terintegrasi, dan 40+ bahasa pemrograman. Cocok untuk developer dan pelajar IT.",
        specs:[["Jenis","Software digital (lisensi)"],["Fitur","AI assistant, debugger, Git, terminal"],["Durasi","1 tahun (dapat diperpanjang)"],["Pengiriman","Kode lisensi via email 1–5 menit"]],
-       reviews:[["yoga***","Linux, 1 Tahun Personal","AI-nya ngebantu banget buat refactor. Worth it.",5]]},
+       reviews:[]},
       {id:6, visible:true, name:"Golden Zone — MT5 Indicator Setup Guide & Video Tutorials", cat:"Indikator MT5", icon:"bolt", tint:"#1a1f2e", ink:"#d4af37",
        cur:"USD", price:10, rating:0, sold:0, soldLabel:"0", stock:100, isNew:true, flash:false, img:"assets/golden-zone.webp",
        colors:["MT5"], sizes:["Lifetime"], sizeDelta:{"Lifetime":0},
@@ -1705,7 +1705,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     var FREE_SHIP_MIN = 200000;
 
     /* ==================== BAHASA / I18N ====================
-       Pemilih bahasa di topbar. Bahasa default: Bahasa Indonesia.
+       Pemilih bahasa di topbar. Bahasa default kunjungan pertama: English;
+       pilihan bahasa pengguna tersimpan di localStorage (kfx_lang).
        Bahasa tanpa terjemahan lengkap otomatis jatuh ke English untuk
        nama produk / metode kirim-bayar, supaya tetap bisa dipakai. */
     var LANGS = [
@@ -7906,7 +7907,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 
     /* ==================== DETAIL ==================== */
     function openDetail(id){
-      var p=prod(id); if(!p) return;
+      var p=prod(id); if(!p || !prodVisible(p)) return; /* produk contoh tersembunyi (id 2-5) tidak bisa dibuka, termasuk lewat manipulasi sessionStorage */
       state.detail=p; state.selColor=p.colors[0]; state.selSize=p.sizes?p.sizes[0]:null; state.qty=1; state.galIdx=0;
       document.getElementById("crumbCat").textContent=catName(p.cat);
       var dn=prodName(p);
