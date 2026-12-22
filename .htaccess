@@ -28,3 +28,32 @@
   # tanpa nonce/hash; CSP ketat akan memecah situs, CSP longgar
   # (unsafe-inline) tidak memberi perlindungan nyata.
 </IfModule>
+
+# --- Perbaikan audit 22 Des 2026 ---
+# Blokir file internal (dokumentasi setup, dump SQL, contoh config, .gitignore)
+# agar tidak bisa diunduh publik. Tidak menyentuh .html/.php/.txt/.xml.
+<FilesMatch "(?i)^(\.gitignore|.*\.(md|sql|example))$">
+  Require all denied
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# www -> non-www (301 permanen, path + query dipertahankan)
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP_HOST} ^www\.kretekfx\.com$ [NC]
+  RewriteRule ^ https://kretekfx.com%{REQUEST_URI} [R=301,L,NE,QSA]
+</IfModule>
+
+# URL lama pengembalian -> kebijakan retur (301 permanen)
+<IfModule mod_alias.c>
+  RedirectMatch 301 ^/pengembalian/$ /kebijakan-retur/
+  RedirectMatch 301 ^/pengembalian$ /kebijakan-retur/
+  # Browser meminta /favicon.ico; arahkan ke logo yang ada
+  Redirect 301 /favicon.ico /assets/logo.jpg
+</IfModule>
+
+# Halaman 404 bermerek Kretek FX
+ErrorDocument 404 /404.html
