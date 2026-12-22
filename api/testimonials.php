@@ -7,6 +7,7 @@
  * pernah keluar dari endpoint ini.
  * Query ?product=<key> (opsional) menyaring per produk
  * (phantomtrading / golden-zone);
+ * parameter product yang tidak dikenal -> 400 invalid_product;
  * tanpa parameter, semua produk dikembalikan (dipakai section
  * Testimoni di bawah homepage). Tiap testimoni membawa daftar
  * screenshot (images), komentar customer yang sudah disetujui
@@ -17,10 +18,13 @@ require __DIR__ . '/bootstrap.php';
 require __DIR__ . '/license-lib.php';
 require_method('GET');
 
-ensure_testimonials_table($pdo);
-
 $product = strtolower(trim((string) ($_GET['product'] ?? '')));
-$filterProduct = in_array($product, testi_product_keys(), true) ? $product : null;
+if ($product !== '' && !in_array($product, testi_product_keys(), true)) {
+    json(['ok' => false, 'error' => 'invalid_product'], 400);
+}
+$filterProduct = $product !== '' ? $product : null;
+
+ensure_testimonials_table($pdo);
 
 $deliveredSel = orders_has_delivered_at($pdo) ? 'o.delivered_at' : 'NULL AS delivered_at';
 $sql = "SELECT t.id, t.order_code, t.customer_name, t.rating, t.text, t.product, t.product_type, t.helpful_count, t.created_at, o.status AS o_status, $deliveredSel FROM testimonials t LEFT JOIN orders o ON o.code = t.order_code WHERE t.status = 'approved'";
