@@ -266,8 +266,6 @@ align-items:center;justify-content:center;padding:0}
 .chips button{border:1px solid var(--border);background:var(--surface);border-radius:4px;padding:0 14px;font-weight:600}
 .chips button.on{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
 .chips button:disabled{opacity:.4;cursor:not-allowed;text-decoration:line-through}
-.voucher-chip{display:inline-flex;gap:7px;align-items:center;border:1.5px dashed var(--accent);color:var(--accent);
-font-weight:700;font-size:12.5px;padding:5px 10px;border-radius:4px;background:var(--accent-soft)}
 .ship-line{display:flex;gap:8px;align-items:flex-start;padding:3px 0}
 .ship-line svg{width:18px;height:18px;color:var(--accent);flex:none;margin-top:1px}
 .qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:4px;overflow:hidden}
@@ -319,13 +317,6 @@ label.pick input{width:19px;height:19px;accent-color:var(--accent)}
 font-weight:800;font-size:16px}
 .sum-row .free{color:var(--ok);font-weight:700}
 .sum-row .neg{color:var(--ok)}
-.voucher-row{display:flex;gap:8px;margin:10px 0 4px}
-.voucher-row input{flex:1;border:1px solid var(--border);border-radius:4px;background:var(--surface);padding:0 10px;text-transform:uppercase;min-width:0}
-.voucher-row button{background:var(--accent);color:#fff;border-radius:4px;padding:0 16px;font-weight:700}
-.voucher-hint{font-size:12px;color:var(--text-2);margin:2px 0 6px}
-.voucher-hint button{color:var(--accent);font-weight:700;text-decoration:underline;padding:4px 2px;min-height:1.8rem}
-.voucher-msg{font-size:12.5px;min-height:1.2em}
-.voucher-msg.ok{color:var(--ok)} .voucher-msg.err{color:var(--danger)}
 .summary .btn{width:100%;margin-top:12px}
 .cart-foot{display:flex;align-items:center;gap:8px;padding:10px 16px;border-top:1px solid var(--border);flex-wrap:wrap}
 .cart-foot .grow{flex:1}
@@ -699,14 +690,12 @@ padding:2px 7px;border-radius:20px}
 @media (prefers-color-scheme: dark){.btn-solid:hover{background:var(--gold-2)}}
 .sort-btns button.on{color:var(--ink-on-gold)}
 .price-filter button{color:var(--ink-on-gold)}
-.voucher-row button{color:var(--ink-on-gold)}
 .copy-btn{color:var(--ink-on-gold)}
 .pay-status{background:#3a2f10;color:#f0c26a}
 .status-wait{background:#3a2f10;color:#f0c26a}
 .status-paid{background:#123526;color:#5fd598}
 .wa-msg-user{background:#123526}
 .toast{background:#1c1710;border:1px solid rgba(212,175,55,.4)}
-.voucher-hint button{color:var(--gold-2)}
 /* ---------- Banner utama Kretek FX (paling atas homepage) ---------- */
 .hero-banner{margin-top:6px;border-radius:10px;overflow:hidden;border:1px solid transparent;background:var(--bg);box-shadow:none}
 .hero-banner-media{position:relative}
@@ -1237,13 +1226,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
           </section>
           <aside class="panel summary" aria-label="Ringkasan belanja">
             <h3 data-i18n="sumH">Ringkasan Belanja</h3>
-            <div class="voucher-row">
-              <input id="voucherInput" placeholder="Kode voucher" data-i18n-ph="vocPh" data-i18n-aria="vocPh" aria-label="Kode voucher" />
-              <button id="voucherApply" data-i18n="apply">Pakai</button>
-            </div>
-            <div class="voucher-msg" id="voucherMsg"></div>
             <div class="sum-row"><span><span data-i18n="subW">Subtotal</span> (<span id="sumCount">0</span> <span data-i18n="prodW">produk</span>)</span><span id="sumSubtotal">Rp0</span></div>
-            <div class="sum-row" id="sumDiscRow" hidden><span data-i18n="discW">Diskon voucher</span><span class="neg" id="sumDisc">−Rp0</span></div>
             <div class="sum-row"><span data-i18n="shipCostW">Pengiriman lisensi</span><span class="free" data-i18n="shipFreeW">GRATIS — via email / WhatsApp</span></div>
             <div class="sum-row total"><span data-i18n="totalW">Total Harga</span><span id="sumTotal">Rp0</span></div>
             <button class="btn btn-solid" id="btnCheckout" data-i18n="coBtn">Checkout</button>
@@ -1298,7 +1281,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
             <div id="coItems"></div>
             <div style="border-top:1px solid var(--border);margin-top:10px;padding-top:6px">
               <div class="sum-row"><span data-i18n="subtotalProdW">Subtotal produk</span><span id="coSubtotal">Rp0</span></div>
-              <div class="sum-row" id="coDiscRow" hidden><span><span data-i18n="discW">Diskon voucher</span> <span id="coVoucherName"></span></span><span class="neg" id="coDisc">−Rp0</span></div>
               <div class="sum-row"><span data-i18n="shipCostW">Pengiriman lisensi</span><span id="coShip">Rp0</span></div>
               <div class="sum-row total"><span data-i18n="totalPayW">Total Pembayaran</span><span id="coTotal">Rp0</span></div>
             </div>
@@ -1698,10 +1680,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     function payById(id){ for(var i=0;i<PAYMENTS.length;i++) if(PAYMENTS[i].id===id) return PAYMENTS[i]; return PAYMENTS[0]; }
     /* Lencana merek bank sesuai banknya (Mandiri biru+kuning, BNI oranye, BCA biru). */
     function bankBadge(pm){ return '<span class="bank-badge bb-'+pm.id+'">'+pm.bank.replace("Bank ","")+'</span>'; }
-    var VOUCHERS = {
-      "HEMAT10": {type:"pct", value:10, max:50000, min:0, label:"HEMAT10 (diskon 10%)"},
-      "TOKOBARU": {type:"flat", value:20000, min:150000, label:"TOKOBARU (potongan Rp20.000)"}
-    };
     var FREE_SHIP_MIN = 200000;
 
     /* ==================== BAHASA / I18N ====================
@@ -1913,14 +1891,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Masukkan kode voucher dulu.",
-        vocMin:"Voucher {code} butuh belanja minimal {min}.",
-        vocNotFound:"Kode “{code}” tidak ditemukan.",
-        vocOk:"Voucher {label} berhasil dipakai.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
         searchPh:"Cari produk di Kretek FX…", bannerTag:"Homepage — Banner / Deskripsi Toko", heroCta:"Belanja Sekarang",
-        miniVocT:"Kode: HEMAT10", miniVocD:"Diskon 10% (maks. Rp50.000). Pakai kodenya di halaman keranjang.",
+        
         catH:"Kategori", mainH:"⭐ Produk Utama",
         recH:"Produk Sampingan", recSub:"4 software pendamping",
         sortLbl:"Urutkan:", sRel:"Terkait", sNew:"Terbaru", sBest:"Terlaris", sCheap:"Harga: Rendah ke Tinggi", sExp:"Harga: Tinggi ke Rendah",
@@ -1933,13 +1911,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         shipL2:"Garansi aktivasi 30 hari · panduan instalasi dibantu admin via WhatsApp · lisensi original & resmi",
         platform:"Platform", pkg:"Paket Lisensi", qtyL:"Kuantitas", addCart:"+ Keranjang", buyNow:"Beli Sekarang", detailBtn:"Lihat Detail", waBtn:"Chat Admin (WhatsApp)",
         specH:"Spesifikasi", descRevH:"Deskripsi & Ulasan", descOnlyH:"Deskripsi", relH:"Produk Lain", homeProdH:"Produk Lainnya", homeProdSub:"Software dan setup trading lainnya dari Kretek FX.",
-        voucherChip:"VOUCHER TOKO — pakai kode <b>HEMAT10</b> di keranjang",
+        
         varW:"Variasi: ", stockW:"Stok tersedia: ", stockOutW:"Stok habis", featStock:"Stok lisensi: ",
         cartT:"Keranjang Belanja", cartSub:"Satu daftar belanja dari toko kami — semua produk digital, lisensi dikirim instan setelah checkout, tanpa ongkir.",
         pickAll:"Pilih Semua", emptyT:"Keranjangmu masih kosong", emptyD:"Yuk, lihat-lihat produk kami dulu.", startBtn:"Mulai Belanja",
-        sumH:"Ringkasan Belanja", vocPh:"Kode voucher",
-        vocHint:"Coba: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (diskon 10%) atau <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (potongan Rp20.000, min. Rp150.000)",
-        subW:"Subtotal", prodW:"produk", discW:"Diskon voucher", shipCostW:"Pengiriman lisensi", shipFreeW:"GRATIS — via email / WhatsApp",
+        sumH:"Ringkasan Belanja", 
+        
+        subW:"Subtotal", prodW:"produk", shipCostW:"Pengiriman lisensi", shipFreeW:"GRATIS — via email / WhatsApp",
         totalW:"Total Harga", coBtn:"Checkout", delW:"Hapus", invHead:"Produk tidak tersedia (stok habis)",
         selNone:"Belum ada produk dipilih", selSome:"produk dipilih",
         coT:"Checkout", coSub:"Satu halaman: isi data diri, pilih metode kirim digital, bayar — lisensi langsung dikirim ke email & WhatsApp kamu.",
@@ -1962,7 +1940,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Email Toko",
         waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lisensi", waQ4:"Harga produk utama", waQ5:"Garansi",
         waPh:"Tulis pesan ke admin…", waDirect:"Atau chat langsung ke salah satu admin:",
-        scAll:"Semua Software", scMain:"Produk Utama", scSec:"Keamanan", scInstant:"Kirim Instan", scBest:"Terlaris", scVoucher:"Voucher Toko", scActivate:"Cara Aktivasi", scChat:"Chat Admin",
+        scAll:"Semua Software", scMain:"Produk Utama", scSec:"Keamanan", scInstant:"Kirim Instan", scBest:"Terlaris", scActivate:"Cara Aktivasi", scChat:"Chat Admin",
         menuTitle:"Menu", menuBrowse:"Jelajahi Toko",
         langSet:"Bahasa diganti: ", addedCart:"Ditambahkan ke keranjang: ",
         ship:{email:["Kirim ke Email — Instan","Kode lisensi + link download dikirim 1–5 menit setelah pembayaran"], wa:["Kirim ke WhatsApp","Kode lisensi dikirim ke nomor WA pembeli oleh admin"], keduanya:["Email + WhatsApp","Dikirim ke dua-duanya biar tidak hilang"]},
@@ -2160,14 +2138,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Enter a voucher code first.",
-        vocMin:"Voucher {code} requires a minimum spend of {min}.",
-        vocNotFound:"Code “{code}” was not found.",
-        vocOk:"Voucher {label} applied successfully.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
         searchPh:"Search products in Kretek FX…", bannerTag:"Homepage — Store Banner / Description", heroCta:"Shop Now",
-        miniVocT:"Code: HEMAT10", miniVocD:"10% off (max. Rp50.000). Use the code on the cart page.",
+        
         catH:"Categories", mainH:"⭐ Main Product",
         recH:"More Products", recSub:"4 companion software",
         sortLbl:"Sort by:", sRel:"Relevant", sNew:"Newest", sBest:"Best Selling", sCheap:"Price: Low to High", sExp:"Price: High to Low",
@@ -2180,13 +2158,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         shipL2:"30-day activation guarantee · installation help from admin via WhatsApp · original & official license",
         platform:"Platform", pkg:"License Package", qtyL:"Quantity", addCart:"+ Add to Cart", buyNow:"Buy Now", detailBtn:"View Details", waBtn:"Chat Admin (WhatsApp)",
         specH:"Specifications", descRevH:"Description & Reviews", descOnlyH:"Description", relH:"Other Products", homeProdH:"More Products", homeProdSub:"More trading software and setups from Kretek FX.",
-        voucherChip:"STORE VOUCHER — use code <b>HEMAT10</b> in the cart",
+        
         varW:"Variant: ", stockW:"Stock available: ", stockOutW:"Out of stock", featStock:"License stock: ",
         cartT:"Shopping Cart", cartSub:"One shopping list from our store — all digital products, licenses sent instantly after checkout, no shipping fees.",
         pickAll:"Select All", emptyT:"Your cart is empty", emptyD:"Take a look at our products first.", startBtn:"Start Shopping",
-        sumH:"Shopping Summary", vocPh:"Voucher code",
-        vocHint:"Try: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) or <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 off, min. Rp150.000)",
-        subW:"Subtotal", prodW:"products", discW:"Voucher discount", shipCostW:"License delivery", shipFreeW:"FREE — via email / WhatsApp",
+        sumH:"Shopping Summary", 
+        
+        subW:"Subtotal", prodW:"products", shipCostW:"License delivery", shipFreeW:"FREE — via email / WhatsApp",
         totalW:"Total Price", coBtn:"Checkout", delW:"Remove", invHead:"Unavailable products (out of stock)",
         selNone:"No products selected", selSome:"products selected",
         coT:"Checkout", coSub:"One page: fill in your details, choose digital delivery, pay — the license is sent straight to your email & WhatsApp.",
@@ -2209,7 +2187,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Store Email",
         waQ1:"How to buy", waQ2:"How to pay", waQ3:"How do I get the license?", waQ4:"Main product price", waQ5:"Warranty",
         waPh:"Type a message to admin…", waDirect:"Or chat directly with an admin:",
-        scAll:"All Software", scMain:"Main Product", scSec:"Security", scInstant:"Instant Delivery", scBest:"Best Selling", scVoucher:"Store Voucher", scActivate:"How to Activate", scChat:"Chat Admin",
+        scAll:"All Software", scMain:"Main Product", scSec:"Security", scInstant:"Instant Delivery", scBest:"Best Selling", scActivate:"How to Activate", scChat:"Chat Admin",
         menuTitle:"Menu", menuBrowse:"Browse the Store",
         langSet:"Language changed: ", addedCart:"Added to cart: ",
         ship:{email:["Send to Email — Instant","License code + download link sent 1–5 minutes after payment"], wa:["Send to WhatsApp","The license code is sent to the buyer's WhatsApp number by the admin"], keduanya:["Email + WhatsApp","Sent to both so it never gets lost"]},
@@ -2408,14 +2386,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Masukkan kod baucar dahulu.",
-        vocMin:"Baucar {code} memerlukan belanja minimum {min}.",
-        vocNotFound:"Kod “{code}” tidak ditemui.",
-        vocOk:"Baucar {label} berjaya digunakan.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Cari produk di Kretek FX…", bannerTag:"Laman Utama — Banner / Penerangan Kedai", heroCta:"Beli Sekarang",
-      miniVocT:"Kod: HEMAT10", miniVocD:"Diskaun 10% (maks. Rp50.000). Guna kod di halaman troli.",
+      
       catH:"Kategori", mainH:"⭐ Produk Utama", recH:"Produk Lain", recSub:"4 perisian pendamping",
       sortLbl:"Susun:", sRel:"Berkaitan", sNew:"Terbaru", sBest:"Terlaris", sCheap:"Harga: Rendah ke Tinggi", sExp:"Harga: Tinggi ke Rendah",
       phMin:"Rp Min", phMax:"Rp Maks", apply:"Guna",
@@ -2427,13 +2405,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"Jaminan pengaktifan 30 hari · panduan pemasangan dibantu admin via WhatsApp · lesen asli & rasmi",
       platform:"Platform", pkg:"Pakej Lesen", qtyL:"Kuantiti", addCart:"+ Troli", buyNow:"Beli Sekarang", detailBtn:"Lihat Butiran", waBtn:"Chat Admin (WhatsApp)",
       specH:"Spesifikasi", descRevH:"Penerangan & Ulasan", descOnlyH:"Penerangan", relH:"Produk Lain", homeProdH:"Produk Lain", homeProdSub:"Perisian dan setup trading lain daripada Kretek FX.",
-      voucherChip:"BAUCAR KEDAI — guna kod <b>HEMAT10</b> di troli",
+      
       varW:"Variasi: ", stockW:"Stok tersedia: ", stockOutW:"Stok habis", featStock:"Stok lesen: ",
       cartT:"Troli Belanja", cartSub:"Satu senarai belanja dari kedai kami — semua produk digital, lesen dihantar segera selepas checkout, tiada kos penghantaran.",
       pickAll:"Pilih Semua", emptyT:"Troli anda masih kosong", emptyD:"Jom lihat produk kami dahulu.", startBtn:"Mula Membeli",
-      sumH:"Ringkasan Belanja", vocPh:"Kod baucar",
-      vocHint:"Cuba: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (diskaun 10%) atau <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (potongan Rp20.000, min. Rp150.000)",
-      subW:"Subtotal", prodW:"produk", discW:"Diskaun baucar", shipCostW:"Penghantaran lesen", shipFreeW:"PERCUMA — via e-mel / WhatsApp",
+      sumH:"Ringkasan Belanja", 
+      
+      subW:"Subtotal", prodW:"produk", shipCostW:"Penghantaran lesen", shipFreeW:"PERCUMA — via e-mel / WhatsApp",
       totalW:"Jumlah Harga", coBtn:"Checkout", delW:"Padam", invHead:"Produk tidak tersedia (stok habis)",
       selNone:"Tiada produk dipilih", selSome:"produk dipilih",
       coT:"Checkout", coSub:"Satu halaman: isi maklumat diri, pilih kaedah hantar digital, bayar — lesen terus dihantar ke e-mel & WhatsApp anda.",
@@ -2456,7 +2434,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"E-mel Kedai",
       waQ1:"Cara beli", waQ2:"Cara bayar", waQ3:"Cara dapat lesen", waQ4:"Harga produk utama", waQ5:"Waranti",
       waPh:"Tulis mesej kepada admin…", waDirect:"Atau chat terus dengan admin:",
-      scAll:"Semua Perisian", scMain:"Produk Utama", scSec:"Keselamatan", scInstant:"Hantar Segera", scBest:"Terlaris", scVoucher:"Baucar Kedai", scActivate:"Cara Pengaktifan", scChat:"Chat Admin",
+      scAll:"Semua Perisian", scMain:"Produk Utama", scSec:"Keselamatan", scInstant:"Hantar Segera", scBest:"Terlaris", scActivate:"Cara Pengaktifan", scChat:"Chat Admin",
       langSet:"Bahasa ditukar: ", addedCart:"Ditambah ke troli: ",
       ship:{email:["Hantar ke E-mel — Segera","Kod lesen + pautan muat turun dihantar 1–5 minit selepas pembayaran"], wa:["Hantar ke WhatsApp","Kod lesen dihantar ke nombor WA pembeli oleh admin"], keduanya:["E-mel + WhatsApp","Dihantar ke kedua-duanya supaya tidak hilang"]},
       pay:{bca:["Pindahan BCA", "Pindahan manual ke akaun BCA kedai di bawah"], mandiri:["Pindahan Mandiri", "Pindahan manual ke akaun Mandiri kedai di bawah"], bni:["Pindahan BNI", "Pindahan manual ke akaun BNI kedai di bawah"], usdt:["USDT (BEP20)", "Bayar dengan USDT di rangkaian BNB Chain (BEP20)"]},
@@ -2655,14 +2633,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"请先输入优惠券代码。",
-        vocMin:"优惠券 {code} 需要最低消费 {min}。",
-        vocNotFound:"未找到代码“{code}”。",
-        vocOk:"优惠券 {label} 已成功使用。",
+        
+        
+        
+        
         waAdmin1:"管理员 1 — WhatsApp",
         waAdmin2:"管理员 2 — WhatsApp",
       searchPh:"在 Kretek FX 搜索产品…", bannerTag:"主页 — 商店横幅 / 介绍", heroCta:"立即购物",
-      miniVocT:"代码：HEMAT10", miniVocD:"9 折优惠（最高 Rp50.000）。在购物车页面使用该代码。",
+      
       catH:"类别", mainH:"⭐ 主打产品", recH:"更多产品", recSub:"4 款配套软件",
       sortLbl:"排序：", sRel:"相关", sNew:"最新", sBest:"热销", sCheap:"价格：从低到高", sExp:"价格：从高到低",
       phMin:"最低 Rp", phMax:"最高 Rp", apply:"应用",
@@ -2674,13 +2652,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"30 天激活保障 · 管理员通过 WhatsApp 协助安装 · 正版官方许可证",
       platform:"平台", pkg:"许可证套餐", qtyL:"数量", addCart:"+ 加入购物车", buyNow:"立即购买", detailBtn:"查看详情", waBtn:"联系管理员 (WhatsApp)",
       specH:"规格", descRevH:"描述与评价", descOnlyH:"描述", relH:"其他产品", homeProdH:"更多产品", homeProdSub:"Kretek FX 的其他交易软件与设置。",
-      voucherChip:"商店优惠券 — 在购物车使用代码 <b>HEMAT10</b>",
+      
       varW:"规格：", stockW:"库存：", stockOutW:"缺货", featStock:"许可证库存：",
       cartT:"购物车", cartSub:"我们商店的一份购物清单 — 全部为数字产品，结账后即时发送许可证，免运费。",
       pickAll:"全选", emptyT:"您的购物车是空的", emptyD:"先看看我们的产品吧。", startBtn:"开始购物",
-      sumH:"购物摘要", vocPh:"优惠券代码",
-      vocHint:"试试：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（9 折）或 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（减 Rp20.000，最低消费 Rp150.000）",
-      subW:"小计", prodW:"件产品", discW:"优惠券折扣", shipCostW:"许可证交付", shipFreeW:"免费 — 通过邮件 / WhatsApp",
+      sumH:"购物摘要", 
+      
+      subW:"小计", prodW:"件产品", shipCostW:"许可证交付", shipFreeW:"免费 — 通过邮件 / WhatsApp",
       totalW:"总价", coBtn:"结账", delW:"删除", invHead:"不可购买的产品（缺货）",
       selNone:"尚未选择产品", selSome:"件产品已选",
       coT:"结账", coSub:"一个页面：填写您的信息、选择数字交付、付款 — 许可证将直接发送到您的邮箱和 WhatsApp。",
@@ -2703,7 +2681,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"联系管理员 1", waBtnA2:"联系管理员 2", waBtnEmail:"商店邮箱",
       waQ1:"如何购买", waQ2:"如何付款", waQ3:"如何获取许可证", waQ4:"主打产品价格", waQ5:"保修",
       waPh:"给管理员留言…", waDirect:"或直接与管理员聊天：",
-      scAll:"所有软件", scMain:"主打产品", scSec:"安全", scInstant:"即时交付", scBest:"热销", scVoucher:"商店优惠券", scActivate:"如何激活", scChat:"联系管理员",
+      scAll:"所有软件", scMain:"主打产品", scSec:"安全", scInstant:"即时交付", scBest:"热销", scActivate:"如何激活", scChat:"联系管理员",
       langSet:"语言已切换：", addedCart:"已加入购物车：",
       ship:{email:["发送到邮箱 — 即时","许可证代码 + 下载链接在付款后 1–5 分钟内发送"], wa:["发送到 WhatsApp","管理员将许可证代码发送到买家的 WhatsApp 号码"], keduanya:["邮箱 + WhatsApp","同时发送到两处，不会丢失"]},
       pay:{bca:["BCA 转账", "手动转账到下方本店的 BCA 账户"], mandiri:["Mandiri 转账", "手动转账到下方本店的 Mandiri 账户"], bni:["BNI 转账", "手动转账到下方本店的 BNI 账户"], usdt:["USDT (BEP20)", "使用 BNB Chain (BEP20) 网络的 USDT 付款"]},
@@ -2902,14 +2880,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"まずクーポンコードを入力してください。",
-        vocMin:"クーポン {code} には最低 {min} のお買い物が必要です。",
-        vocNotFound:"コード「{code}」が見つかりません。",
-        vocOk:"クーポン {label} が適用されました。",
+        
+        
+        
+        
         waAdmin1:"管理者 1 — WhatsApp",
         waAdmin2:"管理者 2 — WhatsApp",
       searchPh:"Kretek FXで商品を検索…", bannerTag:"ホームページ — 店舗バナー / 説明", heroCta:"今すぐ購入",
-      miniVocT:"コード：HEMAT10", miniVocD:"10%オフ（最大Rp50.000）。カートページでコードを使用してください。",
+      
       catH:"カテゴリー", mainH:"⭐ メイン商品", recH:"その他の商品", recSub:"コンパニオンソフトウェア4点",
       sortLbl:"並び替え：", sRel:"関連順", sNew:"新着順", sBest:"売れ筋順", sCheap:"価格：安い順", sExp:"価格：高い順",
       phMin:"最低Rp", phMax:"最高Rp", apply:"適用",
@@ -2921,13 +2899,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"30日間のアクティベーション保証 · WhatsAppで管理者がインストールをサポート · 正規ライセンス",
       platform:"プラットフォーム", pkg:"ライセンスパッケージ", qtyL:"数量", addCart:"+ カートに追加", buyNow:"今すぐ購入", detailBtn:"詳細を見る", waBtn:"管理者にチャット (WhatsApp)",
       specH:"仕様", descRevH:"説明とレビュー", descOnlyH:"説明", relH:"その他の商品", homeProdH:"その他の商品", homeProdSub:"Kretek FX のその他の取引ソフトウェアとセットアップ。",
-      voucherChip:"ストアクーポン — カートでコード <b>HEMAT10</b> を使用",
+      
       varW:"バリエーション：", stockW:"在庫：", stockOutW:"在庫切れ", featStock:"ライセンス在庫：",
       cartT:"ショッピングカート", cartSub:"当店のショッピングリスト — すべてデジタル商品で、チェックアウト後すぐにライセンスを送信します。送料無料。",
       pickAll:"すべて選択", emptyT:"カートは空です", emptyD:"まずは商品をご覧ください。", startBtn:"買い物を始める",
-      sumH:"注文概要", vocPh:"クーポンコード",
-      vocHint:"例：<button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>（10%オフ）または <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>（Rp20.000オフ、最低Rp150.000）",
-      subW:"小計", prodW:"点の商品", discW:"クーポン割引", shipCostW:"ライセンス配送", shipFreeW:"無料 — メール / WhatsApp",
+      sumH:"注文概要", 
+      
+      subW:"小計", prodW:"点の商品", shipCostW:"ライセンス配送", shipFreeW:"無料 — メール / WhatsApp",
       totalW:"合計", coBtn:"チェックアウト", delW:"削除", invHead:"購入できない商品（在庫切れ）",
       selNone:"商品が選択されていません", selSome:"点の商品を選択中",
       coT:"チェックアウト", coSub:"1ページで完結：情報を入力し、デジタル配送を選び、支払うだけ — ライセンスはメールとWhatsAppに直接送信されます。",
@@ -2950,7 +2928,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"管理者 1 に連絡", waBtnA2:"管理者 2 に連絡", waBtnEmail:"ストアメール",
       waQ1:"購入方法", waQ2:"支払い方法", waQ3:"ライセンスの受け取り方", waQ4:"メイン商品の価格", waQ5:"保証",
       waPh:"管理者へのメッセージ…", waDirect:"または管理者に直接チャット：",
-      scAll:"すべてのソフトウェア", scMain:"メイン商品", scSec:"セキュリティ", scInstant:"即時配送", scBest:"売れ筋", scVoucher:"ストアクーポン", scActivate:"アクティベーション方法", scChat:"管理者にチャット",
+      scAll:"すべてのソフトウェア", scMain:"メイン商品", scSec:"セキュリティ", scInstant:"即時配送", scBest:"売れ筋", scActivate:"アクティベーション方法", scChat:"管理者にチャット",
       langSet:"言語を変更しました：", addedCart:"カートに追加しました：",
       ship:{email:["メールで送信 — 即時","ライセンスコード＋ダウンロードリンクを支払い後1〜5分で送信"], wa:["WhatsAppで送信","管理者が購入者のWhatsApp番号にライセンスコードを送信"], keduanya:["メール＋WhatsApp","紛失しないよう両方に送信"]},
       pay:{bca:["BCA振込", "下記の当店BCA口座へ手動で振込"], mandiri:["Mandiri振込", "下記の当店Mandiri口座へ手動で振込"], bni:["BNI振込", "下記の当店BNI口座へ手動で振込"], usdt:["USDT (BEP20)", "BNB Chain (BEP20) ネットワークでUSDTで支払う"]},
@@ -3149,14 +3127,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"쿠폰 코드를 먼저 입력하세요.",
-        vocMin:"쿠폰 {code}은(는) 최소 {min} 구매가 필요합니다.",
-        vocNotFound:"코드 “{code}”을(를) 찾을 수 없습니다.",
-        vocOk:"쿠폰 {label}이(가) 적용되었습니다.",
+        
+        
+        
+        
         waAdmin1:"관리자 1 — WhatsApp",
         waAdmin2:"관리자 2 — WhatsApp",
       searchPh:"Kretek FX에서 상품 검색…", bannerTag:"홈페이지 — 스토어 배너 / 설명", heroCta:"지금 쇼핑하기",
-      miniVocT:"코드: HEMAT10", miniVocD:"10% 할인 (최대 Rp50.000). 장바구니 페이지에서 코드를 사용하세요.",
+      
       catH:"카테고리", mainH:"⭐ 메인 상품", recH:"더 많은 상품", recSub:"컴패니언 소프트웨어 4개",
       sortLbl:"정렬:", sRel:"관련순", sNew:"최신순", sBest:"베스트셀러", sCheap:"가격: 낮은 순", sExp:"가격: 높은 순",
       phMin:"최소 Rp", phMax:"최대 Rp", apply:"적용",
@@ -3168,13 +3146,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"30일 활성화 보장 · 관리자가 WhatsApp으로 설치 지원 · 정품 공식 라이선스",
       platform:"플랫폼", pkg:"라이선스 패키지", qtyL:"수량", addCart:"+ 장바구니 담기", buyNow:"지금 구매", detailBtn:"상세 보기", waBtn:"관리자 채팅 (WhatsApp)",
       specH:"사양", descRevH:"설명 및 리뷰", descOnlyH:"설명", relH:"다른 상품", homeProdH:"다른 상품", homeProdSub:"Kretek FX의 다른 트레이딩 소프트웨어와 셋업.",
-      voucherChip:"스토어 바우처 — 장바구니에서 코드 <b>HEMAT10</b> 사용",
+      
       varW:"옵션: ", stockW:"재고: ", stockOutW:"품절", featStock:"라이선스 재고: ",
       cartT:"장바구니", cartSub:"저희 스토어의 쇼핑 목록 — 모두 디지털 상품이며, 결제 후 라이선스가 즉시 전송되고 배송비는 없습니다.",
       pickAll:"전체 선택", emptyT:"장바구니가 비어 있습니다", emptyD:"먼저 상품을 둘러보세요.", startBtn:"쇼핑 시작",
-      sumH:"주문 요약", vocPh:"바우처 코드",
-      vocHint:"시도: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button>(10% 할인) 또는 <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button>(Rp20.000 할인, 최소 Rp150.000)",
-      subW:"소계", prodW:"개 상품", discW:"바우처 할인", shipCostW:"라이선스 배송", shipFreeW:"무료 — 이메일 / WhatsApp",
+      sumH:"주문 요약", 
+      
+      subW:"소계", prodW:"개 상품", shipCostW:"라이선스 배송", shipFreeW:"무료 — 이메일 / WhatsApp",
       totalW:"총 가격", coBtn:"결제하기", delW:"삭제", invHead:"구매할 수 없는 상품 (품절)",
       selNone:"선택한 상품이 없습니다", selSome:"개 상품 선택됨",
       coT:"결제", coSub:"한 페이지에서: 정보를 입력하고, 디지털 배송을 선택하고, 결제하면 — 라이선스가 이메일과 WhatsApp으로 바로 전송됩니다.",
@@ -3197,7 +3175,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"관리자 1에게 연락", waBtnA2:"관리자 2에게 연락", waBtnEmail:"스토어 이메일",
       waQ1:"구매 방법", waQ2:"결제 방법", waQ3:"라이선스 받는 법", waQ4:"메인 상품 가격", waQ5:"보증",
       waPh:"관리자에게 메시지…", waDirect:"또는 관리자와 직접 채팅:",
-      scAll:"모든 소프트웨어", scMain:"메인 상품", scSec:"보안", scInstant:"즉시 배송", scBest:"베스트셀러", scVoucher:"스토어 바우처", scActivate:"활성화 방법", scChat:"관리자 채팅",
+      scAll:"모든 소프트웨어", scMain:"메인 상품", scSec:"보안", scInstant:"즉시 배송", scBest:"베스트셀러", scActivate:"활성화 방법", scChat:"관리자 채팅",
       langSet:"언어가 변경되었습니다: ", addedCart:"장바구니에 추가됨: ",
       ship:{email:["이메일로 전송 — 즉시","라이선스 코드 + 다운로드 링크가 결제 후 1~5분 이내에 전송됩니다"], wa:["WhatsApp으로 전송","관리자가 구매자의 WhatsApp 번호로 라이선스 코드를 전송합니다"], keduanya:["이메일 + WhatsApp","분실 방지를 위해 양쪽으로 전송"]},
       pay:{bca:["BCA 송금", "아래 스토어 BCA 계좌로 직접 송금"], mandiri:["Mandiri 송금", "아래 스토어 Mandiri 계좌로 직접 송금"], bni:["BNI 송금", "아래 스토어 BNI 계좌로 직접 송금"], usdt:["USDT (BEP20)", "BNB Chain (BEP20) 네트워크로 USDT 결제"]},
@@ -3396,14 +3374,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Introduce primero un código de cupón.",
-        vocMin:"El cupón {code} requiere una compra mínima de {min}.",
-        vocNotFound:"El código «{code}» no existe.",
-        vocOk:"Cupón {label} aplicado correctamente.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Buscar productos en Kretek FX…", bannerTag:"Página principal — Banner / Descripción de la tienda", heroCta:"Comprar ahora",
-      miniVocT:"Código: HEMAT10", miniVocD:"10% de descuento (máx. Rp50.000). Usa el código en la página del carrito.",
+      
       catH:"Categorías", mainH:"⭐ Producto principal", recH:"Más productos", recSub:"4 software complementarios",
       sortLbl:"Ordenar por:", sRel:"Relevantes", sNew:"Más nuevos", sBest:"Más vendidos", sCheap:"Precio: de menor a mayor", sExp:"Precio: de mayor a menor",
       phMin:"Rp mín.", phMax:"Rp máx.", apply:"Aplicar",
@@ -3415,13 +3393,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"Garantía de activación de 30 días · ayuda de instalación del administrador por WhatsApp · licencia original y oficial",
       platform:"Plataforma", pkg:"Paquete de licencia", qtyL:"Cantidad", addCart:"+ Añadir al carrito", buyNow:"Comprar ahora", detailBtn:"Ver detalles", waBtn:"Chatear con el admin (WhatsApp)",
       specH:"Especificaciones", descRevH:"Descripción y reseñas", descOnlyH:"Descripción", relH:"Otros productos", homeProdH:"Más productos", homeProdSub:"Más software y configuraciones de trading de Kretek FX.",
-      voucherChip:"VALE DE LA TIENDA — usa el código <b>HEMAT10</b> en el carrito",
+      
       varW:"Variante: ", stockW:"Stock disponible: ", stockOutW:"Sin stock", featStock:"Stock de licencias: ",
       cartT:"Carrito de compras", cartSub:"Una lista de compras de nuestra tienda — todos productos digitales, licencias enviadas al instante tras el pago, sin gastos de envío.",
       pickAll:"Seleccionar todo", emptyT:"Tu carrito está vacío", emptyD:"Echa un vistazo a nuestros productos primero.", startBtn:"Empezar a comprar",
-      sumH:"Resumen de compra", vocPh:"Código de vale",
-      vocHint:"Prueba: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% de descuento) o <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 de descuento, mín. Rp150.000)",
-      subW:"Subtotal", prodW:"productos", discW:"Descuento del vale", shipCostW:"Entrega de licencia", shipFreeW:"GRATIS — por correo / WhatsApp",
+      sumH:"Resumen de compra", 
+      
+      subW:"Subtotal", prodW:"productos", shipCostW:"Entrega de licencia", shipFreeW:"GRATIS — por correo / WhatsApp",
       totalW:"Precio total", coBtn:"Finalizar compra", delW:"Eliminar", invHead:"Productos no disponibles (sin stock)",
       selNone:"Ningún producto seleccionado", selSome:"productos seleccionados",
       coT:"Finalizar compra", coSub:"Una página: completa tus datos, elige la entrega digital, paga — la licencia se envía directamente a tu correo y WhatsApp.",
@@ -3444,7 +3422,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Chat Admin 1", waBtnA2:"Chat Admin 2", waBtnEmail:"Correo de la tienda",
       waQ1:"Cómo comprar", waQ2:"Cómo pagar", waQ3:"Cómo recibo la licencia", waQ4:"Precio del producto principal", waQ5:"Garantía",
       waPh:"Escribe un mensaje al admin…", waDirect:"O chatea directamente con un admin:",
-      scAll:"Todo el software", scMain:"Producto principal", scSec:"Seguridad", scInstant:"Entrega instantánea", scBest:"Más vendidos", scVoucher:"Vale de la tienda", scActivate:"Cómo activar", scChat:"Chatear con el admin",
+      scAll:"Todo el software", scMain:"Producto principal", scSec:"Seguridad", scInstant:"Entrega instantánea", scBest:"Más vendidos", scActivate:"Cómo activar", scChat:"Chatear con el admin",
       langSet:"Idioma cambiado: ", addedCart:"Añadido al carrito: ",
       ship:{email:["Enviar al correo — Instantáneo","Código de licencia + enlace de descarga enviados 1–5 minutos después del pago"], wa:["Enviar a WhatsApp","El administrador envía el código de licencia al número de WhatsApp del comprador"], keduanya:["Correo + WhatsApp","Enviado a ambos para que no se pierda"]},
       pay:{bca:["Transferencia BCA", "Transferencia manual a la cuenta BCA de la tienda indicada abajo"], mandiri:["Transferencia Mandiri", "Transferencia manual a la cuenta Mandiri de la tienda indicada abajo"], bni:["Transferencia BNI", "Transferencia manual a la cuenta BNI de la tienda indicada abajo"], usdt:["USDT (BEP20)", "Pagar con USDT en la red BNB Chain (BEP20)"]},
@@ -3643,14 +3621,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Saisissez d'abord un code promo.",
-        vocMin:"Le bon {code} exige un achat minimum de {min}.",
-        vocNotFound:"Le code « {code} » est introuvable.",
-        vocOk:"Bon {label} appliqué avec succès.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Rechercher des produits sur Kretek FX…", bannerTag:"Page d'accueil — Bannière / Description de la boutique", heroCta:"Acheter maintenant",
-      miniVocT:"Code : HEMAT10", miniVocD:"10 % de réduction (max. Rp50 000). Utilisez le code sur la page du panier.",
+      
       catH:"Catégories", mainH:"⭐ Produit principal", recH:"Plus de produits", recSub:"4 logiciels complémentaires",
       sortLbl:"Trier par :", sRel:"Pertinence", sNew:"Nouveautés", sBest:"Meilleures ventes", sCheap:"Prix : croissant", sExp:"Prix : décroissant",
       phMin:"Rp min", phMax:"Rp max", apply:"Appliquer",
@@ -3662,13 +3640,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"Garantie d'activation de 30 jours · aide à l'installation par l'administrateur via WhatsApp · licence originale et officielle",
       platform:"Plateforme", pkg:"Formule de licence", qtyL:"Quantité", addCart:"+ Ajouter au panier", buyNow:"Acheter maintenant", detailBtn:"Voir les détails", waBtn:"Discuter avec l'admin (WhatsApp)",
       specH:"Caractéristiques", descRevH:"Description et avis", descOnlyH:"Description", relH:"Autres produits", homeProdH:"Autres produits", homeProdSub:"Autres logiciels et configurations de trading Kretek FX.",
-      voucherChip:"BON BOUTIQUE — utilisez le code <b>HEMAT10</b> dans le panier",
+      
       varW:"Variante : ", stockW:"Stock disponible : ", stockOutW:"Rupture de stock", featStock:"Stock de licences : ",
       cartT:"Panier", cartSub:"Une liste d'achats de notre boutique — tous des produits numériques, licences envoyées instantanément après le paiement, sans frais de port.",
       pickAll:"Tout sélectionner", emptyT:"Votre panier est vide", emptyD:"Jetez d'abord un œil à nos produits.", startBtn:"Commencer vos achats",
-      sumH:"Résumé des achats", vocPh:"Code du bon",
-      vocHint:"Essayez : <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10 % de réduction) ou <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20 000 de réduction, min. Rp150 000)",
-      subW:"Sous-total", prodW:"produits", discW:"Réduction du bon", shipCostW:"Livraison de la licence", shipFreeW:"GRATUIT — par e-mail / WhatsApp",
+      sumH:"Résumé des achats", 
+      
+      subW:"Sous-total", prodW:"produits", shipCostW:"Livraison de la licence", shipFreeW:"GRATUIT — par e-mail / WhatsApp",
       totalW:"Prix total", coBtn:"Commander", delW:"Supprimer", invHead:"Produits indisponibles (rupture de stock)",
       selNone:"Aucun produit sélectionné", selSome:"produits sélectionnés",
       coT:"Commander", coSub:"Une seule page : remplissez vos coordonnées, choisissez la livraison numérique, payez — la licence est envoyée directement à votre e-mail et WhatsApp.",
@@ -3691,7 +3669,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Contacter l'admin 1", waBtnA2:"Contacter l'admin 2", waBtnEmail:"E-mail de la boutique",
       waQ1:"Comment acheter", waQ2:"Comment payer", waQ3:"Comment recevoir la licence", waQ4:"Prix du produit principal", waQ5:"Garantie",
       waPh:"Écrivez un message à l'admin…", waDirect:"Ou discutez directement avec un admin :",
-      scAll:"Tous les logiciels", scMain:"Produit principal", scSec:"Sécurité", scInstant:"Livraison instantanée", scBest:"Meilleures ventes", scVoucher:"Bon boutique", scActivate:"Comment activer", scChat:"Discuter avec l'admin",
+      scAll:"Tous les logiciels", scMain:"Produit principal", scSec:"Sécurité", scInstant:"Livraison instantanée", scBest:"Meilleures ventes", scActivate:"Comment activer", scChat:"Discuter avec l'admin",
       langSet:"Langue modifiée : ", addedCart:"Ajouté au panier : ",
       ship:{email:["Envoyer par e-mail — Instantané","Code de licence + lien de téléchargement envoyés 1 à 5 minutes après le paiement"], wa:["Envoyer par WhatsApp","L'administrateur envoie le code de licence au numéro WhatsApp de l'acheteur"], keduanya:["E-mail + WhatsApp","Envoyé aux deux pour ne jamais le perdre"]},
       pay:{bca:["Virement BCA", "Virement manuel vers le compte BCA de la boutique ci-dessous"], mandiri:["Virement Mandiri", "Virement manuel vers le compte Mandiri de la boutique ci-dessous"], bni:["Virement BNI", "Virement manuel vers le compte BNI de la boutique ci-dessous"], usdt:["USDT (BEP20)", "Payer avec des USDT sur le réseau BNB Chain (BEP20)"]},
@@ -3890,14 +3868,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Bitte zuerst einen Gutscheincode eingeben.",
-        vocMin:"Der Gutschein {code} erfordert einen Mindesteinkauf von {min}.",
-        vocNotFound:"Der Code „{code}“ wurde nicht gefunden.",
-        vocOk:"Gutschein {label} erfolgreich eingelöst.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Produkte in Kretek FX suchen…", bannerTag:"Startseite — Shop-Banner / Beschreibung", heroCta:"Jetzt shoppen",
-      miniVocT:"Code: HEMAT10", miniVocD:"10 % Rabatt (max. Rp50.000). Code auf der Warenkorbseite verwenden.",
+      
       catH:"Kategorien", mainH:"⭐ Hauptprodukt", recH:"Weitere Produkte", recSub:"4 Begleit-Software",
       sortLbl:"Sortieren:", sRel:"Relevant", sNew:"Neueste", sBest:"Bestseller", sCheap:"Preis: aufsteigend", sExp:"Preis: absteigend",
       phMin:"Rp Min", phMax:"Rp Max", apply:"Anwenden",
@@ -3909,13 +3887,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"30 Tage Aktivierungsgarantie · Installationshilfe vom Admin per WhatsApp · originale, offizielle Lizenz",
       platform:"Plattform", pkg:"Lizenzpaket", qtyL:"Menge", addCart:"+ In den Warenkorb", buyNow:"Jetzt kaufen", detailBtn:"Details ansehen", waBtn:"Admin chatten (WhatsApp)",
       specH:"Spezifikationen", descRevH:"Beschreibung & Bewertungen", descOnlyH:"Beschreibung", relH:"Weitere Produkte", homeProdH:"Weitere Produkte", homeProdSub:"Weitere Trading-Software und Setups von Kretek FX.",
-      voucherChip:"SHOP-GUTSCHEIN — Code <b>HEMAT10</b> im Warenkorb verwenden",
+      
       varW:"Variante: ", stockW:"Lagerbestand: ", stockOutW:"Ausverkauft", featStock:"Lizenzbestand: ",
       cartT:"Warenkorb", cartSub:"Eine Einkaufsliste aus unserem Shop — alles digitale Produkte, Lizenzen werden sofort nach dem Checkout versendet, keine Versandkosten.",
       pickAll:"Alle auswählen", emptyT:"Ihr Warenkorb ist leer", emptyD:"Schauen Sie sich zuerst unsere Produkte an.", startBtn:"Einkaufen starten",
-      sumH:"Bestellübersicht", vocPh:"Gutscheincode",
-      vocHint:"Probieren: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10 % Rabatt) oder <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 Rabatt, mind. Rp150.000)",
-      subW:"Zwischensumme", prodW:"Produkte", discW:"Gutscheinrabatt", shipCostW:"Lizenzlieferung", shipFreeW:"KOSTENLOS — per E-Mail / WhatsApp",
+      sumH:"Bestellübersicht", 
+      
+      subW:"Zwischensumme", prodW:"Produkte", shipCostW:"Lizenzlieferung", shipFreeW:"KOSTENLOS — per E-Mail / WhatsApp",
       totalW:"Gesamtpreis", coBtn:"Zur Kasse", delW:"Entfernen", invHead:"Nicht verfügbare Produkte (ausverkauft)",
       selNone:"Keine Produkte ausgewählt", selSome:"Produkte ausgewählt",
       coT:"Kasse", coSub:"Eine Seite: Daten ausfüllen, digitale Lieferung wählen, bezahlen — die Lizenz wird direkt an Ihre E-Mail und WhatsApp gesendet.",
@@ -3938,7 +3916,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Admin 1 kontaktieren", waBtnA2:"Admin 2 kontaktieren", waBtnEmail:"Shop-E-Mail",
       waQ1:"Wie kaufe ich?", waQ2:"Wie zahle ich?", waQ3:"Wie erhalte ich die Lizenz?", waQ4:"Preis des Hauptprodukts", waQ5:"Garantie",
       waPh:"Nachricht an den Admin…", waDirect:"Oder direkt mit einem Admin chatten:",
-      scAll:"Alle Software", scMain:"Hauptprodukt", scSec:"Sicherheit", scInstant:"Sofortversand", scBest:"Bestseller", scVoucher:"Shop-Gutschein", scActivate:"Aktivierung", scChat:"Admin chatten",
+      scAll:"Alle Software", scMain:"Hauptprodukt", scSec:"Sicherheit", scInstant:"Sofortversand", scBest:"Bestseller", scActivate:"Aktivierung", scChat:"Admin chatten",
       langSet:"Sprache geändert: ", addedCart:"Zum Warenkorb hinzugefügt: ",
       ship:{email:["Per E-Mail senden — Sofort","Lizenzcode + Download-Link werden 1–5 Minuten nach Zahlung gesendet"], wa:["Per WhatsApp senden","Der Admin sendet den Lizenzcode an die WhatsApp-Nummer des Käufers"], keduanya:["E-Mail + WhatsApp","An beides gesendet, damit nichts verloren geht"]},
       pay:{bca:["BCA-Überweisung", "Manuelle Überweisung auf das BCA-Konto des Shops unten"], mandiri:["Mandiri-Überweisung", "Manuelle Überweisung auf das Mandiri-Konto des Shops unten"], bni:["BNI-Überweisung", "Manuelle Überweisung auf das BNI-Konto des Shops unten"], usdt:["USDT (BEP20)", "Mit USDT im BNB-Chain-Netzwerk (BEP20) bezahlen"]},
@@ -4137,14 +4115,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Digite um código de cupom primeiro.",
-        vocMin:"O cupom {code} exige uma compra mínima de {min}.",
-        vocNotFound:"O código “{code}” não foi encontrado.",
-        vocOk:"Cupom {label} aplicado com sucesso.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Buscar produtos na Kretek FX…", bannerTag:"Página inicial — Banner / Descrição da loja", heroCta:"Comprar agora",
-      miniVocT:"Código: HEMAT10", miniVocD:"10% de desconto (máx. Rp50.000). Use o código na página do carrinho.",
+      
       catH:"Categorias", mainH:"⭐ Produto principal", recH:"Mais produtos", recSub:"4 softwares complementares",
       sortLbl:"Ordenar por:", sRel:"Relevantes", sNew:"Mais novos", sBest:"Mais vendidos", sCheap:"Preço: menor para maior", sExp:"Preço: maior para menor",
       phMin:"Rp mín.", phMax:"Rp máx.", apply:"Aplicar",
@@ -4156,13 +4134,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"Garantia de ativação de 30 dias · ajuda de instalação do admin pelo WhatsApp · licença original e oficial",
       platform:"Plataforma", pkg:"Pacote de licença", qtyL:"Quantidade", addCart:"+ Adicionar ao carrinho", buyNow:"Comprar agora", detailBtn:"Ver detalhes", waBtn:"Falar com o admin (WhatsApp)",
       specH:"Especificações", descRevH:"Descrição e avaliações", descOnlyH:"Descrição", relH:"Outros produtos", homeProdH:"Mais produtos", homeProdSub:"Mais softwares e configurações de trading da Kretek FX.",
-      voucherChip:"CUPOM DA LOJA — use o código <b>HEMAT10</b> no carrinho",
+      
       varW:"Variante: ", stockW:"Estoque disponível: ", stockOutW:"Sem estoque", featStock:"Estoque de licenças: ",
       cartT:"Carrinho de compras", cartSub:"Uma lista de compras da nossa loja — todos produtos digitais, licenças enviadas instantaneamente após o checkout, sem frete.",
       pickAll:"Selecionar tudo", emptyT:"Seu carrinho está vazio", emptyD:"Dê uma olhada nos nossos produtos primeiro.", startBtn:"Começar a comprar",
-      sumH:"Resumo da compra", vocPh:"Código do cupom",
-      vocHint:"Tente: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% de desconto) ou <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 de desconto, mín. Rp150.000)",
-      subW:"Subtotal", prodW:"produtos", discW:"Desconto do cupom", shipCostW:"Entrega da licença", shipFreeW:"GRÁTIS — por e-mail / WhatsApp",
+      sumH:"Resumo da compra", 
+      
+      subW:"Subtotal", prodW:"produtos", shipCostW:"Entrega da licença", shipFreeW:"GRÁTIS — por e-mail / WhatsApp",
       totalW:"Preço total", coBtn:"Finalizar compra", delW:"Remover", invHead:"Produtos indisponíveis (sem estoque)",
       selNone:"Nenhum produto selecionado", selSome:"produtos selecionados",
       coT:"Finalizar compra", coSub:"Uma página: preencha seus dados, escolha a entrega digital, pague — a licença é enviada direto ao seu e-mail e WhatsApp.",
@@ -4185,7 +4163,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Falar com Admin 1", waBtnA2:"Falar com Admin 2", waBtnEmail:"E-mail da loja",
       waQ1:"Como comprar", waQ2:"Como pagar", waQ3:"Como recebo a licença", waQ4:"Preço do produto principal", waQ5:"Garantia",
       waPh:"Escreva uma mensagem ao admin…", waDirect:"Ou fale diretamente com um admin:",
-      scAll:"Todos os softwares", scMain:"Produto principal", scSec:"Segurança", scInstant:"Entrega instantânea", scBest:"Mais vendidos", scVoucher:"Cupom da loja", scActivate:"Como ativar", scChat:"Falar com o admin",
+      scAll:"Todos os softwares", scMain:"Produto principal", scSec:"Segurança", scInstant:"Entrega instantânea", scBest:"Mais vendidos", scActivate:"Como ativar", scChat:"Falar com o admin",
       langSet:"Idioma alterado: ", addedCart:"Adicionado ao carrinho: ",
       ship:{email:["Enviar por e-mail — Instantâneo","Código de licença + link de download enviados 1–5 minutos após o pagamento"], wa:["Enviar por WhatsApp","O admin envia o código de licença ao número de WhatsApp do comprador"], keduanya:["E-mail + WhatsApp","Enviado para ambos para nunca se perder"]},
       pay:{bca:["Transferência BCA", "Transferência manual para a conta BCA da loja abaixo"], mandiri:["Transferência Mandiri", "Transferência manual para a conta Mandiri da loja abaixo"], bni:["Transferência BNI", "Transferência manual para a conta BNI da loja abaixo"], usdt:["USDT (BEP20)", "Pagar com USDT na rede BNB Chain (BEP20)"]},
@@ -4384,14 +4362,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"أدخل رمز القسيمة أولاً.",
-        vocMin:"تتطلب القسيمة {code} حدًا أدنى للشراء بقيمة {min}.",
-        vocNotFound:"الرمز “{code}” غير موجود.",
-        vocOk:"تم تطبيق القسيمة {label} بنجاح.",
+        
+        
+        
+        
         waAdmin1:"المشرف 1 — واتساب",
         waAdmin2:"المشرف 2 — واتساب",
       searchPh:"ابحث عن منتجات في Kretek FX…", bannerTag:"الصفحة الرئيسية — بانر / وصف المتجر", heroCta:"تسوق الآن",
-      miniVocT:"الرمز: HEMAT10", miniVocD:"خصم 10٪ (بحد أقصى Rp50.000). استخدم الرمز في صفحة السلة.",
+      
       catH:"الفئات", mainH:"⭐ المنتج الرئيسي", recH:"منتجات أخرى", recSub:"4 برامج مصاحبة",
       sortLbl:"ترتيب حسب:", sRel:"الأكثر صلة", sNew:"الأحدث", sBest:"الأكثر مبيعًا", sCheap:"السعر: من الأقل إلى الأعلى", sExp:"السعر: من الأعلى إلى الأقل",
       phMin:"الحد الأدنى Rp", phMax:"الحد الأقصى Rp", apply:"تطبيق",
@@ -4403,13 +4381,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"ضمان تفعيل لمدة 30 يومًا · مساعدة في التثبيت من المشرف عبر واتساب · ترخيص أصلي ورسمي",
       platform:"المنصة", pkg:"باقة الترخيص", qtyL:"الكمية", addCart:"+ أضف إلى السلة", buyNow:"اشترِ الآن", detailBtn:"عرض التفاصيل", waBtn:"مراسلة المشرف (واتساب)",
       specH:"المواصفات", descRevH:"الوصف والمراجعات", descOnlyH:"الوصف", relH:"منتجات أخرى", homeProdH:"منتجات أخرى", homeProdSub:"برامج وإعدادات تداول أخرى من Kretek FX.",
-      voucherChip:"قسيمة المتجر — استخدم الرمز <b>HEMAT10</b> في السلة",
+      
       varW:"الخيار: ", stockW:"المخزون المتاح: ", stockOutW:"نفد المخزون", featStock:"مخزون التراخيص: ",
       cartT:"سلة التسوق", cartSub:"قائمة تسوق واحدة من متجرنا — جميع المنتجات رقمية، وتُرسل التراخيص فورًا بعد إتمام الشراء، بدون رسوم شحن.",
       pickAll:"تحديد الكل", emptyT:"سلتك فارغة", emptyD:"ألقِ نظرة على منتجاتنا أولًا.", startBtn:"ابدأ التسوق",
-      sumH:"ملخص التسوق", vocPh:"رمز القسيمة",
-      vocHint:"جرّب: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (خصم 10٪) أو <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (خصم Rp20.000، بحد أدنى Rp150.000)",
-      subW:"المجموع الفرعي", prodW:"منتجات", discW:"خصم القسيمة", shipCostW:"تسليم الترخيص", shipFreeW:"مجاني — عبر البريد / واتساب",
+      sumH:"ملخص التسوق", 
+      
+      subW:"المجموع الفرعي", prodW:"منتجات", shipCostW:"تسليم الترخيص", shipFreeW:"مجاني — عبر البريد / واتساب",
       totalW:"السعر الإجمالي", coBtn:"إتمام الشراء", delW:"حذف", invHead:"منتجات غير متاحة (نفد المخزون)",
       selNone:"لم يتم اختيار منتجات", selSome:"منتجات محددة",
       coT:"إتمام الشراء", coSub:"صفحة واحدة: املأ بياناتك، اختر التسليم الرقمي، ادفع — يُرسل الترخيص مباشرة إلى بريدك وواتساب.",
@@ -4432,7 +4410,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"مراسلة المشرف 1", waBtnA2:"مراسلة المشرف 2", waBtnEmail:"بريد المتجر",
       waQ1:"كيفية الشراء", waQ2:"كيفية الدفع", waQ3:"كيف أحصل على الترخيص", waQ4:"سعر المنتج الرئيسي", waQ5:"الضمان",
       waPh:"اكتب رسالة إلى المشرف…", waDirect:"أو تحدث مباشرة مع أحد المشرفين:",
-      scAll:"جميع البرامج", scMain:"المنتج الرئيسي", scSec:"الأمان", scInstant:"تسليم فوري", scBest:"الأكثر مبيعًا", scVoucher:"قسيمة المتجر", scActivate:"كيفية التفعيل", scChat:"مراسلة المشرف",
+      scAll:"جميع البرامج", scMain:"المنتج الرئيسي", scSec:"الأمان", scInstant:"تسليم فوري", scBest:"الأكثر مبيعًا", scActivate:"كيفية التفعيل", scChat:"مراسلة المشرف",
       langSet:"تم تغيير اللغة: ", addedCart:"أُضيف إلى السلة: ",
       ship:{email:["إرسال إلى البريد — فوري","يُرسل رمز الترخيص + رابط التنزيل خلال 1–5 دقائق بعد الدفع"], wa:["إرسال إلى واتساب","يرسل المشرف رمز الترخيص إلى رقم واتساب المشتري"], keduanya:["البريد + واتساب","يُرسل إلى كليهما حتى لا يضيع"]},
       pay:{bca:["تحويل BCA", "تحويل يدوي إلى حساب BCA الخاص بالمتجر أدناه"], mandiri:["تحويل Mandiri", "تحويل يدوي إلى حساب Mandiri الخاص بالمتجر أدناه"], bni:["تحويل BNI", "تحويل يدوي إلى حساب BNI الخاص بالمتجر أدناه"], usdt:["USDT (BEP20)", "ادفع باستخدام USDT على شبكة BNB Chain (BEP20)"]},
@@ -4631,14 +4609,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"पहले वाउचर कोड दर्ज करें।",
-        vocMin:"वाउचर {code} के लिए न्यूनतम खरीद {min} आवश्यक है।",
-        vocNotFound:"कोड “{code}” नहीं मिला।",
-        vocOk:"वाउचर {label} सफलतापूर्वक लागू हुआ।",
+        
+        
+        
+        
         waAdmin1:"एडमिन 1 — WhatsApp",
         waAdmin2:"एडमिन 2 — WhatsApp",
       searchPh:"Kretek FX में उत्पाद खोजें…", bannerTag:"होमपेज — स्टोर बैनर / विवरण", heroCta:"अभी खरीदारी करें",
-      miniVocT:"कोड: HEMAT10", miniVocD:"10% छूट (अधिकतम Rp50.000)। कार्ट पेज पर कोड का उपयोग करें।",
+      
       catH:"श्रेणियाँ", mainH:"⭐ मुख्य उत्पाद", recH:"अधिक उत्पाद", recSub:"4 साथी सॉफ़्टवेयर",
       sortLbl:"क्रमबद्ध करें:", sRel:"प्रासंगिक", sNew:"नवीनतम", sBest:"सबसे अधिक बिकने वाले", sCheap:"कीमत: कम से अधिक", sExp:"कीमत: अधिक से कम",
       phMin:"न्यूनतम Rp", phMax:"अधिकतम Rp", apply:"लागू करें",
@@ -4650,13 +4628,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"30 दिन की सक्रियण गारंटी · WhatsApp पर एडमिन से इंस्टॉलेशन सहायता · मूल और आधिकारिक लाइसेंस",
       platform:"प्लेटफ़ॉर्म", pkg:"लाइसेंस पैकेज", qtyL:"मात्रा", addCart:"+ कार्ट में जोड़ें", buyNow:"अभी खरीदें", detailBtn:"विवरण देखें", waBtn:"एडमिन से चैट करें (WhatsApp)",
       specH:"विशेषताएँ", descRevH:"विवरण और समीक्षाएँ", descOnlyH:"विवरण", relH:"अन्य उत्पाद", homeProdH:"अन्य उत्पाद", homeProdSub:"Kretek FX के अन्य ट्रेडिंग सॉफ़्टवेयर और सेटअप।",
-      voucherChip:"स्टोर वाउचर — कार्ट में कोड <b>HEMAT10</b> का उपयोग करें",
+      
       varW:"वेरिएंट: ", stockW:"उपलब्ध स्टॉक: ", stockOutW:"स्टॉक समाप्त", featStock:"लाइसेंस स्टॉक: ",
       cartT:"शॉपिंग कार्ट", cartSub:"हमारे स्टोर की एक शॉपिंग सूची — सभी डिजिटल उत्पाद, चेकआउट के बाद लाइसेंस तुरंत भेजे जाते हैं, कोई शिपिंग शुल्क नहीं।",
       pickAll:"सभी चुनें", emptyT:"आपका कार्ट खाली है", emptyD:"पहले हमारे उत्पाद देखें।", startBtn:"खरीदारी शुरू करें",
-      sumH:"खरीदारी सारांश", vocPh:"वाउचर कोड",
-      vocHint:"आज़माएँ: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% छूट) या <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 छूट, न्यूनतम Rp150.000)",
-      subW:"उप-योग", prodW:"उत्पाद", discW:"वाउचर छूट", shipCostW:"लाइसेंस डिलीवरी", shipFreeW:"मुफ़्त — ईमेल / WhatsApp से",
+      sumH:"खरीदारी सारांश", 
+      
+      subW:"उप-योग", prodW:"उत्पाद", shipCostW:"लाइसेंस डिलीवरी", shipFreeW:"मुफ़्त — ईमेल / WhatsApp से",
       totalW:"कुल कीमत", coBtn:"चेकआउट", delW:"हटाएँ", invHead:"अनुपलब्ध उत्पाद (स्टॉक समाप्त)",
       selNone:"कोई उत्पाद चयनित नहीं", selSome:"उत्पाद चयनित",
       coT:"चेकआउट", coSub:"एक पेज: अपनी जानकारी भरें, डिजिटल डिलीवरी चुनें, भुगतान करें — लाइसेंस सीधे आपके ईमेल और WhatsApp पर भेजा जाता है।",
@@ -4679,7 +4657,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"एडमिन 1 से चैट करें", waBtnA2:"एडमिन 2 से चैट करें", waBtnEmail:"स्टोर ईमेल",
       waQ1:"कैसे खरीदें", waQ2:"कैसे भुगतान करें", waQ3:"लाइसेंस कैसे मिलेगा", waQ4:"मुख्य उत्पाद की कीमत", waQ5:"वारंटी",
       waPh:"एडमिन को संदेश लिखें…", waDirect:"या सीधे एडमिन से चैट करें:",
-      scAll:"सभी सॉफ़्टवेयर", scMain:"मुख्य उत्पाद", scSec:"सुरक्षा", scInstant:"तुरंत डिलीवरी", scBest:"सबसे अधिक बिकने वाले", scVoucher:"स्टोर वाउचर", scActivate:"कैसे सक्रिय करें", scChat:"एडमिन से चैट",
+      scAll:"सभी सॉफ़्टवेयर", scMain:"मुख्य उत्पाद", scSec:"सुरक्षा", scInstant:"तुरंत डिलीवरी", scBest:"सबसे अधिक बिकने वाले", scActivate:"कैसे सक्रिय करें", scChat:"एडमिन से चैट",
       langSet:"भाषा बदली गई: ", addedCart:"कार्ट में जोड़ा गया: ",
       ship:{email:["ईमेल पर भेजें — तुरंत","लाइसेंस कोड + डाउनलोड लिंक भुगतान के 1–5 मिनट बाद भेजा जाता है"], wa:["WhatsApp पर भेजें","एडमिन लाइसेंस कोड खरीदार के WhatsApp नंबर पर भेजता है"], keduanya:["ईमेल + WhatsApp","खो न जाए इसलिए दोनों पर भेजा जाता है"]},
       pay:{bca:["BCA ट्रांसफ़र", "नीचे दिए स्टोर के BCA खाते में मैन्युअल ट्रांसफ़र"], mandiri:["Mandiri ट्रांसफ़र", "नीचे दिए स्टोर के Mandiri खाते में मैन्युअल ट्रांसफ़र"], bni:["BNI ट्रांसफ़र", "नीचे दिए स्टोर के BNI खाते में मैन्युअल ट्रांसफ़र"], usdt:["USDT (BEP20)", "BNB Chain (BEP20) नेटवर्क पर USDT से भुगतान करें"]},
@@ -4878,14 +4856,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Сначала введите код купона.",
-        vocMin:"Купон {code} требует минимальной покупки на {min}.",
-        vocNotFound:"Код «{code}» не найден.",
-        vocOk:"Купон {label} успешно применён.",
+        
+        
+        
+        
         waAdmin1:"Админ 1 — WhatsApp",
         waAdmin2:"Админ 2 — WhatsApp",
       searchPh:"Поиск товаров в Kretek FX…", bannerTag:"Главная — Баннер / Описание магазина", heroCta:"Купить сейчас",
-      miniVocT:"Код: HEMAT10", miniVocD:"Скидка 10% (макс. Rp50 000). Используйте код на странице корзины.",
+      
       catH:"Категории", mainH:"⭐ Главный продукт", recH:"Ещё продукты", recSub:"4 сопутствующие программы",
       sortLbl:"Сортировка:", sRel:"По релевантности", sNew:"Сначала новые", sBest:"Хиты продаж", sCheap:"Цена: по возрастанию", sExp:"Цена: по убыванию",
       phMin:"Rp мин", phMax:"Rp макс", apply:"Применить",
@@ -4897,13 +4875,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       shipL2:"Гарантия активации 30 дней · помощь администратора с установкой через WhatsApp · оригинальная официальная лицензия",
       platform:"Платформа", pkg:"Пакет лицензии", qtyL:"Количество", addCart:"+ В корзину", buyNow:"Купить сейчас", detailBtn:"Подробнее", waBtn:"Написать администратору (WhatsApp)",
       specH:"Характеристики", descRevH:"Описание и отзывы", descOnlyH:"Описание", relH:"Другие товары", homeProdH:"Другие товары", homeProdSub:"Другое торговое ПО и настройки от Kretek FX.",
-      voucherChip:"ВАУЧЕР МАГАЗИНА — используйте код <b>HEMAT10</b> в корзине",
+      
       varW:"Вариант: ", stockW:"В наличии: ", stockOutW:"Нет в наличии", featStock:"Остаток лицензий: ",
       cartT:"Корзина", cartSub:"Один список покупок из нашего магазина — все продукты цифровые, лицензии отправляются мгновенно после оформления, без платы за доставку.",
       pickAll:"Выбрать все", emptyT:"Ваша корзина пуста", emptyD:"Сначала посмотрите наши продукты.", startBtn:"Начать покупки",
-      sumH:"Итог покупок", vocPh:"Код ваучера",
-      vocHint:"Попробуйте: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (скидка 10%) или <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (скидка Rp20 000, мин. Rp150 000)",
-      subW:"Подытог", prodW:"товаров", discW:"Скидка по ваучеру", shipCostW:"Доставка лицензии", shipFreeW:"БЕСПЛАТНО — по e-mail / WhatsApp",
+      sumH:"Итог покупок", 
+      
+      subW:"Подытог", prodW:"товаров", shipCostW:"Доставка лицензии", shipFreeW:"БЕСПЛАТНО — по e-mail / WhatsApp",
       totalW:"Итоговая цена", coBtn:"Оформить заказ", delW:"Удалить", invHead:"Недоступные товары (нет в наличии)",
       selNone:"Товары не выбраны", selSome:"товаров выбрано",
       coT:"Оформление заказа", coSub:"Одна страница: заполните данные, выберите цифровую доставку, оплатите — лицензия придёт прямо на ваш e-mail и WhatsApp.",
@@ -4926,7 +4904,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       waBtnA1:"Написать админу 1", waBtnA2:"Написать админу 2", waBtnEmail:"Почта магазина",
       waQ1:"Как купить", waQ2:"Как оплатить", waQ3:"Как получить лицензию", waQ4:"Цена главного продукта", waQ5:"Гарантия",
       waPh:"Сообщение администратору…", waDirect:"Или напишите напрямую администратору:",
-      scAll:"Все программы", scMain:"Главный продукт", scSec:"Безопасность", scInstant:"Мгновенная доставка", scBest:"Хиты продаж", scVoucher:"Ваучер магазина", scActivate:"Как активировать", scChat:"Чат с администратором",
+      scAll:"Все программы", scMain:"Главный продукт", scSec:"Безопасность", scInstant:"Мгновенная доставка", scBest:"Хиты продаж", scActivate:"Как активировать", scChat:"Чат с администратором",
       langSet:"Язык изменён: ", addedCart:"Добавлено в корзину: ",
       ship:{email:["Отправить на e-mail — Мгновенно","Код лицензии + ссылка на скачивание отправляются через 1–5 минут после оплаты"], wa:["Отправить в WhatsApp","Администратор отправляет код лицензии на номер WhatsApp покупателя"], keduanya:["E-mail + WhatsApp","Отправляется в оба места, чтобы не потерялось"]},
       pay:{bca:["Перевод BCA", "Ручной перевод на счёт BCA магазина ниже"], mandiri:["Перевод Mandiri", "Ручной перевод на счёт Mandiri магазина ниже"], bni:["Перевод BNI", "Ручной перевод на счёт BNI магазина ниже"], usdt:["USDT (BEP20)", "Оплатить USDT в сети BNB Chain (BEP20)"]},
@@ -5125,14 +5103,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"กรุณาใส่รหัสคูปองก่อน",
-        vocMin:"คูปอง {code} ต้องมียอดซื้อขั้นต่ำ {min}",
-        vocNotFound:"ไม่พบรหัส “{code}”",
-        vocOk:"ใช้คูปอง {label} สำเร็จ",
+        
+        
+        
+        
         waAdmin1:"แอดมิน 1 — WhatsApp",
         waAdmin2:"แอดมิน 2 — WhatsApp",
       searchPh:"ค้นหาสินค้าใน Kretek FX…", heroCta:"ช้อปเลย",
-      miniVocT:"รหัส: HEMAT10", miniVocD:"ลด 10% (สูงสุด Rp50.000) ใช้รหัสที่หน้าตะกร้า",
+      
       catH:"หมวดหมู่", mainH:"⭐ สินค้าหลัก", recH:"สินค้าอื่น ๆ", recSub:"ซอฟต์แวร์เสริม 4 รายการ",
       sortLbl:"เรียงตาม:", sRel:"เกี่ยวข้อง", sNew:"ใหม่ล่าสุด", sBest:"ขายดี", sCheap:"ราคา: ต่ำไปสูง", sExp:"ราคา: สูงไปต่ำ", apply:"ใช้",
       shipBadge:"⚡ ส่งทางอีเมลทันที", soldW:"ขายแล้ว", badgeMain:"⭐ สินค้าหลัก", badgeNew:"สินค้าใหม่",
@@ -5145,7 +5123,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"สั่งซื้อสำเร็จ!", againBtn:"ช้อปต่อ", nHome:"หน้าแรก", nCat:"หมวดหมู่", nCart:"ตะกร้า", nAcc:"บัญชี",
       waQ1:"วิธีซื้อ", waQ2:"วิธีชำระเงิน", waQ3:"วิธีรับใบอนุญาต", waQ4:"ราคาสินค้าหลัก", waQ5:"การรับประกัน",
       waPh:"พิมพ์ข้อความถึงแอดมิน…", waDirect:"หรือแชทกับแอดมินโดยตรง:", fHelp:"บริการลูกค้า", fAbout:"เกี่ยวกับ Kretek FX", fPay:"การชำระเงิน", fShip:"การจัดส่ง", fFollow:"ติดตามเรา", fDiscussion:"กลุ่มสนทนา", fRiskWarn:"คำเตือนความเสี่ยง: การเทรด Forex และคริปโตมีความเสี่ยงสูง และอาจทำให้สูญเสียเงินทุนบางส่วนหรือทั้งหมด Kretek FX เป็นผู้ให้บริการซอฟต์แวร์ ไม่ใช่โบรกเกอร์ สถาบันการเงิน หรือที่ปรึกษาการลงทุน เราไม่ดำเนินการเทรด ไม่บริหารบัญชี และไม่จัดการเงินของลูกค้า ผลลัพธ์ในอดีตหรือตัวอย่างไม่รับประกันผลลัพธ์ในอนาคต ผู้ใช้รับผิดชอบต่อการตัดสินใจเทรดของตนอย่างเต็มที่ และควรพิจารณาเป้าหมาย ประสบการณ์ และระดับความเสี่ยงที่ยอมรับได้ และปรึกษาที่ปรึกษาทางการเงินอิสระก่อนเทรด", "ctaEyebrow": "เริ่มวันนี้", "ctaTitle": "พร้อมเทรด Forex และคริปโตด้วย<span class=\"cta-accent\">ระบบอัตโนมัติ</span>ตามกฎของคุณไหม?", "ctaSub": "ตลาด Forex และคริปโตเคลื่อนไหวตลอด 24 ชั่วโมง Kretek FX ช่วยให้คุณตามทันโดยไม่ต้องจ้องหน้าจอตลอดเวลา — ตั้งแต่ copy trade ฟรี ไปจนถึงระบบเทรดอัตโนมัติ ทุกอย่างตามจังหวะของคุณ", "ctaBuy": "ซื้อ PhantomTrading", "ctaCopy": "Copy Trade ฟรี", "sideProdH": "สินค้า", "calH": "ปฏิทินเศรษฐกิจ", "calHigh": "สูง", "calMed": "ปานกลาง", "calLow": "ต่ำ", "calHol": "วันหยุด", "calForecast": "คาดการณ์", "calPrevious": "ก่อนหน้า", "calSource": "แหล่งที่มา: Forex Factory", "calUpdated": "อัปเดต", "calLoading": "กำลังโหลดปฏิทิน…", "calEmpty": "ปฏิทินไม่พร้อมใช้งานในขณะนี้ โปรดลองอีกครั้งภายหลัง", "calTz": "WIB (UTC+7)", "calImpact": "ผลกระทบ", "calClose": "ปิด", "calExpCpi": "ข้อมูลนี้รายงานเงินเฟ้อราคาผู้บริโภค เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpPpi": "ข้อมูลนี้รายงานเงินเฟ้อราคาผู้ผลิต เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpGdp": "ข้อมูลนี้รายงานการเติบโตทางเศรษฐกิจ (GDP) เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpJobs": "ข้อมูลนี้รายงานการจ้างงานและการว่างงาน เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpRetail": "ข้อมูลนี้รายงานยอดค้าปลีก เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpRate": "ข้อมูลนี้รายงานอัตราดอกเบี้ยธนาคารกลาง เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpPmi": "ข้อมูลนี้รายงานกิจกรรมธุรกิจ (PMI) เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpTrade": "ข้อมูลนี้รายงานดุลการค้า เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpConf": "ข้อมูลนี้รายงานความเชื่อมั่นผู้บริโภค เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpHousing": "ข้อมูลนี้รายงานที่อยู่อาศัยและใบอนุญาตก่อสร้าง เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpInd": "ข้อมูลนี้รายงานการผลิตภาคอุตสาหกรรม เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpSpeech": "ข้อมูลนี้รายงานคำกล่าวของเจ้าหน้าที่ธนาคารกลาง เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpHol": "ข้อมูลนี้รายงานวันหยุดตลาด เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ", "calExpGen": "ข้อมูลนี้รายงานข้อมูลเศรษฐกิจนี้ เทรดเดอร์จับตาดูเพราะผลที่ต่างจากคาดการณ์มากอาจทำให้สกุลเงินเคลื่อนไหวและเพิ่มความผันผวนช่วงเวลาประกาศ",
-      scAll:"ซอฟต์แวร์ทั้งหมด", scMain:"สินค้าหลัก", scSec:"ความปลอดภัย", scInstant:"จัดส่งทันที", scBest:"ขายดี", scVoucher:"คูปองร้านค้า", scActivate:"วิธีเปิดใช้งาน", scChat:"แชทกับแอดมิน",
+      scAll:"ซอฟต์แวร์ทั้งหมด", scMain:"สินค้าหลัก", scSec:"ความปลอดภัย", scInstant:"จัดส่งทันที", scBest:"ขายดี", scActivate:"วิธีเปิดใช้งาน", scChat:"แชทกับแอดมิน",
       langSet:"เปลี่ยนภาษาเป็น: ", addedCart:"เพิ่มลงตะกร้าแล้ว: "
     ,
         bannerTag:"หน้าแรก — แบนเนอร์ / คำอธิบายร้านค้า",
@@ -5154,7 +5132,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"แค่ข้อมูลพื้นฐาน 3 อย่างนี้ — ใช้สำหรับส่งลิขสิทธิ์ดิจิทัลและยืนยันคำสั่งซื้อของคุณ",
         co2note:"(ทันที ไม่มีค่าจัดส่ง)",
         coSub:"หน้าเดียว: กรอกข้อมูลส่วนตัว เลือกวิธีจัดส่งดิจิทัล ชำระเงิน — ลิขสิทธิ์จะส่งตรงไปยังอีเมลและ WhatsApp ของคุณ",
-        discW:"ส่วนลดคูปอง",
+        
         emailHint:"รหัสลิขสิทธิ์ + ลิงก์ดาวน์โหลดจะถูกส่งไปยังอีเมลนี้",
         emptyD:"ลองดูสินค้าของเราก่อนสิ",
         fNote1:"© 2026 Kretek FX. สงวนลิขสิทธิ์.",
@@ -5179,9 +5157,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"ยอดรวมย่อยของสินค้า",
        
         trackBtn:"ติดตามคำสั่งซื้อ",
-        vocHint:"ลอง: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (ลด 10%) หรือ <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (ลด Rp20.000, ขั้นต่ำ Rp150.000)",
-        vocPh:"รหัสคูปอง",
-        voucherChip:"VOUCHER TOKO — ใช้รหัส <b>HEMAT10</b> ในตะกร้า",
+        
+        
+        
         waBubble:"สวัสดีครับ 👋 ยินดีต้อนรับสู่ Kretek FX ถามได้เลยนะครับ — เรื่องสินค้า ราคา วิธีชำระเงิน บัญชี หรือลิขสิทธิ์ ผมตอบอัตโนมัติครับ อยากได้เบอร์ WhatsApp แอดมินใช่ไหมครับ พิมพ์ 'WhatsApp admin' ที่นี่ได้เลยครับ<small>แอดมิน • เมื่อสักครู่</small>",
         waContact:"แชตกับแอดมินโดยตรงได้ทาง WhatsApp หรืออีเมลด้านล่าง — โดยปกติตอบภายในไม่กี่นาทีครับ",
         testiH:"💬 รีวิวจากลูกค้า", testiRatingH:"⭐ คะแนนสินค้า", testiAll:"ทั้งหมด", testiWithComment:"มีความคิดเห็น", testiWithMedia:"มีสื่อ", testiHelpful:"มีประโยชน์", testiPerPage:"ต่อหน้า:", testiNoMatch:"ยังไม่มีรีวิวสำหรับตัวกรองนี้", testiHomeH:"💬 รีวิวจากลูกค้า", slidesH:"🎬 ดูวิธีการทำงาน", slide1T:"ซอฟต์แวร์ทำงานอย่างไร", slide2T:"ขณะทำงานและเปิดสถานะ", slide3T:"ผลกำไร", slide4T:"ใบอนุญาตตลอดชีพ", slide1C:"ติดตามส่วนต่างราคาระหว่างโบรกเกอร์แบบเรียลไทม์ แล้วดำเนินการโอกาสอาร์บิทราจโดยอัตโนมัติตามกฎของคุณ", slide2C:"ทำงานตลอด 24 ชั่วโมงบน VPS — ติดตามสถานะที่เปิดอยู่และประสิทธิภาพของแต่ละบัญชีได้จากที่เดียว", slide3C:"ภาพหน้าจอผลลัพธ์จริงจากบัญชีที่กำลังทำงานจะแสดงที่นี่", slide4C:"จ่ายครั้งเดียว ไม่มีค่าธรรมเนียมรายเดือน รหัสใบอนุญาตจะถูกส่งไปยังอีเมลของคุณหลังจากยืนยันการชำระเงิน", slideExample:"[ตัวอย่าง] รูปภาพเร็ว ๆ นี้", slidePrev:"สไลด์ก่อนหน้า", slideNext:"สไลด์ถัดไป", slideGo:"ดูสไลด์", testiComments:"ความคิดเห็น", testiCommentNameL:"ชื่อ", testiCommentNamePh:"ชื่อของคุณ", testiCommentTextL:"ความคิดเห็น", testiCommentTextPh:"เขียนความคิดเห็นของคุณ…", testiCommentSend:"ส่งความคิดเห็น", testiCommentSent:"ส่งความคิดเห็นแล้ว รอการอนุมัติจากแอดมิน", testiCommentEmpty:"ยังไม่มีความคิดเห็น", testiCommentErr:"โปรดตรวจสอบ: ชื่อ 2-50 ตัวอักษร และความคิดเห็น 5-500 ตัวอักษร",
@@ -5384,14 +5362,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Vui lòng nhập mã giảm giá trước.",
-        vocMin:"Phiếu {code} yêu cầu mua tối thiểu {min}.",
-        vocNotFound:"Không tìm thấy mã “{code}”.",
-        vocOk:"Đã áp dụng phiếu {label} thành công.",
+        
+        
+        
+        
         waAdmin1:"Quản trị viên 1 — WhatsApp",
         waAdmin2:"Quản trị viên 2 — WhatsApp",
       searchPh:"Tìm sản phẩm tại Kretek FX…", heroCta:"Mua ngay",
-      miniVocT:"Mã: HEMAT10", miniVocD:"Giảm 10% (tối đa Rp50.000). Dùng mã ở trang giỏ hàng.",
+      
       catH:"Danh mục", mainH:"⭐ Sản phẩm chính", recH:"Sản phẩm khác", recSub:"4 phần mềm đi kèm",
       sortLbl:"Sắp xếp:", sRel:"Liên quan", sNew:"Mới nhất", sBest:"Bán chạy", sCheap:"Giá: thấp đến cao", sExp:"Giá: cao đến thấp", apply:"Áp dụng",
       shipBadge:"⚡ Giao qua email tức thì", soldW:"Đã bán", badgeMain:"⭐ SẢN PHẨM CHÍNH", badgeNew:"SẢN PHẨM MỚI",
@@ -5404,7 +5382,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"Đặt hàng thành công!", againBtn:"Mua tiếp", nHome:"Trang chủ", nCat:"Danh mục", nCart:"Giỏ hàng", nAcc:"Tài khoản",
       waQ1:"Cách mua", waQ2:"Cách thanh toán", waQ3:"Cách nhận giấy phép", waQ4:"Giá sản phẩm chính", waQ5:"Bảo hành",
       waPh:"Nhập tin nhắn cho admin…", waDirect:"Hoặc chat trực tiếp với admin:", fHelp:"Chăm sóc khách hàng", fAbout:"Về Kretek FX", fPay:"Thanh toán", fShip:"Giao hàng", fFollow:"Theo dõi chúng tôi", fDiscussion:"Nhóm thảo luận", fRiskWarn:"Cảnh báo rủi ro: Giao dịch Forex và tiền mã hóa có mức độ rủi ro cao và có thể khiến bạn mất một phần hoặc toàn bộ vốn. Kretek FX là nhà cung cấp phần mềm, không phải nhà môi giới, tổ chức tài chính hay cố vấn đầu tư; chúng tôi không thực hiện giao dịch, không quản lý tài khoản và không xử lý tiền của khách hàng. Kết quả trong quá khứ hoặc kết quả ví dụ không đảm bảo kết quả trong tương lai. Người dùng chịu hoàn toàn trách nhiệm về các quyết định giao dịch của mình và nên cân nhắc mục tiêu, kinh nghiệm và mức độ chấp nhận rủi ro, đồng thời tham khảo ý kiến cố vấn tài chính độc lập trước khi giao dịch.", "ctaEyebrow": "BẮT ĐẦU HÔM NAY", "ctaTitle": "Sẵn sàng giao dịch Forex & crypto bằng <span class=\"cta-accent\">hệ thống tự động</span> theo quy tắc của bạn chưa?", "ctaSub": "Thị trường Forex và crypto vận động 24 giờ mỗi ngày. Kretek FX giúp bạn theo kịp mà không cần nhìn màn hình liên tục — từ copy trade miễn phí đến hệ thống giao dịch tự động, tất cả theo nhịp của bạn.", "ctaBuy": "Mua PhantomTrading", "ctaCopy": "Copy Trade MIỄN PHÍ", "sideProdH": "Sản phẩm", "calH": "Lịch kinh tế", "calHigh": "Cao", "calMed": "Trung bình", "calLow": "Thấp", "calHol": "Ngày lễ", "calForecast": "Dự báo", "calPrevious": "Trước đó", "calSource": "Nguồn: Forex Factory", "calUpdated": "Cập nhật", "calLoading": "Đang tải lịch…", "calEmpty": "Lịch hiện không khả dụng. Vui lòng thử lại sau.", "calTz": "WIB (UTC+7)", "calImpact": "Tác động", "calClose": "Đóng", "calExpCpi": "Số liệu này báo cáo lạm phát giá tiêu dùng. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpPpi": "Số liệu này báo cáo lạm phát giá sản xuất. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpGdp": "Số liệu này báo cáo tăng trưởng kinh tế (GDP). Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpJobs": "Số liệu này báo cáo việc làm và thất nghiệp. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpRetail": "Số liệu này báo cáo doanh số bán lẻ. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpRate": "Số liệu này báo cáo lãi suất ngân hàng trung ương. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpPmi": "Số liệu này báo cáo hoạt động kinh doanh (PMI). Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpTrade": "Số liệu này báo cáo cán cân thương mại. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpConf": "Số liệu này báo cáo niềm tin người tiêu dùng. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpHousing": "Số liệu này báo cáo nhà ở và giấy phép xây dựng. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpInd": "Số liệu này báo cáo sản xuất công nghiệp. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpSpeech": "Số liệu này báo cáo phát biểu của quan chức ngân hàng trung ương. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpHol": "Số liệu này báo cáo ngày nghỉ thị trường. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.", "calExpGen": "Số liệu này báo cáo số liệu kinh tế này. Trader theo dõi vì kết quả lệch xa dự báo có thể làm đồng tiền biến động và tăng độ biến động quanh thời điểm công bố.",
-      scAll:"Tất cả phần mềm", scMain:"Sản phẩm chính", scSec:"Bảo mật", scInstant:"Giao tức thì", scBest:"Bán chạy", scVoucher:"Phiếu giảm giá", scActivate:"Cách kích hoạt", scChat:"Chat với admin",
+      scAll:"Tất cả phần mềm", scMain:"Sản phẩm chính", scSec:"Bảo mật", scInstant:"Giao tức thì", scBest:"Bán chạy", scActivate:"Cách kích hoạt", scChat:"Chat với admin",
       langSet:"Đã đổi ngôn ngữ: ", addedCart:"Đã thêm vào giỏ: "
     ,
         bannerTag:"Trang chủ — Banner / Mô tả cửa hàng",
@@ -5413,7 +5391,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"Chỉ cần 3 thông tin cơ bản này — dùng để gửi bản quyền kỹ thuật số và xác nhận đơn hàng của bạn.",
         co2note:"(ngay lập tức, không phí vận chuyển)",
         coSub:"Một trang: điền thông tin, chọn cách giao kỹ thuật số, thanh toán — bản quyền được gửi thẳng tới email & WhatsApp của bạn.",
-        discW:"Giảm giá voucher",
+        
         emailHint:"Mã bản quyền + link tải xuống sẽ được gửi tới email này.",
         emptyD:"Hãy xem qua các sản phẩm của chúng tôi trước.",
         fNote1:"© 2026 Kretek FX. Bảo lưu mọi quyền.",
@@ -5438,9 +5416,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"Tổng phụ sản phẩm",
        
         trackBtn:"Theo dõi đơn hàng",
-        vocHint:"Thử: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (giảm 10%) hoặc <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (giảm Rp20.000, tối thiểu Rp150.000)",
-        vocPh:"Mã voucher",
-        voucherChip:"VOUCHER CỬA HÀNG — dùng mã <b>HEMAT10</b> trong giỏ hàng",
+        
+        
+        
         waBubble:"Xin chào 👋 Chào mừng đến với Kretek FX. Cứ hỏi ngay tại đây — về sản phẩm, giá cả, cách thanh toán, tài khoản ngân hàng hay bản quyền, tôi sẽ trả lời tự động. Muốn có số WhatsApp của admin? Chỉ cần gõ 'WhatsApp admin' ở đây.<small>Admin • vừa xong</small>",
         waContact:"Bạn có thể liên hệ trực tiếp với admin qua WhatsApp hoặc email bên dưới — thường trả lời trong vài phút.",
         testiH:"💬 Đánh giá của khách hàng", testiRatingH:"⭐ Đánh giá sản phẩm", testiAll:"Tất cả", testiWithComment:"Có bình luận", testiWithMedia:"Có hình ảnh", testiHelpful:"Hữu ích", testiPerPage:"Mỗi trang:", testiNoMatch:"Chưa có đánh giá cho bộ lọc này.", testiHomeH:"💬 Đánh giá", slidesH:"🎬 Xem cách hoạt động", slide1T:"Phần mềm hoạt động thế nào", slide2T:"Đang chạy & vị thế đang mở", slide3T:"Kết quả lợi nhuận", slide4T:"Giấy phép trọn đời", slide1C:"Theo dõi chênh lệch giá giữa các nhà môi giới theo thời gian thực, rồi tự động thực thi các cơ hội chênh lệch giá theo quy tắc của bạn.", slide2C:"Chạy 24 giờ trên VPS — các vị thế đang mở và hiệu suất của từng tài khoản được theo dõi từ một nơi.", slide3C:"Ảnh chụp màn hình kết quả thực tế từ các tài khoản đang chạy sẽ được hiển thị tại đây.", slide4C:"Thanh toán một lần, không phí hàng tháng; mã giấy phép được gửi đến email của bạn sau khi thanh toán được xác nhận.", slideExample:"[VÍ DỤ] Ảnh sắp có", slidePrev:"Slide trước", slideNext:"Slide tiếp theo", slideGo:"Xem slide", testiComments:"Bình luận", testiCommentNameL:"Tên", testiCommentNamePh:"Tên của bạn", testiCommentTextL:"Bình luận", testiCommentTextPh:"Viết bình luận của bạn…", testiCommentSend:"Gửi bình luận", testiCommentSent:"Bình luận đã gửi, đang chờ quản trị viên duyệt.", testiCommentEmpty:"Chưa có bình luận.", testiCommentErr:"Vui lòng kiểm tra: tên 2-50 ký tự và bình luận 5-500 ký tự.",
@@ -5643,14 +5621,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Önce bir kupon kodu girin.",
-        vocMin:"{code} kuponu en az {min} alışveriş gerektirir.",
-        vocNotFound:"“{code}” kodu bulunamadı.",
-        vocOk:"{label} kuponu başarıyla uygulandı.",
+        
+        
+        
+        
         waAdmin1:"Yönetici 1 — WhatsApp",
         waAdmin2:"Yönetici 2 — WhatsApp",
       searchPh:"Kretek FX'da ürün ara…", heroCta:"Şimdi Alışveriş Yap",
-      miniVocT:"Kod: HEMAT10", miniVocD:"%10 indirim (maks. Rp50.000). Kodu sepet sayfasında kullanın.",
+      
       catH:"Kategoriler", mainH:"⭐ Ana Ürün", recH:"Diğer Ürünler", recSub:"4 tamamlayıcı yazılım",
       sortLbl:"Sırala:", sRel:"İlgili", sNew:"En Yeni", sBest:"En Çok Satan", sCheap:"Fiyat: Düşükten Yükseğe", sExp:"Fiyat: Yüksekten Düşüğe", apply:"Uygula",
       shipBadge:"⚡ E-postayla Anında Teslimat", soldW:"Satıldı", badgeMain:"⭐ ANA ÜRÜN", badgeNew:"YENİ ÜRÜN",
@@ -5663,7 +5641,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"Sipariş Başarıyla Oluşturuldu!", againBtn:"Alışverişe Devam Et", nHome:"Ana Sayfa", nCat:"Kategoriler", nCart:"Sepet", nAcc:"Hesap",
       waQ1:"Nasıl satın alınır", waQ2:"Nasıl ödenir", waQ3:"Lisansı nasıl alırım", waQ4:"Ana ürün fiyatı", waQ5:"Garanti",
       waPh:"Yöneticiye mesaj yazın…", waDirect:"Veya doğrudan bir yöneticiyle sohbet edin:", fHelp:"Müşteri Hizmetleri", fAbout:"Kretek FX Hakkında", fPay:"Ödeme", fShip:"Teslimat", fFollow:"Bizi Takip Edin", fDiscussion:"Tartışma Grubu", fRiskWarn:"Risk Uyarısı: Forex ve kripto ticareti yüksek düzeyde risk taşır ve sermayenizin bir kısmını veya tamamını kaybetmenize yol açabilir. Kretek FX bir yazılım sağlayıcısıdır; aracı kurum, finansal kuruluş veya yatırım danışmanı değildir; işlem gerçekleştirmez, hesap yönetmez ve müşteri fonlarını elinde tutmaz. Geçmiş veya örnek sonuçlar gelecekteki sonuçları garanti etmez. Kullanıcılar ticaret kararlarından tamamen sorumludur; hedeflerini, deneyimlerini ve risk toleranslarını göz önünde bulundurmalı ve ticaret yapmadan önce bağımsız bir finansal danışmana danışmalıdır.", "ctaEyebrow": "BUGÜN BAŞLAYIN", "ctaTitle": "Kendi kurallarınıza göre <span class=\"cta-accent\">otomatik bir sistemle</span> Forex ve kripto işlemi yapmaya hazır mısınız?", "ctaSub": "Forex ve kripto piyasaları 24 saat hareket eder. Kretek FX, ekranı sürekli izlemeden piyasayı takip etmenize yardımcı olur — ücretsiz copy trade'den otomatik işlem sistemlerine kadar her şey kendi temponuzda.", "ctaBuy": "PhantomTrading Satın Al", "ctaCopy": "ÜCRETSİZ Copy Trade", "sideProdH": "Ürünler", "calH": "Ekonomik Takvim", "calHigh": "Yüksek", "calMed": "Orta", "calLow": "Düşük", "calHol": "Tatil", "calForecast": "Tahmin", "calPrevious": "Önceki", "calSource": "Kaynak: Forex Factory", "calUpdated": "Güncellendi", "calLoading": "Takvim yükleniyor…", "calEmpty": "Takvim şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.", "calTz": "WIB (UTC+7)", "calImpact": "Etki", "calClose": "Kapat", "calExpCpi": "Bu veri tüketici fiyatı enflasyonunu gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpPpi": "Bu veri üretici fiyatı enflasyonunu gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpGdp": "Bu veri ekonomik büyümeyi (GSYH) gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpJobs": "Bu veri istihdam ve işsizliği gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpRetail": "Bu veri perakende satışları gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpRate": "Bu veri merkez bankası faiz oranlarını gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpPmi": "Bu veri işletme faaliyetini (PMI) gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpTrade": "Bu veri dış ticaret dengesini gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpConf": "Bu veri tüketici güvenini gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpHousing": "Bu veri konut ve inşaat izinlerini gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpInd": "Bu veri sanayi üretimini gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpSpeech": "Bu veri merkez bankası yetkililerinin açıklamalarını gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpHol": "Bu veri bir piyasa tatilini gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.", "calExpGen": "Bu veri bu ekonomik veriyi gösterir. Tahminden çok farklı bir sonuç para birimini hareket ettirip yayın saati civarında oynaklığı artırabileceği için traderlar bunu izler.",
-      scAll:"Tüm Yazılımlar", scMain:"Ana Ürün", scSec:"Güvenlik", scInstant:"Anında Teslimat", scBest:"En Çok Satan", scVoucher:"Mağaza Kuponu", scActivate:"Nasıl Etkinleştirilir", scChat:"Yöneticiyle Sohbet",
+      scAll:"Tüm Yazılımlar", scMain:"Ana Ürün", scSec:"Güvenlik", scInstant:"Anında Teslimat", scBest:"En Çok Satan", scActivate:"Nasıl Etkinleştirilir", scChat:"Yöneticiyle Sohbet",
       langSet:"Dil değiştirildi: ", addedCart:"Sepete eklendi: "
     ,
         bannerTag:"Ana Sayfa — Banner / Mağaza Açıklaması",
@@ -5672,7 +5650,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"Sadece bu 3 temel bilgi yeterli — dijital lisansınızı göndermek ve siparişinizi onaylamak için kullanılır.",
         co2note:"(anında, kargo ücreti yok)",
         coSub:"Tek sayfa: bilgilerinizi doldurun, dijital teslimat yöntemini seçin, ödeyin — lisans doğrudan e-postanıza ve WhatsApp'ınıza gönderilir.",
-        discW:"Kupon indirimi",
+        
         emailHint:"Lisans kodu + indirme bağlantısı bu e-postaya gönderilecek.",
         emptyD:"Önce ürünlerimize göz atın.",
         fNote1:"© 2026 Kretek FX. Tüm hakları saklıdır.",
@@ -5697,9 +5675,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"Ürün ara toplamı",
        
         trackBtn:"Siparişi Takip Et",
-        vocHint:"Deneyin: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (%10 indirim) veya <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 indirim, min. Rp150.000)",
-        vocPh:"Kupon kodu",
-        voucherChip:"MAĞAZA KUPONU — sepette <b>HEMAT10</b> kodunu kullanın",
+        
+        
+        
         waBubble:"Merhaba 👋 Kretek FX'e hoş geldiniz. Buradan hemen sorun — ürünler, fiyatlar, ödeme yöntemi, banka hesapları veya lisanslar hakkında, otomatik olarak yanıtlayacağım. Yöneticinin WhatsApp numarasını mı istiyorsunuz? Buraya 'WhatsApp admin' yazmanız yeterli.<small>Yönetici • az önce</small>",
         waContact:"Yöneticiye doğrudan aşağıdaki WhatsApp veya e-posta ile ulaşabilirsiniz — genellikle birkaç dakika içinde yanıt veriyoruz.",
         testiH:"💬 Müşteri Yorumları", testiRatingH:"⭐ Ürün Değerlendirmeleri", testiAll:"Tümü", testiWithComment:"Yorumlu", testiWithMedia:"Medyalı", testiHelpful:"Faydalı", testiPerPage:"Sayfa başına:", testiNoMatch:"Bu filtre için henüz değerlendirme yok.", testiHomeH:"💬 Yorumlar", slidesH:"🎬 Nasıl Çalıştığını Gör", slide1T:"Yazılım Nasıl Çalışır", slide2T:"Çalışırken ve Açık Pozisyonlar", slide3T:"Kâr Sonuçları", slide4T:"Ömür Boyu Lisans", slide1C:"Brokerlar arasındaki fiyat farklarını gerçek zamanlı izler, ardından arbitraj fırsatlarını kurallarınıza göre otomatik olarak gerçekleştirir.", slide2C:"VPS üzerinde 24 saat çalışır — açık pozisyonlar ve her hesabın performansı tek bir yerden izlenir.", slide3C:"Çalışan hesapların gerçek sonuçlarının ekran görüntüleri burada gösterilecektir.", slide4C:"Aylık ücret olmadan tek seferlik ödeme; lisans kodu, ödeme onaylandıktan sonra e-postanıza gönderilir.", slideExample:"[ÖRNEK] Fotoğraf yakında", slidePrev:"Önceki slayt", slideNext:"Sonraki slayt", slideGo:"Slaytı gör", testiComments:"Yorumlar", testiCommentNameL:"İsim", testiCommentNamePh:"Adınız", testiCommentTextL:"Yorum", testiCommentTextPh:"Yorumunu yaz…", testiCommentSend:"Yorumu Gönder", testiCommentSent:"Yorum gönderildi, yönetici onayı bekleniyor.", testiCommentEmpty:"Henüz yorum yok.", testiCommentErr:"Lütfen kontrol edin: isim 2-50 karakter ve yorum 5-500 karakter.",
@@ -5902,14 +5880,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Voer eerst een vouchercode in.",
-        vocMin:"Voucher {code} vereist een minimumaankoop van {min}.",
-        vocNotFound:"Code “{code}” niet gevonden.",
-        vocOk:"Voucher {label} succesvol toegepast.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Zoek producten in Kretek FX…", heroCta:"Nu winkelen",
-      miniVocT:"Code: HEMAT10", miniVocD:"10% korting (max. Rp50.000). Gebruik de code op de winkelwagenpagina.",
+      
       catH:"Categorieën", mainH:"⭐ Hoofdproduct", recH:"Meer producten", recSub:"4 bijbehorende software",
       sortLbl:"Sorteren op:", sRel:"Relevant", sNew:"Nieuwste", sBest:"Best verkocht", sCheap:"Prijs: laag naar hoog", sExp:"Prijs: hoog naar laag", apply:"Toepassen",
       shipBadge:"⚡ Directe levering per e-mail", soldW:"Verkocht", badgeMain:"⭐ HOOFDPRODUCT", badgeNew:"NIEUW PRODUCT",
@@ -5922,7 +5900,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"Bestelling succesvol geplaatst!", againBtn:"Verder winkelen", nHome:"Home", nCat:"Categorieën", nCart:"Winkelwagen", nAcc:"Account",
       waQ1:"Hoe te kopen", waQ2:"Hoe te betalen", waQ3:"Hoe ontvang ik de licentie", waQ4:"Prijs hoofdproduct", waQ5:"Garantie",
       waPh:"Typ een bericht aan de admin…", waDirect:"Of chat direct met een admin:", fHelp:"Klantenservice", fAbout:"Over Kretek FX", fPay:"Betaling", fShip:"Levering", fFollow:"Volg ons", fDiscussion:"Discussiegroep", fRiskWarn:"Risicowaarschuwing: handelen in Forex en crypto brengt een hoog risico met zich mee en kan leiden tot verlies van een deel of al uw kapitaal. Kretek FX is een softwareleverancier, geen broker, financiële instelling of beleggingsadviseur; wij voeren geen transacties uit, beheren geen rekeningen en hanteren geen klantgelden. Resultaten uit het verleden of voorbeeldresultaten garanderen geen toekomstige resultaten. Gebruikers zijn volledig verantwoordelijk voor hun handelsbeslissingen en moeten rekening houden met hun doelstellingen, ervaring en risicotolerantie, en vóór het handelen een onafhankelijke financieel adviseur raadplegen.", "ctaEyebrow": "BEGIN VANDAAG", "ctaTitle": "Klaar om Forex & crypto te traden met een <span class=\"cta-accent\">geautomatiseerd systeem</span> volgens jouw regels?", "ctaSub": "De Forex- en cryptomarkten bewegen 24 uur per dag. Kretek FX helpt je ze te volgen zonder non-stop naar het scherm te kijken — van gratis copy trade tot geautomatiseerde handelssystemen, allemaal in jouw tempo.", "ctaBuy": "Koop PhantomTrading", "ctaCopy": "GRATIS Copy Trade", "sideProdH": "Producten", "calH": "Economische kalender", "calHigh": "Hoog", "calMed": "Gemiddeld", "calLow": "Laag", "calHol": "Feestdag", "calForecast": "Prognose", "calPrevious": "Vorige", "calSource": "Bron: Forex Factory", "calUpdated": "Bijgewerkt", "calLoading": "Kalender laden…", "calEmpty": "De kalender is nu niet beschikbaar. Probeer het later opnieuw.", "calTz": "WIB (UTC+7)", "calImpact": "Impact", "calClose": "Sluiten", "calExpCpi": "Deze publicatie rapporteert consumentenprijsinflatie. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpPpi": "Deze publicatie rapporteert producentenprijsinflatie. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpGdp": "Deze publicatie rapporteert economische groei (bbp). Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpJobs": "Deze publicatie rapporteert werkgelegenheid en werkloosheid. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpRetail": "Deze publicatie rapporteert detailhandelsverkopen. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpRate": "Deze publicatie rapporteert rentetarieven van de centrale bank. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpPmi": "Deze publicatie rapporteert bedrijfsactiviteit (PMI). Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpTrade": "Deze publicatie rapporteert de handelsbalans. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpConf": "Deze publicatie rapporteert consumentenvertrouwen. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpHousing": "Deze publicatie rapporteert woningbouw en bouwvergunningen. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpInd": "Deze publicatie rapporteert industriële productie. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpSpeech": "Deze publicatie rapporteert uitspraken van centralebankfunctionarissen. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpHol": "Deze publicatie rapporteert een marktvakantie. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.", "calExpGen": "Deze publicatie rapporteert deze economische publicatie. Traders letten erop omdat een resultaat ver van de prognose de valuta kan bewegen en de volatiliteit rond het publicatietijdstip kan verhogen.",
-      scAll:"Alle software", scMain:"Hoofdproduct", scSec:"Beveiliging", scInstant:"Directe levering", scBest:"Best verkocht", scVoucher:"Winkelvoucher", scActivate:"Hoe te activeren", scChat:"Chat met admin",
+      scAll:"Alle software", scMain:"Hoofdproduct", scSec:"Beveiliging", scInstant:"Directe levering", scBest:"Best verkocht", scActivate:"Hoe te activeren", scChat:"Chat met admin",
       langSet:"Taal gewijzigd: ", addedCart:"Toegevoegd aan winkelwagen: "
     ,
         bannerTag:"Homepage — Banner / Winkelbeschrijving",
@@ -5931,7 +5909,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"Alleen deze 3 basisgegevens — gebruikt om je digitale licentie te versturen en je bestelling te bevestigen.",
         co2note:"(direct, geen verzendkosten)",
         coSub:"Eén pagina: vul je gegevens in, kies digitale levering, betaal — de licentie wordt direct naar je e-mail en WhatsApp gestuurd.",
-        discW:"Voucherkorting",
+        
         emailHint:"De licentiecode + downloadlink worden naar dit e-mailadres gestuurd.",
         emptyD:"Bekijk eerst onze producten.",
         fNote1:"© 2026 Kretek FX. Alle rechten voorbehouden.",
@@ -5956,9 +5934,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"Subtotaal producten",
        
         trackBtn:"Bestelling volgen",
-        vocHint:"Probeer: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% korting) of <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 korting, min. Rp150.000)",
-        vocPh:"Vouchercode",
-        voucherChip:"WINKELVOUCHER — gebruik code <b>HEMAT10</b> in de winkelwagen",
+        
+        
+        
         waBubble:"Hallo 👋 Welkom bij Kretek FX. Vraag het hier direct — over producten, prijzen, betaalwijze, bankrekeningen of licenties, ik antwoord automatisch. Wil je het WhatsApp-nummer van de beheerder? Typ hier gewoon 'WhatsApp admin'.<small>Beheerder • zojuist</small>",
         waContact:"Je kunt direct contact opnemen met een beheerder via WhatsApp of e-mail hieronder — meestal binnen een paar minuten antwoord.",
         testiH:"💬 Klantbeoordelingen", testiRatingH:"⭐ Productbeoordelingen", testiAll:"Alle", testiWithComment:"Met reacties", testiWithMedia:"Met media", testiHelpful:"Nuttig", testiPerPage:"Per pagina:", testiNoMatch:"Nog geen beoordelingen voor dit filter.", testiHomeH:"💬 Beoordelingen", slidesH:"🎬 Bekijk hoe het werkt", slide1T:"Hoe de software werkt", slide2T:"Draaiend & open posities", slide3T:"Winstresultaten", slide4T:"Levenslange licentie", slide1C:"Bewaakt prijsverschillen tussen brokers in realtime en voert arbitragemogelijkheden automatisch uit volgens uw regels.", slide2C:"Draait 24 uur per dag op een VPS — open posities en de prestaties van elk account worden vanaf één plek bewaakt.", slide3C:"Screenshots van echte resultaten van draaiende accounts worden hier getoond.", slide4C:"Eén betaling zonder maandelijkse kosten; de licentiecode wordt per e-mail verzonden zodra de betaling is bevestigd.", slideExample:"[VOORBEELD] Foto volgt binnenkort", slidePrev:"Vorige dia", slideNext:"Volgende dia", slideGo:"Dia bekijken", testiComments:"Reacties", testiCommentNameL:"Naam", testiCommentNamePh:"Je naam", testiCommentTextL:"Reactie", testiCommentTextPh:"Schrijf je reactie…", testiCommentSend:"Reactie versturen", testiCommentSent:"Reactie verzonden, wacht op goedkeuring van de beheerder.", testiCommentEmpty:"Nog geen reacties.", testiCommentErr:"Controleer: naam 2-50 tekens en reactie 5-500 tekens.",
@@ -6161,14 +6139,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Inserisci prima un codice coupon.",
-        vocMin:"Il coupon {code} richiede una spesa minima di {min}.",
-        vocNotFound:"Codice “{code}” non trovato.",
-        vocOk:"Coupon {label} applicato con successo.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Cerca prodotti su Kretek FX…", heroCta:"Acquista ora",
-      miniVocT:"Codice: HEMAT10", miniVocD:"Sconto del 10% (max. Rp50.000). Usa il codice nella pagina del carrello.",
+      
       catH:"Categorie", mainH:"⭐ Prodotto principale", recH:"Altri prodotti", recSub:"4 software complementari",
       sortLbl:"Ordina per:", sRel:"Rilevanti", sNew:"Più recenti", sBest:"Più venduti", sCheap:"Prezzo: crescente", sExp:"Prezzo: decrescente", apply:"Applica",
       shipBadge:"⚡ Consegna istantanea via e-mail", soldW:"Venduti", badgeMain:"⭐ PRODOTTO PRINCIPALE", badgeNew:"NUOVO PRODOTTO",
@@ -6181,7 +6159,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"Ordine effettuato con successo!", againBtn:"Continua lo shopping", nHome:"Home", nCat:"Categorie", nCart:"Carrello", nAcc:"Account",
       waQ1:"Come acquistare", waQ2:"Come pagare", waQ3:"Come ricevo la licenza", waQ4:"Prezzo del prodotto principale", waQ5:"Garanzia",
       waPh:"Scrivi un messaggio all'admin…", waDirect:"Oppure chatta direttamente con un admin:", fHelp:"Servizio clienti", fAbout:"Su Kretek FX", fPay:"Pagamento", fShip:"Consegna", fFollow:"Seguici", fDiscussion:"Gruppo di discussione", fRiskWarn:"Avviso sui rischi: il trading Forex e crypto comporta un elevato livello di rischio e può causare la perdita di parte o di tutto il capitale. Kretek FX è un fornitore di software, non un broker, un istituto finanziario o un consulente per gli investimenti; non eseguiamo operazioni, non gestiamo conti e non trattiamo fondi dei clienti. I risultati passati o di esempio non garantiscono risultati futuri. Gli utenti sono pienamente responsabili delle proprie decisioni di trading e dovrebbero considerare obiettivi, esperienza e tolleranza al rischio, e consultare un consulente finanziario indipendente prima di fare trading.", "ctaEyebrow": "INIZIA OGGI", "ctaTitle": "Pronto a fare trading su Forex e crypto con un <span class=\"cta-accent\">sistema automatizzato</span> secondo le tue regole?", "ctaSub": "I mercati Forex e crypto si muovono 24 ore su 24. Kretek FX ti aiuta a seguirli senza guardare lo schermo in continuazione: dal copy trade gratuito ai sistemi di trading automatizzato, tutto al tuo ritmo.", "ctaBuy": "Acquista PhantomTrading", "ctaCopy": "Copy Trade GRATUITO", "sideProdH": "Prodotti", "calH": "Calendario economico", "calHigh": "Alto", "calMed": "Medio", "calLow": "Basso", "calHol": "Festivo", "calForecast": "Previsione", "calPrevious": "Precedente", "calSource": "Fonte: Forex Factory", "calUpdated": "Aggiornato", "calLoading": "Caricamento calendario…", "calEmpty": "Il calendario non è disponibile al momento. Riprova più tardi.", "calTz": "WIB (UTC+7)", "calImpact": "Impatto", "calClose": "Chiudi", "calExpCpi": "Questa pubblicazione riporta l'inflazione dei prezzi al consumo. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpPpi": "Questa pubblicazione riporta l'inflazione dei prezzi alla produzione. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpGdp": "Questa pubblicazione riporta la crescita economica (PIL). I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpJobs": "Questa pubblicazione riporta l'occupazione e la disoccupazione. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpRetail": "Questa pubblicazione riporta le vendite al dettaglio. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpRate": "Questa pubblicazione riporta i tassi di interesse della banca centrale. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpPmi": "Questa pubblicazione riporta l'attività delle imprese (PMI). I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpTrade": "Questa pubblicazione riporta la bilancia commerciale. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpConf": "Questa pubblicazione riporta la fiducia dei consumatori. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpHousing": "Questa pubblicazione riporta abitazioni e permessi di costruzione. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpInd": "Questa pubblicazione riporta la produzione industriale. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpSpeech": "Questa pubblicazione riporta dichiarazioni di funzionari della banca centrale. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpHol": "Questa pubblicazione riporta una festività di mercato. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.", "calExpGen": "Questa pubblicazione riporta questa pubblicazione economica. I trader la seguono perché un risultato lontano dalle previsioni può muovere la valuta e aumentare la volatilità intorno all’orario di pubblicazione.",
-      scAll:"Tutti i software", scMain:"Prodotto principale", scSec:"Sicurezza", scInstant:"Consegna istantanea", scBest:"Più venduti", scVoucher:"Buono negozio", scActivate:"Come attivare", scChat:"Chatta con l'admin",
+      scAll:"Tutti i software", scMain:"Prodotto principale", scSec:"Sicurezza", scInstant:"Consegna istantanea", scBest:"Più venduti", scActivate:"Come attivare", scChat:"Chatta con l'admin",
       langSet:"Lingua cambiata: ", addedCart:"Aggiunto al carrello: "
     ,
         bannerTag:"Homepage — Banner / Descrizione del negozio",
@@ -6190,7 +6168,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"Solo questi 3 dati di base — servono per inviarti la licenza digitale e confermare il tuo ordine.",
         co2note:"(istantaneo, senza spese di spedizione)",
         coSub:"Una sola pagina: inserisci i tuoi dati, scegli la consegna digitale, paga — la licenza viene inviata direttamente alla tua email e WhatsApp.",
-        discW:"Sconto voucher",
+        
         emailHint:"Il codice di licenza + il link per il download verranno inviati a questa email.",
         emptyD:"Dai un'occhiata ai nostri prodotti.",
         fNote1:"© 2026 Kretek FX. Tutti i diritti riservati.",
@@ -6215,9 +6193,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"Subtotale prodotti",
        
         trackBtn:"Traccia ordine",
-        vocHint:"Prova: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (sconto del 10%) o <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (sconto di Rp20.000, min. Rp150.000)",
-        vocPh:"Codice voucher",
-        voucherChip:"VOUCHER DEL NEGOZIO — usa il codice <b>HEMAT10</b> nel carrello",
+        
+        
+        
         waBubble:"Ciao 👋 Benvenuto su Kretek FX. Chiedi pure qui — su prodotti, prezzi, modalità di pagamento, conti bancari o licenze, e ti risponderò automaticamente. Vuoi il numero WhatsApp dell'amministratore? Scrivi qui «WhatsApp admin».<small>Admin • adesso</small>",
         waContact:"Puoi contattare direttamente un amministratore via WhatsApp o via email qui sotto — di solito rispondiamo entro pochi minuti.",
         testiH:"💬 Testimonianze dei clienti", testiRatingH:"⭐ Valutazioni del prodotto", testiAll:"Tutti", testiWithComment:"Con commenti", testiWithMedia:"Con media", testiHelpful:"Utile", testiPerPage:"Per pagina:", testiNoMatch:"Ancora nessuna recensione per questo filtro.", testiHomeH:"💬 Testimonianze", slidesH:"🎬 Guarda come funziona", slide1T:"Come funziona il software", slide2T:"In esecuzione e posizioni aperte", slide3T:"Risultati dei profitti", slide4T:"Licenza a vita", slide1C:"Monitora in tempo reale le differenze di prezzo tra broker, quindi esegue automaticamente le opportunità di arbitraggio secondo le tue regole.", slide2C:"Funziona 24 ore su 24 su un VPS: le posizioni aperte e le prestazioni di ogni account sono monitorate da un unico posto.", slide3C:"Qui verranno mostrati screenshot dei risultati reali di account in funzione.", slide4C:"Un unico pagamento, senza costi mensili; il codice di licenza viene inviato via e-mail una volta confermato il pagamento.", slideExample:"[ESEMPIO] Foto in arrivo", slidePrev:"Diapositiva precedente", slideNext:"Diapositiva successiva", slideGo:"Vedi diapositiva", testiComments:"Commenti", testiCommentNameL:"Nome", testiCommentNamePh:"Il tuo nome", testiCommentTextL:"Commento", testiCommentTextPh:"Scrivi il tuo commento…", testiCommentSend:"Invia commento", testiCommentSent:"Commento inviato, in attesa di approvazione dell'amministratore.", testiCommentEmpty:"Ancora nessun commento.", testiCommentErr:"Controlla: nome di 2-50 caratteri e commento di 5-500 caratteri.",
@@ -6420,14 +6398,14 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        
        
        
-        vocEmpty:"Maglagay muna ng voucher code.",
-        vocMin:"Ang voucher {code} ay nangangailangan ng minimum na bilihin na {min}.",
-        vocNotFound:"Hindi nakita ang code na “{code}”.",
-        vocOk:"Matagumpay na nagamit ang voucher {label}.",
+        
+        
+        
+        
         waAdmin1:"Admin 1 — WhatsApp",
         waAdmin2:"Admin 2 — WhatsApp",
       searchPh:"Maghanap ng produkto sa Kretek FX…", heroCta:"Mamili Na",
-      miniVocT:"Code: HEMAT10", miniVocD:"10% diskwento (max. Rp50.000). Gamitin ang code sa cart page.",
+      
       catH:"Mga Kategorya", mainH:"⭐ Pangunahing Produkto", recH:"Iba Pang Produkto", recSub:"4 na kasamang software",
       sortLbl:"Ayusin ayon sa:", sRel:"Kaugnay", sNew:"Pinakabago", sBest:"Pinakamabenta", sCheap:"Presyo: Mababa pataas", sExp:"Presyo: Mataas pababa", apply:"I-apply",
       shipBadge:"⚡ Instant Email Delivery", soldW:"Nabenta", badgeMain:"⭐ PANGUNAHING PRODUKTO", badgeNew:"BAGONG PRODUKTO",
@@ -6440,7 +6418,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       sucH:"Matagumpay na Na-order!", againBtn:"Mamili Ulit", nHome:"Home", nCat:"Mga Kategorya", nCart:"Cart", nAcc:"Account",
       waQ1:"Paano bumili", waQ2:"Paano magbayad", waQ3:"Paano makuha ang lisensya", waQ4:"Presyo ng pangunahing produkto", waQ5:"Warranty",
       waPh:"Mag-type ng mensahe sa admin…", waDirect:"O makipag-chat nang direkta sa admin:", fHelp:"Customer Service", fAbout:"Tungkol sa Kretek FX", fPay:"Pagbayad", fShip:"Delivery", fFollow:"I-follow Kami", fDiscussion:"Grupo ng Talakayan", fRiskWarn:"Babala sa Panganib: Ang pangangalakal ng Forex at crypto ay may mataas na antas ng panganib at maaaring magdulot ng pagkawala ng bahagi o lahat ng iyong kapital. Ang Kretek FX ay tagapagbigay ng software, hindi broker, institusyong pinansyal, o tagapayo sa pamumuhunan; hindi kami nagsasagawa ng mga trade, namamahala ng mga account, o humahawak ng pondo ng mga customer. Ang mga nakaraan o halimbawang resulta ay hindi garantiya ng mga resulta sa hinaharap. Ang mga user ay lubos na responsable sa kanilang mga desisyon sa pangangalakal at dapat isaalang-alang ang kanilang mga layunin, karanasan, at pagpapaubaya sa panganib, at kumonsulta sa isang independiyenteng tagapayo sa pananalapi bago mangalakal.", "ctaEyebrow": "SIMULAN NGAYON", "ctaTitle": "Handa ka na bang mag-trade ng Forex at crypto gamit ang <span class=\"cta-accent\">automated system</span> ayon sa iyong mga patakaran?", "ctaSub": "Gumagalaw ang mga merkado ng Forex at crypto 24 oras araw-araw. Tinutulungan ka ng Kretek FX na sumabay nang hindi nakatutok sa screen nang walang tigil — mula sa libreng copy trade hanggang sa automated trading systems, lahat ayon sa iyong bilis.", "ctaBuy": "Bilhin ang PhantomTrading", "ctaCopy": "LIBRENG Copy Trade", "sideProdH": "Mga Produkto", "calH": "Kalendaryong Pang-ekonomiya", "calHigh": "Mataas", "calMed": "Katamtaman", "calLow": "Mababa", "calHol": "Holiday", "calForecast": "Pagtataya", "calPrevious": "Nakaraan", "calSource": "Pinagmulan: Forex Factory", "calUpdated": "Na-update", "calLoading": "Nilo-load ang kalendaryo…", "calEmpty": "Hindi available ang kalendaryo ngayon. Subukan ulit mamaya.", "calTz": "WIB (UTC+7)", "calImpact": "Epekto", "calClose": "Isara", "calExpCpi": "Ang release na ito ay tungkol sa inflation ng presyo ng consumer. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpPpi": "Ang release na ito ay tungkol sa inflation ng presyo ng producer. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpGdp": "Ang release na ito ay tungkol sa paglago ng ekonomiya (GDP). Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpJobs": "Ang release na ito ay tungkol sa trabaho at kawalan ng trabaho. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpRetail": "Ang release na ito ay tungkol sa retail sales. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpRate": "Ang release na ito ay tungkol sa interest rate ng central bank. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpPmi": "Ang release na ito ay tungkol sa aktibidad ng negosyo (PMI). Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpTrade": "Ang release na ito ay tungkol sa trade balance. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpConf": "Ang release na ito ay tungkol sa kumpiyansa ng consumer. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpHousing": "Ang release na ito ay tungkol sa pabahay at building permits. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpInd": "Ang release na ito ay tungkol sa produksyong industriyal. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpSpeech": "Ang release na ito ay tungkol sa pahayag ng mga opisyal ng central bank. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpHol": "Ang release na ito ay tungkol sa holiday ng merkado. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.", "calExpGen": "Ang release na ito ay tungkol sa ang economic release na ito. Binabantayan ito ng mga trader dahil ang resultang malayo sa forecast ay maaaring magpagalaw ng currency at magpataas ng volatility sa oras ng release.",
-      scAll:"Lahat ng Software", scMain:"Pangunahing Produkto", scSec:"Seguridad", scInstant:"Instant Delivery", scBest:"Pinakamabenta", scVoucher:"Store Voucher", scActivate:"Paano I-activate", scChat:"Makipag-chat sa Admin",
+      scAll:"Lahat ng Software", scMain:"Pangunahing Produkto", scSec:"Seguridad", scInstant:"Instant Delivery", scBest:"Pinakamabenta", scActivate:"Paano I-activate", scChat:"Makipag-chat sa Admin",
       langSet:"Napalitan ang wika: ", addedCart:"Naidagdag sa cart: "
     ,
         bannerTag:"Homepage — Banner / Paglalarawan ng Tindahan",
@@ -6449,7 +6427,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         co1note:"3 pangunahing detalye lang ito — ginagamit para ipadala ang iyong digital na lisensya at kumpirmahin ang iyong order.",
         co2note:"(instant, walang shipping fee)",
         coSub:"Isang page lang: ilagay ang iyong detalye, piliin ang digital delivery, magbayad — ang lisensya ay direktang ipapadala sa iyong email at WhatsApp.",
-        discW:"Diskwento ng voucher",
+        
         emailHint:"Ang license code + download link ay ipapadala sa email na ito.",
         emptyD:"Tingnan muna ang aming mga produkto.",
         fNote1:"© 2026 Kretek FX. Nakalaan ang lahat ng karapatan.",
@@ -6474,9 +6452,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         subtotalProdW:"Subtotal ng produkto",
        
         trackBtn:"Subaybayan ang Order",
-        vocHint:"Subukan: <button type=\"button\" data-voucher=\"HEMAT10\">HEMAT10</button> (10% off) o <button type=\"button\" data-voucher=\"TOKOBARU\">TOKOBARU</button> (Rp20.000 off, min. Rp150.000)",
-        vocPh:"Voucher code",
-        voucherChip:"VOUCHER NG TINDAHAN — gamitin ang code na <b>HEMAT10</b> sa cart",
+        
+        
+        
         waBubble:"Hello 👋 Maligayang pagdating sa Kretek FX. Magtanong ka lang dito — tungkol sa produkto, presyo, paraan ng pagbabayad, bank account, o lisensya, at awtomatiko akong sasagot. Gusto mo ba ng WhatsApp number ng admin? I-type lang ang 'WhatsApp admin' dito.<small>Admin • ngayon lang</small>",
         waContact:"Makakausap mo ang admin nang direkta sa WhatsApp o email sa ibaba — karaniwang sumasagot kami sa loob ng ilang minuto.",
         testiH:"💬 Mga Testimonial ng Customer", testiRatingH:"⭐ Mga Rating ng Produkto", testiAll:"Lahat", testiWithComment:"May Komento", testiWithMedia:"May Media", testiHelpful:"Nakatulong", testiPerPage:"Bawat pahina:", testiNoMatch:"Wala pang review para sa filter na ito.", testiHomeH:"💬 Mga Testimonial", slidesH:"🎬 Tingnan Kung Paano Gumagana", slide1T:"Paano Gumagana ang Software", slide2T:"Tumatakbo at Bukas na Posisyon", slide3T:"Resulta ng Kita", slide4T:"Lisensyang Panghabambuhay", slide1C:"Sinusubaybayan nang real-time ang pagkakaiba ng presyo sa pagitan ng mga broker, pagkatapos ay awtomatikong isinasagawa ang mga oportunidad sa arbitrage ayon sa iyong mga patakaran.", slide2C:"Tumatakbo nang 24 na oras sa VPS — ang mga bukas na posisyon at performance ng bawat account ay sinusubaybayan mula sa iisang lugar.", slide3C:"Ipapakita rito ang mga screenshot ng tunay na resulta mula sa mga tumatakbong account.", slide4C:"Isang bayad lang, walang buwanang bayarin; ipinapadala ang license code sa iyong email pagkatapos makumpirma ang bayad.", slideExample:"[HALIMBAWA] Larawan paparating na", slidePrev:"Nakaraang slide", slideNext:"Susunod na slide", slideGo:"Tingnan ang slide", testiComments:"Mga Komento", testiCommentNameL:"Pangalan", testiCommentNamePh:"Pangalan mo", testiCommentTextL:"Komento", testiCommentTextPh:"Isulat ang komento mo…", testiCommentSend:"Ipadala ang Komento", testiCommentSent:"Naipadala ang komento, naghihintay ng pag-apruba ng admin.", testiCommentEmpty:"Wala pang komento.", testiCommentErr:"Paki-check: pangalan 2-50 character at komento 5-500 character.",
@@ -6881,9 +6859,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       document.querySelectorAll("[data-i18n-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.getAttribute("data-i18n-aria"))); });
       var pm=document.getElementById("priceMin"); if(pm) pm.placeholder = curCode()+" "+t("phMinShort");
       var px=document.getElementById("priceMax"); if(px) px.placeholder = curCode()+" "+t("phMaxShort");
-      document.querySelectorAll("[data-voucher]").forEach(function(el){
-        el.addEventListener("click", function(){ document.getElementById("voucherInput").value=el.dataset.voucher; applyVoucher(el.dataset.voucher); });
-      });
       var sel=document.getElementById("langSelect"); if(sel) sel.value=state.lang;
       renderMenu(); renderGrid(); renderFeatured(); setHero(heroIdx); renderCart(); renderSidebar(); renderHomeProducts();
       if(testiCache) renderTestimonials(testiCache); /* terjemahkan ulang kartu testimoni bila ada */
@@ -7071,7 +7046,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       lang:(function(){ try{ var l=localStorage.getItem("kfx_lang"); return (l && I18N[l]) ? l : "en"; }catch(e){ return "en"; } })(),
       view:"home", cat:"Semua", query:"", sort:"relevan", priceMin:null, priceMax:null,
       detail:null, selColor:null, selSize:null, qty:1, galIdx:0,
-      cart:{}, selected:{}, voucher:null, ship:"email", pay:"bca", lastOrder:null
+      cart:{}, selected:{}, ship:"email", pay:"bca", lastOrder:null
     };
     function prod(id){ for(var i=0;i<PRODUCTS.length;i++) if(PRODUCTS[i].id===id) return PRODUCTS[i]; return null; }
     /* Produk tampil di toko: produk utama, produk visible:true (produk nyata
@@ -7184,7 +7159,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     }
     function saveCartState(){
       try{
-        sessionStorage.setItem(CART_KEY, JSON.stringify({cart: state.cart, selected: state.selected, voucher: state.voucher, ship: state.ship, pay: state.pay}));
+        sessionStorage.setItem(CART_KEY, JSON.stringify({cart: state.cart, selected: state.selected, ship: state.ship, pay: state.pay}));
       }catch(e){}
     }
     function saveLastOrder(){
@@ -7206,9 +7181,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
           if(d.selected && d.selected[k]) sel[k]=true;
         });
         state.cart=cart; state.selected=sel;
-        if(d.voucher && VOUCHERS[d.voucher]) state.voucher=d.voucher;
+        /* Voucher dimatikan total (22 Des 2026): field voucher lama di
+           sessionStorage diabaikan; state ditulis ulang tanpa voucher. */
         if(d.ship && SHIPPING.some(function(s){ return s.id===d.ship; })) state.ship=d.ship;
         if(d.pay && PAYMENTS.some(function(pm){ return pm.id===d.pay; })) state.pay=d.pay;
+        saveCartState();
       }catch(e){}
     }
     function restoreLastOrder(){
@@ -7870,8 +7847,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         return (id ? "Stok lisensi saat ini kak:<br>" : "Current license stock:<br>")+sl;
       }
       if(has("voucher","diskon","discount","promo","kode promo","potongan")){
-        return id ? "Untuk saat ini belum ada kode voucher atau promo yang aktif kak. Kalau nanti ada promo, pasti kami kabari lewat toko ini ya."
-                  : "There are currently no active voucher codes or promos. If a promo becomes available, we will announce it in this store.";
+        return id ? "Saat ini tidak ada kode voucher atau promo yang aktif kak — harga yang berlaku sesuai harga normal yang tertera di toko."
+                  : "There are currently no active voucher codes or promos — the regular prices shown in the store apply.";
       }
       if(has("beli","buy","order","checkout","cara belanja","how to buy","cara pesan")){
         if(!SHOW_PAYMENT_METHODS) return id ? "Cara belinya gampang kak: <b>1)</b> Pilih produk, klik <b>Beli Sekarang</b> (atau + Keranjang). <b>2)</b> Di halaman checkout, isi nama, email, dan nomor WhatsApp, lalu klik <b>Buat Pesanan</b>. <b>3)</b> "+t("payHiddenNote")+" Lisensi dikirim ke email kakak setelah pembayaran terkonfirmasi."
@@ -8006,8 +7983,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
        (TK-892119): klik Beli Sekarang berulang / sisa isi keranjang lama
        menumpuk jadi qty 4 dan checkout men-total semuanya.
        Alur normal "+ Keranjang -> Keranjang -> Checkout" tidak berubah
-       (tetap pakai addToCart yang menumpuk). Voucher ikut dibersihkan
-       supaya total Beli Sekarang selalu = qty x harga satuan.
+       (tetap pakai addToCart yang menumpuk). Total Beli Sekarang selalu
+       = qty x harga satuan (tidak ada voucher/diskon).
        renderCart() ikut menyimpan state (saveCartState), jadi refresh di
        halaman checkout memulihkan item tunggal ini, bukan tumpukan lama. */
     function buyNow(p, qty){
@@ -8018,9 +7995,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       state.selected={};
       state.cart[key]={id:p.id, color:state.selColor, size:state.selSize, qty:q};
       state.selected[key]=true;
-      state.voucher=null;
-      var vi=document.getElementById("voucherInput"); if(vi) vi.value="";
-      var vm=document.getElementById("voucherMsg"); if(vm) vm.textContent="";
       updateCartBadge(); renderCart();
       return true;
     }
@@ -8030,28 +8004,18 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
         var el=document.getElementById(id); el.textContent=n; el.hidden = n===0;
       });
     }
-    function voucherDiscount(subtotal){
-      if(!state.voucher) return 0;
-      var v=VOUCHERS[state.voucher]; if(!v) return 0;
-      if(subtotal < convert(v.min||0, "IDR")) return 0;
-      if(v.type==="pct") return Math.min(convert(v.max||0, "IDR"), Math.floor(subtotal*v.value/100));
-      return convert(v.value, "IDR");
-    }
     function selectedEntries(){ return cartEntries().filter(function(e){ return state.selected[e.key] && e.p.stock>0; }); }
     function cartTotals(){
       var sel=selectedEntries();
       var subtotal=sel.reduce(function(s,e){ return s + unitPrice(e.p, e.size)*e.qty; },0);
-      var disc=voucherDiscount(subtotal);
-      return {count: sel.reduce(function(s,e){return s+e.qty;},0), subtotal:subtotal, disc:disc, total:subtotal-disc};
+      return {count: sel.reduce(function(s,e){return s+e.qty;},0), subtotal:subtotal, total:subtotal};
     }
     /* Jumlah USDT (BEP20) untuk pesanan saat ini: total USD keranjang
        (harga dasar + delta varian, dikonversi dari mata uang asal tiap
-       produk) dikurangi diskon voucher dalam USD. 1 USDT ≈ 1 USD. */
+       produk). 1 USDT ≈ 1 USD. */
     function usdtAmount(){
       var sel=selectedEntries();
       var usd=sel.reduce(function(s,e){ var p=e.p; var d=(p.sizeDelta&&e.size&&p.sizeDelta[e.size])||0; return s+((p.price+d)/(RATES_USD[baseCur(p)]||1))*e.qty; },0);
-      var t=cartTotals();
-      usd-=t.disc/(RATES_USD[curCode()]||1);
       return Math.max(0, Math.round(usd*100)/100);
     }
     function fmtUsdt(n){ try{ return Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2})+" USDT"; }catch(e){ return Number(n).toFixed(2)+" USDT"; } }
@@ -8096,25 +8060,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       var t=cartTotals();
       document.getElementById("sumCount").textContent=t.count;
       document.getElementById("sumSubtotal").textContent=rp(t.subtotal);
-      document.getElementById("sumDiscRow").hidden = t.disc<=0;
-      document.getElementById("sumDisc").textContent="−"+rp(t.disc);
       document.getElementById("sumTotal").textContent=rp(t.total);
       document.getElementById("selectedInfo").textContent = t.count? t.count+" "+tt("selSome") : tt("selNone");
       document.getElementById("btnCheckout").disabled = t.count===0;
       document.getElementById("btnCheckout").style.opacity = t.count===0 ? ".5" : "1";
-      saveCartState(); /* ingat keranjang + pilihan + voucher setiap kali berubah */
-    }
-    function applyVoucher(code){
-      var msg=document.getElementById("voucherMsg");
-      code=(code||"").trim().toUpperCase();
-      if(!code){ msg.className="voucher-msg err"; msg.textContent=t("vocEmpty"); return; }
-      var v=VOUCHERS[code];
-      if(!v){ state.voucher=null; msg.className="voucher-msg err"; msg.textContent=fmt(t("vocNotFound"),{code:code}); renderCartTotals(); return; }
-      var t=cartTotals();
-      if(t.subtotal < v.min){ state.voucher=null; msg.className="voucher-msg err"; msg.textContent=fmt(t("vocMin"),{code:code,min:rpCur(v.min,"IDR")}); renderCartTotals(); return; }
-      state.voucher=code;
-      msg.className="voucher-msg ok"; msg.textContent=fmt(t("vocOk"),{label:v.label});
-      renderCartTotals();
+      saveCartState(); /* ingat keranjang + pilihan setiap kali berubah */
     }
 
     /* ==================== CHECKOUT ==================== */
@@ -8357,9 +8307,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       }
       var sc=shipCost();
       document.getElementById("coSubtotal").textContent=rp(t.subtotal);
-      document.getElementById("coDiscRow").hidden = t.disc<=0;
-      document.getElementById("coDisc").textContent="−"+rp(t.disc);
-      document.getElementById("coVoucherName").textContent = state.voucher ? "("+state.voucher+")" : "";
       document.getElementById("coShip").innerHTML = sc===0 ? '<span class="free" style="color:var(--ok);font-weight:700">'+tt("gratis")+'</span>' : rp(sc);
       document.getElementById("coTotal").textContent=rp(t.total + sc);
       if(SHOW_PAYMENT_METHODS) renderPayPreview(t.total + sc);
@@ -8522,9 +8469,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
       var orderItems = selectedEntries().map(function(e){
         return {name: prodName(e.p) + (e.color ? " — " + e.color : "") + (e.size ? " " + e.size : ""), qty: e.qty, price: unitPrice(e.p, e.size)};
       });
-      saveOrderToServer({code:code, name:name, email:email, whatsapp:wa, items:orderItems, total:totalBayar, discount:t.disc, payment:payName, currency:curCode(), usdt_amount:(pm.crypto?usdtAmount():null)});
+      saveOrderToServer({code:code, name:name, email:email, whatsapp:wa, items:orderItems, total:totalBayar, payment:payName, currency:curCode(), usdt_amount:(pm.crypto?usdtAmount():null)});
       selectedEntries().forEach(function(e){ delete state.cart[e.key]; delete state.selected[e.key]; });
-      state.voucher=null; document.getElementById("voucherInput").value=""; document.getElementById("voucherMsg").textContent="";
       updateCartBadge(); renderCart();
       show("success");
     }
@@ -8824,10 +8770,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
     document.getElementById("selectAll").addEventListener("change", function(ev){
       cartEntries().forEach(function(e){ if(e.p.stock>0) state.selected[e.key]=ev.target.checked; });
       renderCart();
-    });
-    document.getElementById("voucherApply").addEventListener("click", function(){ applyVoucher(document.getElementById("voucherInput").value); });
-    document.querySelectorAll("[data-voucher]").forEach(function(el){
-      el.addEventListener("click", function(){ document.getElementById("voucherInput").value=el.dataset.voucher; applyVoucher(el.dataset.voucher); });
     });
     document.getElementById("btnCheckout").addEventListener("click", function(){
       if(cartTotals().count===0){ toast(t("pickFirstW")); return; }
