@@ -33,8 +33,9 @@ if ($code === '' || !preg_match('/^TK-\d{6}$/', $code)) {
 // Total kiriman frontend TIDAK dipercaya begitu saja (bug TK-892119:
 // total kiriman 4x lipat karena qty menumpuk di keranjang saat klik
 // Beli Sekarang berulang). Pengiriman lisensi digital GRATIS (ongkir 0)
-// — tidak ada ongkir yang ditambahkan. Diskon voucher (bila ada) dikirim
-// frontend terpisah sebagai `discount` dan dijepit ke [0, Σ item].
+// — tidak ada ongkir yang ditambahkan. Voucher dimatikan total
+// (22 Des 2026): field `discount`/`voucher` apa pun dari payload
+// DIABAIKAN server — total selalu Σ harga item, tanpa potongan.
 $itemsTotal = 0;
 foreach ($items as $it) {
     if (!is_array($it)) continue;
@@ -44,15 +45,13 @@ foreach ($items as $it) {
     if ($q < 1) $q = 1;
     $itemsTotal += $p * $q;
 }
-$discount = (int) ($data['discount'] ?? 0);
-if ($discount < 0) $discount = 0;
-if ($discount > $itemsTotal) $discount = $itemsTotal;
-$serverTotal = $itemsTotal - $discount; // ongkir 0 (produk digital)
+unset($data['discount'], $data['voucher']); // voucher mati: abaikan total
+$serverTotal = $itemsTotal; // ongkir 0 (produk digital), tanpa diskon
 if ($serverTotal <= 0) {
     json(['ok' => false, 'error' => 'input', 'message' => 'Total pesanan tidak valid.'], 422);
 }
 if ($total !== $serverTotal) {
-    error_log('KretekFX total mismatch for ' . $code . ': frontend=' . $total . ' server=' . $serverTotal . ' currency=' . $currency . ' discount=' . $discount . ' items=' . json_encode(array_values($items), JSON_UNESCAPED_UNICODE));
+    error_log('KretekFX total mismatch for ' . $code . ': frontend=' . $total . ' server=' . $serverTotal . ' currency=' . $currency . ' items=' . json_encode(array_values($items), JSON_UNESCAPED_UNICODE));
     $total = $serverTotal;
 }
 
